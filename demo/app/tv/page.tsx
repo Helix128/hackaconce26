@@ -463,7 +463,7 @@ export default function TvPage() {
       )}
 
       {overlay ? (
-        <div className="tv-overlay" role="dialog" aria-modal="true">
+        <div className="tv-overlay" role="dialog" aria-modal="true" aria-label="Pedir compañía">
           <div className="tv-dialog">
             {overlay === "confirm" ? (
               <>

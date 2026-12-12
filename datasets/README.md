@@ -37,13 +37,7 @@ Hay quiebre en 2020-2021 (pandemia, 3.379 y 3.961). Los años 2014-2021 tienen m
 - Servicio de Protección Especializada, Defensoría de la Niñez (Observatorio).
 - Fiscalía: "Estadística Interactiva" (aplicativo en línea).
 
-## Verificación y hallazgo: maltrato entre estudiantes (enero-septiembre)
-Subtema "Maltrato entre estudiantes (excluye parvulario)". El conteo coincide con el comunicado de Supereduc (3.552 → 3.870, +9%):
+## Verificación: maltrato entre estudiantes (enero-septiembre)
+Subtema "Maltrato entre estudiantes (excluye parvulario)". El total coincide con el comunicado de Supereduc: 3.552 (2025) → 3.870 (2026), +9%.
 
-| | 2025 ene-sep | 2026 ene-sep |
-|---|---|---|
-| Entre estudiantes, todos los niveles | 3.552 | 3.870 (+9%) |
-| Solo educación básica (`AFEC_COD_ENSE2=2`) | 2.098 | 1.947 (-7%) |
-| Todas las denuncias | 14.870 | 14.058 (-5,5%) |
-
-El alza de 2026 no viene de educación básica (6-13 años aprox.): ahí bajó. Viene de otros niveles (media, especial y sin dato). El dataset no distingue agresiones grupales ni golpizas.
+**No interpretar el desglose por nivel como tendencia:** "sin dato de nivel" pasa de 249 a 693 y explica todo el aumento; los niveles conocidos casi no cambian. Detalle y limitaciones en `reports/Analisis Supereduc educacion basica.md`. El dataset no distingue agresiones grupales ni golpizas. Script: `supereduc/analisis_basica.py`.

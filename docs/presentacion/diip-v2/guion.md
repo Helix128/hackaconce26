@@ -12,19 +12,23 @@ Imagínense que mi hija me pide ver un capítulo de dinosaurios. Para decirle qu
 
 Hablamos con dos personas cuidadoras. Una dejó de poner videoclips por una escena inesperada. En la otra casa consultan reseñas y ven juntos todo lo nuevo.
 
-## 3 · 0:25–0:45 · Complicación
+## 3 · 0:25–0:40 · Complicación
 
-En 2023, el CNTV encuestó a personas que habían presentado denuncias. Entre quienes respondieron por niños de seis a doce años, al 67,7 % le preocupaba que vieran programas inadecuados para su etapa de desarrollo. Estoy preparando la once. El capítulo dura dieciocho minutos. ¿Dónde miro?
+Entre denunciantes del CNTV que respondieron por niños de seis a doce años, al 67,7 % le preocupaba que vieran programas inadecuados para su etapa de desarrollo.
 
-## 4 · 0:45–1:15 · Propuesta
+## 4 · 0:40–0:55 · Sueño y conducta
 
-La idea de Diip es que yo pueda ir directo a la escena que me preocupa, sin ver los dieciocho minutos.
+En preescolares, ver más violencia en pantalla se asoció con más pesadillas y cansancio durante el día. Otro estudio encontró que, un año después, reaccionaban con más agresividad cuando se sentían provocados.
+
+## 5 · 0:55–1:15 · Propuesta
+
+¿Qué puedo controlar? En la TV de Diip solo se reproducen las versiones que apruebo.
 
 Abro la app, busco el capítulo y elijo el criterio de las arañas. En esta demo, el equipo marcó las escenas a mano. Puedo saltar a la marca y leer dos opiniones de ejemplo. Veamos la escena.
 
-## 5 · 1:15–2:15 · Caso aplicado
+## 6 · 1:15–2:15 · Caso aplicado
 
-Acá dice que en el minuto cinco con treinta y dos aparece una araña. Pero ¿cómo aparece? Puede estar al fondo, en un árbol, o puede saltar de golpe y ocupar toda la pantalla.
+¿Qué revisaríamos juntos? En el minuto cinco con treinta y dos aparece una araña. Pero ¿cómo aparece? Puede estar al fondo, en un árbol, o puede saltar de golpe y ocupar toda la pantalla.
 
 Por eso quiero ver unos segundos antes. Acá la araña baja de golpe por un hilo y se pone a cantar.
 
@@ -32,19 +36,29 @@ Las dos personas que revisaron la escena vieron la araña. A una le dio risa. La
 
 A mi hija le dan miedo hasta las arañas que cantan. Así que busco otro capítulo con ella. En la otra casa también revisan la escena. A ellos les parece bien verla con su hijo, así que ponen el capítulo y lo ven juntos.
 
-## 6 · 2:15–2:40 · Dónde falla
+## 7 · 2:15–2:40 · Dónde falla
 
 Podemos pasar algo por alto. Si alguien revisó la escena de la araña, ¿vio también el resto del capítulo? Fíjense en el minuto nueve. Ahí hay un destello que nadie ha revisado todavía. Si queremos evitar destellos, Diip dejaría el capítulo fuera de nuestra lista por ahora.
 
-## 7 · 2:40–2:50 · Cierre
+## 8 · 2:40–2:50 · Cierre
 
-Le cuento a mi hija que sale una araña. Y ella me pregunta «Papá, ¿y si vemos el de los fósiles?».
+Mi hija pregunta «Papá, ¿y si vemos el de los fósiles?».
 
 ---
 
 ## Ensayo y preguntas del jurado
 
-Deja diez segundos de margen. A los 3:00 se corta el micrófono. En el navegador, avanza con las flechas o la barra espaciadora. Usa Inicio para volver al principio, F para pantalla completa y R para repetir la interferencia de la sexta lámina. Si el equipo elige un camino con prototipo, tiene que mostrarlo funcionando, incluir el enlace en la última lámina y entregar el video de respaldo según las [reglas](../reglas-pitch.md).
+**¿Qué observaron las familias?** En Seattle, el [análisis secundario de Garrison et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3124101/) vinculó una mayor exposición diurna a violencia con más pesadillas, dificultad para despertarse y cansancio durante el día. En Quebec, el [seguimiento de 975 niñas y 987 niños](https://pubmed.ncbi.nlm.nih.gov/40592380/) relacionó mayor exposición a violencia televisiva a los 4 años con un aumento de la agresividad al sentirse provocados a los 5 años. Niños β = 0,16 (IC 95 % de 0,050 a 0,261) y niñas β = 0,13 (0,004 a 0,229). Son coeficientes, no porcentajes. Las familias informaron tanto la exposición como las conductas. Otros factores podrían influir en ambas.
+
+**¿Cuánto cambia el sueño?** En 612 niños de 3 a 5 años de Seattle, al comparar una hora diaria adicional de contenido violento antes de las 19 h, la diferencia ajustada fue +0,398 puntos (IC 95 % de 0,121 a 0,676) en una escala de problemas de sueño de 5 a 15. Son datos iniciales transversales. La cifra expresa puntos de escala, sin medir horas de sueño perdidas. [Garrison et al., 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3124101/).
+
+**¿Qué significa r?** La [revisión de 2024, tabla 3](https://jamanetwork.com/journals/jamapediatrics/fullarticle/2821940) encontró una correlación pequeña entre mayor exposición a contenido inadecuado y peores resultados psicosociales (r = −0,11, IC 95 % de −0,17 a −0,04). Incluyó violencia, acción y programas para audiencias maduras. No aisló el contenido sexual ni estimó un cambio por hora. Ninguno de estos resultados cuantifica el riesgo para escolares de 6 a 12 años.
+
+**¿Puede garantizarse que nunca vean una escena indeseada?** El servidor exige permiso por versión dentro de Diip. Una revisión puede omitir escenas y Diip no controla otras aplicaciones. Para medir el efecto, compararíamos los minutos de contenido que el tutor quería evitar con y sin Diip.
+
+Los datos de respaldo en las notas de las láminas 5, 6 y 8 corresponden a denunciantes que respondieron por niños de 6 a 12 años en la consulta del CNTV de 2023. Ver [preocupación por contenido sin aprobación, p. 16](https://cntv.cl/wp-content/uploads/2023/09/Informe-Dia-de-la-ninez-2023-1.pdf#page=16), [compañía habitual, p. 12](https://cntv.cl/wp-content/uploads/2023/09/Informe-Dia-de-la-ninez-2023-1.pdf#page=12) y [autonomía al elegir, p. 13](https://cntv.cl/wp-content/uploads/2023/09/Informe-Dia-de-la-ninez-2023-1.pdf#page=13). Elegir por cuenta propia y ver con un adulto son compatibles. Las tablas no indican cuántos hacían ambas cosas. Reserva las cifras para preguntas del jurado. Al 33,5 % le preocupaba el contenido sin aprobación, el 57,6 % indicó que el niño solía ver contenido con un adulto y el 66 % dijo que elegía por su cuenta.
+
+Deja diez segundos de margen. A los 3:00 se corta el micrófono. En el navegador, avanza con las flechas o la barra espaciadora. Usa Inicio para volver al principio, F para pantalla completa y R para repetir la interferencia de la séptima lámina. Si el equipo elige un camino con prototipo, tiene que mostrarlo funcionando, incluir el enlace en la última lámina y entregar el video de respaldo según las [reglas](../reglas-pitch.md).
 
 **¿A quiénes encuestó el CNTV?** El [CNTV (2023, pp. 3 y 16)](https://cntv.cl/wp-content/uploads/2023/09/Informe-Dia-de-la-ninez-2023-1.pdf#page=16) invitó a 44.987 personas que habían presentado denuncias. Respondieron 2.330, de las cuales 1.337 vivían en hogares con niños. El informe no dice cuántas respondieron por niños de 6 a 12 años. La consulta fue voluntaria. No podemos extender el resultado a todo Chile ni compararlo directamente con el [46 % de 2019](https://cntv.cl/wp-content/uploads/2020/10/nin__os_y_consumo_audiovisual.pdf#page=16), cuando preguntaron si los niños veían contenido que sus padres desconocían.
 

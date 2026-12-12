@@ -1,26 +1,30 @@
 # Diip · guion con demo (camino Construir)
 
-Variante del [guion V2](../diip-v2/guion.md) que reemplaza los bloques 4–5 por la demo real (`/tutor` y `/tv`). Si la demo falla en escena, se pasa al [video de respaldo](autodemo.mp4) y se vuelve al caso ilustrativo de la lámina 5. La historia de los dinosaurios y las opiniones de la demo son ficticias. Las dos entrevistas son reales. El clip es un corto propio de 20 s.
+Variante del [guion V2](../diip-v2/guion.md) que reemplaza los bloques 5–6 por la demo real (`/tutor` y `/tv`). Si la demo falla en escena, se pasa al [video de respaldo](autodemo.mp4) y se vuelve al caso ilustrativo de la lámina 6. La historia de los dinosaurios y las opiniones de la demo son ficticias. Las dos entrevistas son reales. El clip es un corto propio de 20 s.
 
 Tiempo estimado: unas 300 palabras + clics ≈ 2:25–2:45. A las 3:00 se corta el micrófono.
 
-## 1–3 · 0:00–0:45 · Situación y complicación
+## 1–4 · 0:00–0:45 · Situación y complicación
 
 «Imaginen que estoy preparando la once y mi hija pide un capítulo de dinosaurios. Le asustan las arañas. ¿Cómo sé si aparece alguna?
 
 Hablamos con dos personas cuidadoras. Una dejó de poner videoclips por una escena inesperada. En la otra casa consultan reseñas y ven juntos todo lo nuevo.
 
-En 2023, el CNTV consultó a personas que habían presentado denuncias. Entre quienes respondieron por niños de seis a doce años, al 67,7 % le preocupaba que vieran programas inadecuados para su etapa de desarrollo».
+Entre denunciantes del CNTV que respondieron por niños de seis a doce años, al 67,7 % le preocupaba el contenido inadecuado para su etapa de desarrollo.
+
+En preescolares, ver más violencia en pantalla se asoció con más pesadillas y cansancio durante el día. Otro estudio encontró que, un año después, reaccionaban con más agresividad cuando se sentían provocados.».
+
+[Sueño en Seattle](https://pmc.ncbi.nlm.nih.gov/articles/PMC3124101/) · [Conducta en Quebec](https://pubmed.ncbi.nlm.nih.gov/40592380/) · [Respaldo de la lámina 4](../diip-v2/guion.md).
 
 Fuentes del relato real en [E1, 1:03–2:11 y E2, pregunta 2](../../evidencia/entrevistas.md). Si falta tiempo, acorta la apertura y conserva la población de la encuesta.
 
 La fuente usa «inadecuados para su **etapa de desarrollo**» ([CNTV 2023, p. 16](https://cntv.cl/wp-content/uploads/2023/09/Informe-Dia-de-la-ninez-2023-1.pdf#page=16)).
 
-## 4 · 0:45–1:00 · Puente
+## 5 · 0:45–1:00 · Puente
 
-«Diip me deja ir directo a la escena que me preocupa. Se los muestro con un corto nuestro de veinte segundos y opiniones de ejemplo.»
+«En Diip reviso la escena y la TV solo reproduce las versiones que apruebo. Se los muestro con un corto nuestro de veinte segundos y opiniones de ejemplo.»
 
-## 5 · 1:00–2:00 · Demo, 60 s como máximo
+## 6 · 1:00–2:00 · Demo, 60 s como máximo
 
 Antes de subir, deja `/tutor` desbloqueado con el PIN, `/tv` en otra pestaña y ninguna decisión tomada. También puedes correr la demo automática: `DIIP_PIN=… node scripts/autodemo.mjs --live`.
 
@@ -36,15 +40,15 @@ Margen hasta 2:15: «Si cambia el video, la aprobación vuelve a pendiente», co
 
 No narres «baja por un hilo y canta» sobre el clip real. El minuto 05:32 de las láminas es ficticio.
 
-## 6 · 2:15–2:35 · Dónde falla
+## 7 · 2:15–2:35 · Dónde falla
 
 «Diip puede fallar. Si alguien revisó la araña, ¿vio también el resto? En el minuto nueve hay un destello que nadie revisó. Si evitamos destellos, el capítulo queda fuera por ahora. Y el guía solo reconoce frases de nuestro guion: no entiende cualquier conversación ni asegura que alguien acuda.»
 
-## 7 · 2:35–2:45 · Cierre
+## 8 · 2:35–2:45 · Cierre
 
 «Le cuento a mi hija que sale una araña. Y ella me pregunta “Papá, ¿y si vemos el de los fósiles?”».
 
-La lámina 7 identifica la demo local y el uso de Haiku y Codex. Para la entrega, añadir el enlace cuando esté disponible y completar la declaración de IA con las herramientas de producción que confirme el equipo.
+La lámina 8 identifica la demo local y el uso de Haiku y Codex. Para la entrega, añadir el enlace cuando esté disponible y completar la declaración de IA con las herramientas de producción que confirme el equipo.
 
 ## Preguntas del jurado preparadas
 

@@ -132,6 +132,8 @@ body.land [data-s=s6] { padding-bottom:230px }
 [data-s=s6].on .bot { animation-delay:6s }
 [data-s=s6].on .row { animation-delay:8s }
 [data-s=s6].on .sub { animation-delay:10s }
+[data-s=s1] h1 { font-size:112px; line-height:1; }
+body.land [data-s=s1] h1 { font-size:102px; }
 </style>
 </head>
 <body>
@@ -145,7 +147,7 @@ body.land [data-s=s6] { padding-bottom:230px }
     <svg class="world" id="w1" aria-hidden="true"></svg>
     <div class="ov">
       <p class="k sp" style="--i:6">Antes de darle play</p>
-      <h1><span class="w" style="--d:8"><span>Miles</span></span> <span class="w" style="--d:9"><span>de</span></span> <span class="w" style="--d:10"><span>capítulos.</span></span><br><span class="w" style="--d:11"><span><em>¿Qué</em></span></span> <span class="w" style="--d:12"><span><em>traen?</em></span></span></h1>
+      <h1><span class="w" style="--d:8"><span>Miles de series.</span></span><br><span class="w" style="--d:17"><span><em>Cientos de</em></span></span><br><span class="w" style="--d:21"><span><em>capítulos.</em></span></span></h1>
     </div>
   </section>
 
@@ -223,7 +225,7 @@ body.land [data-s=s6] { padding-bottom:230px }
 <script>
 // Subtítulos: lo que se ve escrito (con siglas y marca correctas). La voz pronuncia «Dip», «Di» y nombres completos.
 const LINES = {
-  s1: "Hay miles de capítulos para niños. Y ninguno te dice qué trae adentro.",
+  s1: "Hay miles de series para niños, y cada una tiene cientos de capítulos.",
   s2: "Casi 7 de cada 10 adultos que respondieron por niños de 6 a 12 años dijeron que eso les preocupa.",
   s3: "El capítulo dura 18 minutos. Tú tienes uno. Por eso creamos Diip.",
   s4: "Desde tu teléfono vas directo a la escena. ¿Una araña en el segundo 9? La miras… y decides tú.",
@@ -232,16 +234,16 @@ const LINES = {
   s7: "Lo armamos en la Hackaconce 2026, para el desafío de personas vulnerables. Todavía es un prototipo.",
   s8: "Diip. Tú revisas la escena. Ellos eligen qué ver.",
 };
-const HL = /^(Diip\.?|Dii,?|escena\.?|aprobado\.?|confianza\.?|único|uno\.|18|7|10|miles|adentro.|depender|IA?|programa|persona)$/;
+const HL = /^(Diip\.?|Dii,?|escena\.?|aprobado\.?|confianza\.?|único|uno\.|18|7|10|miles|series|cientos|capítulos\.|depender|IA?|programa|persona)$/;
 // Cámara: inclinación por escena (rotX, rotY, z)
 const CAM = { s1: [0, 0, 0], s2: [0, 0, 0], s3: [0, 0, 30], s4: [5, 6, 0], s5: [-4, -5, -20], s6: [3, 4, 10], s7: [-2, -3, -30], s8: [0, 0, 40] };
 const params = new URLSearchParams(location.search);
 if (params.get("f") === "land") document.body.classList.add("land");
-const DUR = window.__DUR || { s1: 4.18, s2: 9.15, s3: 3.95, s4: 6.97, s5: 5.25, s6: 15.7, s7: 6.27, s8: 3.3 };
+const DUR = window.__DUR || { s1: 4.04, s2: 9.15, s3: 3.95, s4: 6.97, s5: 5.25, s6: 15.7, s7: 6.27, s8: 3.3 };
 const GAP = 0.55, START = 1.4;
 const order = Object.keys(LINES);
 const cues = []; let t = START;
-for (const id of order) { cues.push({ id, t, d: DUR[id] }); t += DUR[id] + GAP + (id === "s1" ? 1.2 : id === "s2" ? 1.6 : id === "s6" ? 0.35 : 0); }
+for (const id of order) { cues.push({ id, t, d: DUR[id] }); t += DUR[id] + GAP + (id === "s1" ? 1.34 : id === "s2" ? 1.6 : id === "s6" ? 0.35 : 0); }
 const TOTAL = t + 2.6;
 window.__CUES = cues; window.__TOTAL = TOTAL;
 

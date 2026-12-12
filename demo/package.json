@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
-    "test": "node --test catalog/*.test.ts"
+    "test": "node --test catalog/*.test.ts",
+    "import": "node scripts/import.ts"
   },
   "engines": {
     "node": ">=22.18"

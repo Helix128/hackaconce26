@@ -16,4 +16,4 @@ required_sections:
 - [x] T008: Construir revisión del tutor, previsualizar y mostrar invitación simulada sin contexto | depends: T006, T007 | accepts: AC-008, AC-009, AC-013 | files: demo/app/tutor, demo/app/api/preview | class: impl
 - [x] T009: Integrar y probar Haiku con respuestas acotadas y modo local y validar acciones y mantener la pausa local | depends: T007 | accepts: AC-011, AC-013 | files: demo/server/guide.ts, demo/app/api/guide, demo/.env.example | class: impl
 - [x] T010: Construir TV con navegación por teclado, guía y confirmación o cancelación de compañía | depends: T007 | accepts: AC-010, AC-011, AC-013 | files: demo/app/tv | class: impl
-- [ ] T011: Probar permisos, fallos, pausa, privacidad y confirmación con y sin red | depends: T008, T009, T010 | accepts: AC-008, AC-009, AC-010, AC-011, AC-012, AC-013 | files: demo/tests, demo/README.md | class: impl
+- [x] T011: Probar permisos, fallos, pausa, privacidad y confirmación con y sin red | depends: T008, T009, T010 | accepts: AC-008, AC-009, AC-010, AC-011, AC-012, AC-013 | files: demo/tests, demo/README.md | class: impl

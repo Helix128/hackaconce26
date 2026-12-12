@@ -1,13 +1,37 @@
 {
-  "voice_id": "HtuGURxNnKjZKK6Reqa8",
-  "lines": [
-    { "id": "s1", "say": "¿Te ha pasado? Tu hija te pide ver un capítulo, y tú no tienes idea de qué trae." },
-    { "id": "s2", "say": "En una consulta del CNTV, dos de cada tres adultos que respondieron por niños de seis a doce años dijeron que les preocupa que vean programas inadecuados para su edad." },
-    { "id": "s3", "say": "Y nadie tiene dieciocho minutos para verlo antes. Por eso hicimos Dip." },
-    { "id": "s4", "say": "Con Dip, tú vas directo a la escena que te preocupa. ¿Una araña en el segundo nueve? La miras, y decides." },
-    { "id": "s5", "say": "En la tele, tu hija elige solo entre lo que aprobaste, y conversa con Di, nuestro guía." },
-    { "id": "s6", "say": "Y si un día le dice a Di que es su único amigo, Di se detiene y la invita a buscar a alguien de confianza." },
-    { "id": "s7", "say": "Es un prototipo que armamos en la Hackaconce dos mil veintiséis, para el Track cuatro." },
-    { "id": "s8", "say": "Dip. Tú revisas la escena. Ellos eligen qué ver." }
-  ]
+ "voice_id": "HtuGURxNnKjZKK6Reqa8",
+ "lines": [
+  {
+   "id": "s1",
+   "say": "Hay miles de capítulos para niños. Y ninguno te dice qué trae adentro."
+  },
+  {
+   "id": "s2",
+   "say": "En una consulta del Consejo Nacional de Televisión, casi siete de cada diez adultos que respondieron por niños de seis a doce años dijeron que eso les preocupa."
+  },
+  {
+   "id": "s3",
+   "say": "El capítulo dura dieciocho minutos. Tú tienes uno. Por eso creamos Dip."
+  },
+  {
+   "id": "s4",
+   "say": "Desde tu teléfono vas directo a la escena que te preocupa. ¿Hay una araña en el segundo nueve? La miras… y decides tú."
+  },
+  {
+   "id": "s5",
+   "say": "En la tele, tu hija elige solo entre lo que aprobaste. Y si quiere, conversa con Di, nuestro guía."
+  },
+  {
+   "id": "s6",
+   "say": "¿Y si un niño empieza a depender de la inteligencia artificial? Si le dice a Di que es su único amigo, Di se detiene y lo anima a buscar a una persona de confianza. Es una regla que responde a esa frase. No perfila al niño, ni guarda lo que escribe."
+  },
+  {
+   "id": "s7",
+   "say": "Lo armamos en la Hackaconce dos mil veintiséis, para el desafío de personas vulnerables. Todavía es un prototipo."
+  },
+  {
+   "id": "s8",
+   "say": "Dip. Tú revisas la escena. Ellos eligen qué ver."
+  }
+ ]
 }

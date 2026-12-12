@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diip · Videos de la Hackaconce 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1b2957,#01061b 65%);color:white;font:500 1rem system-ui;min-height:100svh}
+main{max-width:860px;margin:auto;padding:18px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{color:#bcc9ff;font-size:.88rem}
+nav{margin:18px auto;max-width:440px;background:#020a25;border-radius:32px;padding:5px}
+button{border:0;color:white;background:none;cursor:pointer;font:700 .95rem system-ui;padding:12px 6px;border-radius:28px;flex:1}
+button[aria-pressed=true]{background:#ffce35;color:#01061b}
+video{display:block;margin:auto;max-width:100%;height:65svh;border-radius:18px;background:#01061b}
+footer{text-align:center;margin:18px auto;color:#bdc5df;font-size:.9rem}
+a{color:#92edee}
+</style>
+<main>
+<header><img src="logo.svg" width="76" alt="Diip">Hackaconce 2026 · Prototipo</header>
+<nav aria-label="Formato del video">
+<button aria-pressed="true" data-file="Diip-reels-9x16.mp4">Reels · 9:16</button>
+<button aria-pressed="false" data-file="Diip-linkedin-4x5.mp4">LinkedIn · 4:5</button>
+</nav>
+<video controls playsinline preload="metadata" src="Diip-reels-9x16.mp4"></video>
+<footer><a download href="Diip-reels-9x16.mp4">Descargar MP4</a> · <a href="https://helix128.github.io/diip-pitch/">Ver presentación</a>
+<p>Voz sintética de ElevenLabs · Animación con Claude y Codex</p></footer>
+</main>
+<script>
+const video=document.querySelector('video');
+const buttons=document.querySelectorAll('button');
+for(const b of buttons) b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true') return;
+  for(const other of buttons) other.setAttribute('aria-pressed',String(b===other));
+  document.querySelector('[download]').href=video.src=b.dataset.file;
+};
+</script>
+</html>

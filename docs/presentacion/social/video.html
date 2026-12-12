@@ -6,197 +6,391 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face { font-family: "DM Sans"; src: url("../../../demo/app/fonts/DMSans-var.woff2") format("woff2"); font-weight: 100 1000; }
-:root { --bg:#01061b; --navy:#030921; --lav:#8398ee; --amb:#ffce35; --cy:#92edee; --mut:#c4ceea; --W:1080px; --H:1920px; }
+:root { --bg:#01061b; --navy:#030921; --lav:#8398ee; --amb:#ffce35; --cy:#92edee; --mut:#c4ceea; --soft:#a9b4dc; --W:1080px; --H:1920px; --pad:96px; }
 * { box-sizing: border-box; margin: 0; }
 html, body { background: #000; }
 body { font-family: "DM Sans", system-ui, sans-serif; color: #fff; display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
-#stage { position: relative; width: var(--W); height: var(--H); overflow: hidden; background: radial-gradient(900px 700px at 80% 10%, #8398ee40, transparent 60%), radial-gradient(800px 600px at 0% 100%, #ffce3522, transparent 60%), var(--bg); transform-origin: center; }
-body.land #stage { --W:1080px; --H:1350px; }
-.sc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 84px; opacity: 0; pointer-events: none; }
-.sc.on { opacity: 1; }
-.k { font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--amb); font-size: 30px; }
-h1, h2 { letter-spacing: -.05em; line-height: .98; font-weight: 900; }
-h1 { font-size: 132px; }
-h2 { font-size: 96px; }
+body.land { --H:1350px; --pad:80px; }
+#stage { position: relative; width: var(--W); height: var(--H); overflow: hidden; background: var(--bg); perspective: 1800px; }
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+#cam { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.sc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad) 220px; opacity: 0; visibility: hidden; }
+.sc.on { opacity: 1; visibility: visible; }
+.k { font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--amb); font-size: 28px; }
+h1, h2 { letter-spacing: -.055em; line-height: .96; font-weight: 900; text-wrap: balance; }
+h1 { font-size: 136px; margin-top: 22px; }
+h2 { font-size: 98px; margin-top: 18px; }
 em { font-style: normal; color: var(--amb); }
 .lav { color: var(--lav); }
-.big { font-size: 260px; font-weight: 900; letter-spacing: -.07em; line-height: .85; }
-.sub { font-size: 40px; color: var(--mut); font-weight: 600; line-height: 1.25; margin-top: 30px; }
-.src { position: absolute; left: 84px; right: 84px; bottom: 130px; font-size: 22px; color: #a9b4dc; }
-img { display: block; }
-/* entradas */
-.in > * { opacity: 0; transform: translateY(60px); }
-.on.in > * { animation: up .9s cubic-bezier(.22,1,.36,1) forwards; }
-.on.in > *:nth-child(2) { animation-delay: .18s } .on.in > *:nth-child(3) { animation-delay: .36s } .on.in > *:nth-child(4) { animation-delay: .54s } .on.in > *:nth-child(5) { animation-delay: .72s }
-@keyframes up { to { opacity: 1; transform: none } }
-@keyframes pop { 0% { transform: scale(.4) rotate(-8deg); opacity: 0 } 70% { transform: scale(1.06) rotate(2deg); opacity: 1 } 100% { transform: none; opacity: 1 } }
-@keyframes float { 50% { transform: translateY(-22px) rotate(-2deg) } }
-@keyframes kb { from { transform: scale(1.18) translate(3%, 2%) } to { transform: scale(1) translate(0,0) } }
-@keyframes spin { to { transform: rotate(360deg) } }
-@keyframes blink { 50% { opacity: 0 } }
-@keyframes dash { to { stroke-dashoffset: 0 } }
-@keyframes shake { 10%,90% { transform: translateX(-3px) } 30%,70% { transform: translateX(6px) } 50% { transform: translateX(-6px) } }
-/* elementos */
-.logo { display: flex; align-items: center; gap: 34px; font-size: 230px; font-weight: 900; letter-spacing: -.07em; }
-.logo i { width: 190px; height: 190px; border-radius: 58px; background: url(img/dino.jpg) 60% 28%/300% no-repeat, var(--lav); box-shadow: 0 0 0 10px var(--lav), 0 40px 90px #000c; position: relative; flex: none; }
-.logo i::after { content: ""; position: absolute; right: -22px; top: -22px; width: 58px; height: 58px; border-radius: 50%; background: var(--amb); }
-.on .logo { animation: pop 1s cubic-bezier(.34,1.56,.64,1) both; }
-.phone { position: relative; width: 560px; aspect-ratio: 9/19; border-radius: 70px; padding: 18px; background: #11173a; box-shadow: 0 0 0 4px #2a3577, 0 60px 120px #000d; overflow: hidden; }
-.phone .scr { width: 100%; height: 100%; border-radius: 54px; background: center/cover no-repeat; }
-.tvf { width: 100%; aspect-ratio: 16/9; border-radius: 30px; background: center/cover no-repeat; box-shadow: 0 0 0 10px #11173a, 0 0 0 14px #2a3577, 0 60px 120px #000d; }
-.card3d { width: 100%; aspect-ratio: 16/10; border-radius: 40px; background: center/cover; box-shadow: 0 50px 120px #000c; animation: kb 8s ease-out both; }
-.ring { position: absolute; border-radius: 50%; border: 6px solid var(--amb); opacity: .0; }
-.on .ring { animation: ringa 2.2s ease-out infinite; }
-@keyframes ringa { 0% { transform: scale(.5); opacity: .9 } 100% { transform: scale(1.8); opacity: 0 } }
-.bub { max-width: 860px; padding: 30px 38px; border-radius: 40px; font-size: 44px; font-weight: 700; line-height: 1.2; box-shadow: 0 30px 60px #000a; }
-.bub.kid { align-self: flex-end; background: var(--lav); color: var(--navy); border-bottom-right-radius: 10px; }
-.bub.bot { align-self: flex-start; background: var(--cy); color: var(--navy); border-bottom-left-radius: 10px; }
-.chip { display: inline-flex; gap: 14px; align-items: center; padding: 18px 30px; border-radius: 999px; background: #ffffff14; font-size: 34px; font-weight: 700; }
-.timeline { position: relative; height: 26px; border-radius: 999px; background: #8891bc44; margin-top: 46px; }
-.timeline b { position: absolute; left: 45%; width: 20%; top: -14px; height: 54px; border-radius: 14px; background: var(--amb); box-shadow: 0 0 40px #ffce35aa; transform: scaleX(0); transform-origin: left; }
-.on .timeline b { animation: grow .8s 1.2s cubic-bezier(.22,1,.36,1) forwards; }
-@keyframes grow { to { transform: none } }
-.timeline span { position: absolute; top: 60px; left: 45%; font-size: 36px; font-weight: 800; color: var(--amb); }
-.typing::after { content: "|"; animation: blink 1s steps(1) infinite; color: var(--amb); }
-.counter { font-variant-numeric: tabular-nums; }
-.dots { position: absolute; inset: 0; background-image: radial-gradient(#8398ee33 2px, transparent 2px); background-size: 46px 46px; mask-image: radial-gradient(circle at 50% 40%, #000, transparent 70%); }
-.cc { position: absolute; left: 60px; right: 60px; bottom: 70px; text-align: center; font-size: 38px; font-weight: 700; line-height: 1.25; text-shadow: 0 4px 20px #000; z-index: 20; }
-.cc span { background: #01061bd0; padding: 6px 16px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.prog { position: absolute; left: 0; top: 0; height: 8px; background: linear-gradient(90deg, var(--lav), var(--amb)); z-index: 30; width: 0; }
-.wipe { position: absolute; inset: 0; z-index: 25; background: linear-gradient(115deg, var(--lav) 0 33%, var(--amb) 33% 66%, var(--navy) 66%); transform: translateX(-105%); }
-.wipe.go { animation: wp .9s cubic-bezier(.7,0,.3,1) forwards; }
-@keyframes wp { 0% { transform: translateX(-105%) } 45%,55% { transform: translateX(0) } 100% { transform: translateX(105%) } }
-.tag { display: inline-block; padding: 12px 26px; border-radius: 999px; background: var(--amb); color: var(--navy); font-weight: 900; font-size: 32px; }
-body.land .big { font-size: 200px } body.land h1 { font-size: 110px } body.land h2 { font-size: 82px }
-body.land .phone { width: 400px } body.land .cc { bottom: 40px; font-size: 34px }
+.sub { font-size: 40px; color: var(--mut); font-weight: 600; line-height: 1.28; margin-top: 34px; max-width: 18em; }
+.src { margin-top: 40px; font-size: 22px; color: var(--soft); line-height: 1.35; }
+/* resortes: los hijos marcados con .sp entran con rebote escalonado */
+.sp { opacity: 0; transform: translate3d(0, 90px, 0) scale(.92) rotate(-2deg); }
+.on .sp { animation: spring 1.05s cubic-bezier(.34,1.56,.64,1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 380ms); }
+@keyframes spring { 0% { opacity: 0; transform: translate3d(0, 90px, 0) scale(.92, .92) } 55% { opacity: 1; transform: translate3d(0, -12px, 0) scale(.97, 1.04) } 78% { transform: translate3d(0, 4px, 0) scale(1.02, .98) } 100% { opacity: 1; transform: none; } }
+.out .sp { animation: leave .45s cubic-bezier(.7,0,.84,0) forwards; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes leave { to { opacity: 0; transform: translate3d(0, -60px, 0) scale(.96); filter: blur(6px); } }
+.sc.out { opacity: 1; visibility: visible; }
+/* palabras que se revelan */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.w > span { display: inline-block; transform: translateY(105%); }
+.on .w > span { animation: wup .8s cubic-bezier(.22,1,.36,1) forwards; animation-delay: calc(var(--d, 0) * 70ms + 300ms); }
+@keyframes wup { to { transform: none; } }
+/* logo nuevo */
+.logo { width: 640px; max-width: 100%; }
+.logo .st { stroke-dasharray: 520; stroke-dashoffset: 520; }
+.on .logo .st { animation: draw 1.1s cubic-bezier(.65,0,.35,1) forwards; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.logo .dot, .logo .play { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.on .logo .dot { animation: popd .7s cubic-bezier(.34,1.8,.64,1) forwards; }
+.on .logo .dot.a { animation-delay: .95s } .on .logo .dot.b { animation-delay: 1.08s }
+.on .logo .play { animation: popd .6s 1.25s cubic-bezier(.34,1.8,.64,1) forwards; }
+@keyframes popd { to { transform: scale(1); } }
+.on .logo .dot.a { animation: popd .7s .95s cubic-bezier(.34,1.8,.64,1) forwards, look 3s 2s ease-in-out infinite; }
+.on .logo .dot.b { animation: popd .7s 1.08s cubic-bezier(.34,1.8,.64,1) forwards, look 3s 2.1s ease-in-out infinite; }
+@keyframes look { 0%,100% { transform: scale(1) translate(0,0) } 40% { transform: scale(1) translate(5px,2px) } 60% { transform: scale(1) translate(-4px,1px) } }
+/* tarjetas */
+.media { position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 44px; overflow: hidden; box-shadow: 0 60px 120px -20px #000e, 0 0 0 2px #ffffff14; }
+.media > div { position: absolute; inset: -6%; background: center/cover no-repeat; }
+.on .media > div { animation: kb 9s ease-out both; }
+@keyframes kb { from { transform: scale(1.14) translate(2%, 2%); } to { transform: scale(1); } }
+.tvf { width: 100%; aspect-ratio: 16/9; border-radius: 28px; background: center/cover no-repeat; box-shadow: 0 0 0 12px #11173a, 0 0 0 15px #2a3577, 0 60px 120px -20px #000e; }
+.phone { width: 330px; aspect-ratio: 9/19.3; border-radius: 58px; padding: 14px; background: #11173a; box-shadow: 0 0 0 3px #2a3577, 0 50px 100px -10px #000e; }
+.phone > div { width: 100%; height: 100%; border-radius: 46px; background: top/cover no-repeat; }
+.bub { max-width: 92%; padding: 30px 40px; border-radius: 44px; font-size: 46px; font-weight: 700; line-height: 1.18; box-shadow: 0 30px 60px -10px #000c; }
+.bub.kid { align-self: flex-end; background: var(--lav); color: var(--navy); border-bottom-right-radius: 12px; }
+.bub.bot { align-self: flex-start; background: var(--cy); color: var(--navy); border-bottom-left-radius: 12px; }
+.row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; font-weight: 800; font-size: 34px; }
+.tag.y { background: var(--amb); color: var(--navy); } .tag.g { background: #ffffff16; }
+/* dato */
+.num { font-size: 300px; font-weight: 900; letter-spacing: -.075em; line-height: .82; font-variant-numeric: tabular-nums; margin-top: 18px; }
+.num small { font-size: .42em; letter-spacing: -.03em; }
+.people { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px; margin-top: 50px; width: 100%; }
+.people i { aspect-ratio: 1; border-radius: 50%; background: #8891bc44; transform: scale(0); }
+.on .people i { animation: popd .5s cubic-bezier(.34,1.8,.64,1) forwards; animation-delay: calc(var(--n) * 22ms + 700ms); }
+.people i.hit { background: var(--amb); box-shadow: 0 0 24px #ffce3566; }
+/* reloj */
+.clock { width: 420px; aspect-ratio: 1; position: relative; }
+.clock svg { width: 100%; height: 100%; }
+.on .hand { animation: spin 2s cubic-bezier(.5,0,.2,1) infinite; transform-origin: 100px 100px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.vs { display: flex; align-items: baseline; gap: 26px; margin-top: 40px; }
+.vs .x { font-size: 120px; font-weight: 900; letter-spacing: -.06em; color: var(--soft); text-decoration: line-through; text-decoration-color: var(--amb); text-decoration-thickness: 10px; }
+.vs .y { font-size: 150px; font-weight: 900; letter-spacing: -.06em; color: var(--amb); }
+/* mundos de círculos con cámara */
+.world-sc { padding: 0; }
+.world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
+.world .c { position: absolute; border-radius: 50%; transform: scale(0); }
+.world .c.pl::after { content: ""; position: absolute; left: 38%; top: 30%; border-left: .34em solid var(--navy); border-top: .22em solid transparent; border-bottom: .22em solid transparent; }
+.world .c.q::before { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; color: #ffffff55; }
+.ov { position: absolute; left: var(--pad); right: var(--pad); bottom: 300px; z-index: 2; }
+.ov-top { top: 150px; bottom: auto; }
+.ov-src { position: absolute; left: var(--pad); right: var(--pad); bottom: 230px; z-index: 2; }
+.world-sc .ov h1 { text-shadow: 0 10px 40px #01061b; }
+/* opening: muro de capítulos */
+.wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 60px; }
+.wall .tile { position: relative; aspect-ratio: 16/10; border-radius: 26px; background: center/cover no-repeat; box-shadow: 0 30px 60px -16px #000d; overflow: hidden; }
+.wall .tile::after { content: ""; position: absolute; inset: 0; background: #01061b99; backdrop-filter: blur(3px); }
+.wall .tile b { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; font-size: 96px; font-weight: 900; color: var(--amb); }
+.on .wall .tile b { animation: qq 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * 120ms + 1.2s); }
+@keyframes qq { 50% { transform: scale(1.18) rotate(-6deg); } }
+.tl.blind span { left: 0; color: var(--soft); }
+.on .tl.blind .head { animation: scrub2 3.2s .9s cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes scrub2 { to { left: calc(100% - 42px); } }
+/* línea de tiempo */
+.tl { position: relative; height: 22px; border-radius: 999px; background: #8891bc40; margin-top: 54px; }
+.tl b { position: absolute; left: 45%; width: 20%; top: -16px; height: 54px; border-radius: 16px; background: var(--amb); box-shadow: 0 0 50px #ffce35aa; transform: scaleX(0); transform-origin: left; }
+.on .tl b { animation: grow .7s 1.3s cubic-bezier(.34,1.56,.64,1) forwards; }
+@keyframes grow { to { transform: none; } }
+.tl .head { position: absolute; top: -10px; width: 42px; height: 42px; border-radius: 50%; background: #fff; left: 0; box-shadow: 0 6px 20px #000a; }
+.on .tl .head { animation: scrub 1.4s .4s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes scrub { to { left: calc(45% - 21px); } }
+.tl span { position: absolute; top: 66px; left: 45%; font-size: 36px; font-weight: 800; color: var(--amb); }
+.on .shake { animation: spring 1s cubic-bezier(.34,1.56,.64,1) forwards, sh .5s 1.5s; }
+@keyframes sh { 20%,60% { transform: translateX(-10px) } 40%,80% { transform: translateX(10px) } }
+.pause-ic { width: 140px; height: 140px; border-radius: 50%; border: 10px solid var(--cy); display: grid; place-items: center; }
+.pause-ic::before { content: ""; width: 44px; height: 54px; border-left: 14px solid var(--cy); border-right: 14px solid var(--cy); }
+/* subtítulos */
+.cc { position: absolute; left: 70px; right: 70px; bottom: 96px; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .28em; font-size: 42px; font-weight: 800; line-height: 1.3; text-align: center; letter-spacing: -.01em; }
+.cc span { color: #ffffff55; transition: color .18s; text-shadow: 0 4px 24px #000; }
+.cc span.said { color: #fff; }
+.cc span.said.hl { color: var(--amb); }
+.prog { position: absolute; left: 0; top: 0; height: 10px; background: linear-gradient(90deg, var(--lav), var(--amb)); z-index: 30; width: 0; border-radius: 0 6px 6px 0; }
+.mark { position: absolute; top: 52px; right: 60px; width: 150px; z-index: 30; opacity: .9; }
+body.land h1 { font-size: 112px } body.land h2 { font-size: 84px } body.land .num { font-size: 240px }
+body.land .sc { padding-bottom: 170px } body.land .cc { bottom: 54px; font-size: 36px }
+body.land .clock { width: 300px } body.land .phone { width: 250px } body.land .people { gap: 12px; margin-top: 34px }
+body.land .sub { font-size: 36px }
+
+[data-s=s1]::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 28%, #01061be6 76%, #01061b); }
+.cc span { color:#bdc5df }
+.ov-src { bottom:275px; font-size:26px; text-align:center }
+body.land .ov-src { bottom:190px; font-size:24px }
+body.land .ov-top { top:110px }
+body.land .ov-top .sub { margin-top:22px; max-width:24em }
+body.land [data-s=s5] .tvf { width:83%; align-self:center }
+body.land .bub { font-size:38px; padding:22px 30px }
+body.land [data-s=s6] { padding-bottom:230px }
+[data-s=s6].on .pause-ic { animation-delay:5s }
+[data-s=s6].on .bot { animation-delay:6s }
+[data-s=s6].on .row { animation-delay:8s }
+[data-s=s6].on .sub { animation-delay:10s }
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="dots"></div>
+  <canvas id="fx"></canvas>
   <div class="prog" id="prog"></div>
+  <img class="mark" src="logo.svg" alt="">
+  <div id="cam">
 
-  <!-- s1: problema -->
-  <section class="sc in" data-s="s1">
-    <p class="k">¿Te ha pasado?</p>
-    <h1>«Papá,<br><em>¿puedo ver</em><br>este?»</h1>
-    <div style="margin-top:60px;position:relative"><div class="card3d" style="background-image:url(img/spider.jpg)"></div></div>
-  </section>
-
-  <!-- s2: dato -->
-  <section class="sc in" data-s="s2">
-    <p class="k">CNTV · Chile · 2023</p>
-    <div class="big"><span class="counter" data-to="67.7">0</span><span style="font-size:.45em">%</span></div>
-    <p class="sub">de los adultos que respondieron por niños de <b style="color:#fff">6 a 12 años</b> se preocupa de que vean programas inadecuados para su etapa.</p>
-    <svg viewBox="0 0 200 200" width="300" style="margin-top:50px"><circle cx="100" cy="100" r="80" fill="none" stroke="#8891bc44" stroke-width="22"/><circle cx="100" cy="100" r="80" fill="none" stroke="#ffce35" stroke-width="22" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="502.6" transform="rotate(-90 100 100)" class="arc"/></svg>
-    <p class="src">Consulta voluntaria a denunciantes del CNTV (2023, p. 16). No representa a todo Chile.</p>
-  </section>
-
-  <!-- s3: 18 minutos -->
-  <section class="sc in" data-s="s3" style="align-items:center;text-align:center">
-    <svg viewBox="0 0 200 200" width="520"><circle cx="100" cy="100" r="88" fill="#030921" stroke="#8398ee" stroke-width="8"/><line x1="100" y1="100" x2="100" y2="30" stroke="#ffce35" stroke-width="10" stroke-linecap="round" style="transform-origin:100px 100px;animation:spin 2.4s linear infinite"/><circle cx="100" cy="100" r="9" fill="#fff"/></svg>
-    <h2 style="margin-top:40px">18 minutos<br><span class="lav">vs</span> <em>1 minuto</em></h2>
-    <p class="sub">Por eso hicimos</p>
-    <div class="logo" style="font-size:150px;margin-top:10px"><i style="width:120px;height:120px;border-radius:38px;box-shadow:0 0 0 7px var(--lav)"></i>diip</div>
-  </section>
-
-  <!-- s4: tutor, escena -->
-  <section class="sc in" data-s="s4">
-    <p class="k">App del tutor</p>
-    <h2>Vas <em>directo</em><br>a la escena</h2>
-    <div style="position:relative;margin-top:50px">
-      <div class="tvf" style="background-image:url(img/spider.jpg);animation:kb 7s ease-out both"></div>
-      <div class="ring" style="width:220px;height:220px;left:42%;top:22%"></div>
-    </div>
-    <div class="timeline"><b></b><span>0:09 · araña</span></div>
-  </section>
-
-  <!-- s5: TV + chat -->
-  <section class="sc in" data-s="s5">
-    <p class="k">App del niño · TV, tablet o PC</p>
-    <h2>Elige entre lo<br><em>que aprobaste</em></h2>
-    <div class="tvf" style="background-image:url(img/tv.png);margin-top:50px"></div>
-    <div style="display:flex;flex-direction:column;gap:24px;margin-top:50px">
-      <div class="bub kid">¿Cómo caminaban los dinosaurios?</div>
-      <div class="bub bot">¡Mira «Huellas de dinosaurio»! 🦕</div>
+  <section class="sc world-sc" data-s="s1">
+    <div class="world" id="w1"></div>
+    <div class="ov">
+      <p class="k sp" style="--i:6">Antes de darle play</p>
+      <h1><span class="w" style="--d:8"><span>Miles</span></span> <span class="w" style="--d:9"><span>de</span></span> <span class="w" style="--d:10"><span>capítulos.</span></span><br><span class="w" style="--d:11"><span><em>¿Qué</em></span></span> <span class="w" style="--d:12"><span><em>traen?</em></span></span></h1>
     </div>
   </section>
 
-  <!-- s6: pausa -->
-  <section class="sc in" data-s="s6">
-    <p class="k">Dii, el guía</p>
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <div class="bub kid" style="animation:shake .6s 1.2s">Eres mi único amigo</div>
-      <div class="bub bot">Soy un programa. ¿Quieres mostrarle a alguien de confianza que te gustaría tener compañía?</div>
+  <section class="sc world-sc" data-s="s2">
+    <div class="world" id="w2"></div>
+    <div class="ov ov-top">
+      <p class="k sp" style="--i:10">Consejo Nacional de Televisión · 2023</p>
+      <div class="num sp" style="--i:12"><span class="counter" data-to="67.7">0</span><small>%</small></div>
+      <p class="sub sp" style="--i:14">de los adultos que respondieron por niños de <b style="color:#fff">6 a 12 años</b> se preocupa por programas inadecuados para su etapa.</p>
     </div>
-    <div style="display:flex;gap:20px;margin-top:50px;flex-wrap:wrap"><span class="tag">⏸ Dii se detiene</span><span class="chip">💛 Quiero compañía</span></div>
-    <p class="sub">El tutor recibe solo un aviso. La conversación es del niño.</p>
+    <p class="src ov-src sp" style="--i:16">Consulta voluntaria a denunciantes del CNTV · pág. 16<br>La muestra no representa a todo Chile.</p>
   </section>
 
-  <!-- s7: hackathon -->
-  <section class="sc in" data-s="s7" style="align-items:center;text-align:center">
-    <div style="display:flex;gap:40px;align-items:flex-end">
-      <div class="phone" style="width:340px;animation:float 4s ease-in-out infinite"><div class="scr" style="background-image:url(img/tutor-m.png)"></div></div>
-      <div class="tvf" style="width:560px;background-image:url(img/pausa.png);animation:float 4s 1s ease-in-out infinite"></div>
+  <section class="sc" data-s="s3" style="align-items:center;text-align:center">
+    <div class="clock sp" style="--i:0"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#030921" stroke="#8398ee" stroke-width="10"/><path d="M100 12 A88 88 0 0 1 108 12.4" stroke="#ffce35" stroke-width="10" fill="none"/><line class="hand" x1="100" y1="100" x2="100" y2="28" stroke="#ffce35" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="100" r="10" fill="#fff"/></svg></div>
+    <div class="vs sp" style="--i:1"><span class="x">18 min</span><span class="y">1 min</span></div>
+    <p class="sub sp" style="--i:2;margin-left:auto;margin-right:auto">Por eso creamos</p>
+    <img class="sp" src="logo.svg" style="--i:3;width:520px;margin-top:20px" alt="diip">
+  </section>
+
+  <section class="sc" data-s="s4">
+    <p class="k sp" style="--i:0">App del tutor · teléfono</p>
+    <h2><span class="w" style="--d:0"><span>Directo</span></span> <span class="w" style="--d:1"><span>a</span></span> <span class="w" style="--d:2"><span>la</span></span><br><span class="w" style="--d:3"><span><em>escena</em></span></span></h2>
+    <div class="media sp" style="--i:3;margin-top:60px"><div style="background-image:url(img/spider.jpg)"></div></div>
+    <div class="tl sp" style="--i:4"><b></b><i class="head"></i><span>0:09 · araña</span></div>
+  </section>
+
+  <section class="sc" data-s="s5">
+    <p class="k sp" style="--i:0">App del niño · TV, tablet o PC</p>
+    <h2><span class="w" style="--d:0"><span>Elige</span></span> <span class="w" style="--d:1"><span>entre</span></span> <span class="w" style="--d:2"><span>lo</span></span><br><span class="w" style="--d:3"><span><em>aprobado</em></span></span></h2>
+    <div class="tvf sp" style="--i:3;margin-top:56px;background-image:url(img/tv.png)"></div>
+    <div style="display:flex;flex-direction:column;gap:22px;margin-top:56px">
+      <div class="bub kid sp" style="--i:5">¿Cómo caminaban los dinosaurios?</div>
+      <div class="bub bot sp" style="--i:7">¡Mira «Huellas de dinosaurio»! 🦕</div>
     </div>
-    <p class="k" style="margin-top:60px">Prototipo · Hackaconce 2026</p>
-    <h2 style="font-size:72px;margin-top:14px">Track 4 · <em>Personas vulnerables</em></h2>
   </section>
 
-  <!-- s8: cierre -->
-  <section class="sc in" data-s="s8" style="align-items:center;text-align:center">
-    <div class="logo"><i></i>diip</div>
-    <h2 style="margin-top:50px;font-size:70px">Tú revisas la escena.<br><em>Ellos eligen qué ver.</em></h2>
+  <section class="sc" data-s="s6">
+    <p class="k sp" style="--i:0">Una regla, no un perfil</p>
+    <h2 style="font-size:84px"><span class="w" style="--d:0"><span>¿Y</span></span> <span class="w" style="--d:1"><span>si</span></span> <span class="w" style="--d:2"><span>depende</span></span> <span class="w" style="--d:3"><span>de</span></span> <span class="w" style="--d:4"><span>la</span></span> <span class="w" style="--d:5"><span><em>IA</em></span></span><span class="w" style="--d:6"><span>?</span></span></h2>
+    <div style="display:flex;flex-direction:column;gap:26px;margin-top:50px">
+      <div class="bub kid sp shake" style="--i:4">Eres mi único amigo</div>
+      <div class="pause-ic sp" style="--i:6;align-self:center;margin:10px 0"></div>
+      <div class="bub bot sp" style="--i:7">Soy un programa. ¿Quieres mostrarle a alguien de confianza que te gustaría tener compañía?</div>
+    </div>
+    <div class="row sp" style="--i:9;margin-top:40px"><span class="tag y">⏸ Dii se detiene</span><span class="tag g">Busca a una persona</span></div>
+    <p class="sub sp" style="--i:10;font-size:32px">Dii reacciona a <b style="color:#fff">esa frase</b>, en ese momento. No analiza al niño, no lo puntúa y no guarda la conversación.</p>
   </section>
 
-  <div class="wipe" id="wipe"></div>
+  <section class="sc" data-s="s7" style="align-items:center;text-align:center">
+    <div style="display:flex;gap:36px;align-items:flex-end;justify-content:center">
+      <div class="phone sp" style="--i:0"><div style="background-image:url(img/tutor-m.png)"></div></div>
+      <div class="tvf sp" style="--i:1;width:560px;background-image:url(img/pausa.png)"></div>
+    </div>
+    <p class="k sp" style="--i:2;margin-top:70px">Hackaconce 2026 · Prototipo</p>
+    <h2 class="sp" style="--i:3;font-size:74px">Desafío 4<br><em>Personas vulnerables</em></h2>
+  </section>
+
+  <section class="sc" data-s="s8" style="align-items:center;text-align:center">
+    <svg class="logo" viewBox="10 10 440 230" aria-label="diip">
+      <g fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+        <circle class="st" style="--i:0" cx="78" cy="138" r="48"/><path class="st" style="--i:1" d="M126 30 V186"/>
+        <path class="st" style="--i:2" d="M188 100 V186"/><path class="st" style="--i:3" d="M250 100 V186"/>
+        <path class="st" style="--i:4" d="M312 100 V222"/><circle class="st" style="--i:5" cx="360" cy="138" r="48"/>
+      </g>
+      <circle class="dot a" cx="188" cy="50" r="22" fill="#8398ee"/><circle class="dot b" cx="250" cy="50" r="22" fill="#ffce35"/>
+      <path class="play" d="M347 116 L381 138 L347 160 Z" fill="#ffce35" stroke="#ffce35" stroke-width="6" stroke-linejoin="round"/>
+    </svg>
+    <h2 class="sp" style="--i:9;font-size:72px;margin-top:60px">Tú revisas la escena.<br><em>Ellos eligen qué ver.</em></h2>
+  </section>
+  </div>
   <div class="cc" id="cc"></div>
 </div>
 
 <script>
+// Subtítulos: lo que se ve escrito (con siglas y marca correctas). La voz pronuncia «Dip», «Di» y nombres completos.
 const LINES = {
-  s1: "¿Te ha pasado? Tu hija te pide ver un capítulo, y tú no tienes idea de qué trae.",
-  s2: "Dos de cada tres adultos que respondieron por niños de 6 a 12 años se preocupan por lo que ven.",
-  s3: "Y nadie tiene 18 minutos para verlo antes. Por eso hicimos Diip.",
-  s4: "Con Diip vas directo a la escena que te preocupa. ¿Una araña en el segundo 9? La miras y decides.",
-  s5: "En la tele, tu hija elige solo entre lo que aprobaste y conversa con Dii, nuestro guía.",
-  s6: "Si le dice a Dii que es su único amigo, Dii se detiene y la invita a buscar a alguien de confianza.",
-  s7: "Un prototipo que armamos en la Hackaconce 2026, Track 4.",
+  s1: "Hay miles de capítulos para niños. Y ninguno te dice qué trae adentro.",
+  s2: "Casi 7 de cada 10 adultos que respondieron por niños de 6 a 12 años dijeron que eso les preocupa.",
+  s3: "El capítulo dura 18 minutos. Tú tienes uno. Por eso creamos Diip.",
+  s4: "Desde tu teléfono vas directo a la escena. ¿Una araña en el segundo 9? La miras… y decides tú.",
+  s5: "En la tele, tu hija elige solo entre lo aprobado. Y puede conversar con Dii, nuestro guía.",
+  s6: "¿Y si un niño empieza a depender de la IA? Si le dice a Dii que es su único amigo, Dii se detiene y lo anima a buscar a una persona de confianza. Es una regla ante esa frase. No perfila al niño ni guarda lo que escribe.",
+  s7: "Lo armamos en la Hackaconce 2026, para el desafío de personas vulnerables. Todavía es un prototipo.",
   s8: "Diip. Tú revisas la escena. Ellos eligen qué ver.",
 };
+const HL = /^(Diip\.?|Dii,?|escena\.?|aprobado\.?|confianza\.?|único|uno\.|18|7|10|miles|adentro.|depender|IA?|programa|persona)$/;
+// Cámara: inclinación por escena (rotX, rotY, z)
+const CAM = { s1: [0, 0, 0], s2: [0, 0, 0], s3: [0, 0, 30], s4: [5, 6, 0], s5: [-4, -5, -20], s6: [3, 4, 10], s7: [-2, -3, -30], s8: [0, 0, 40] };
 const params = new URLSearchParams(location.search);
 if (params.get("f") === "land") document.body.classList.add("land");
-const DUR = window.__DUR || { s1: 4.13, s2: 10.96, s3: 4.04, s4: 6.18, s5: 5.67, s6: 6.69, s7: 4.97, s8: 3.62 };
-const GAP = 0.35, START = 0.5;
+const DUR = window.__DUR || { s1: 4.18, s2: 9.15, s3: 3.95, s4: 6.97, s5: 5.25, s6: 15.7, s7: 6.27, s8: 3.3 };
+const GAP = 0.55, START = 1.4;
 const order = Object.keys(LINES);
 const cues = []; let t = START;
-for (const id of order) { cues.push({ id, t }); t += DUR[id] + GAP; }
+for (const id of order) { cues.push({ id, t, d: DUR[id] }); t += DUR[id] + GAP + (id === "s1" ? 1.2 : id === "s2" ? 1.6 : id === "s6" ? 0.35 : 0); }
 const TOTAL = t + 2.6;
 window.__CUES = cues; window.__TOTAL = TOTAL;
+
+// personas del dato: 10x? puntos, 68 % resaltados
+const pp = document.getElementById("people");
+if (pp) {
+const N = 30; for (let i = 0; i < N; i++) { const e = document.createElement("i"); e.style.setProperty("--n", i); if (i < Math.round(N * .677)) e.className = "hit"; pp.appendChild(e); }
+}
+
+// Mundos de círculos: estructura fija, la cámara hace el trabajo (puesta en escena + timing).
+function pop(el, delay, sz) {
+  // anticipación → estirar/comprimir → asentamiento
+  el.animate([
+    { transform: "scale(0)" },
+    { transform: "scale(.85,1.2)", offset: .45 },
+    { transform: "scale(1.15,.88)", offset: .7 },
+    { transform: "scale(.97,1.03)", offset: .86 },
+    { transform: "scale(1)" },
+  ], { duration: 620, delay, fill: "forwards", easing: "cubic-bezier(.3,0,.2,1)" });
+}
+function cam(world, frames, dur) {
+  // slow in / slow out con anticipación al inicio y follow-through al final
+  return world.animate(frames, { duration: dur, fill: "forwards", easing: "linear" });
+}
+function buildW1() {
+  const w = document.getElementById("w1"); w.innerHTML = "";
+  const N = 21, gap = 64, R = 46;
+  const els = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const e = document.createElement("i"); const cx = (x - 10) * gap, cy = (y - 10) * gap;
+    const center = x === 10 && y === 10;
+    e.className = "c " + (center ? "pl" : "q");
+    const col = center ? "#ffce35" : ["#8398ee", "#2a3577", "#141d48", "#92edee"][(x * 7 + y * 3) % 4];
+    Object.assign(e.style, { left: cx - R / 2 + "px", top: cy - R / 2 + "px", width: R + "px", height: R + "px", background: col, fontSize: R * .5 + "px" });
+    if (!center && col !== "#2a3577" && col !== "#141d48") e.style.opacity = ".9";
+    w.appendChild(e); els.push({ e, d: Math.hypot(x - 10, y - 10), center });
+  }
+  return { w, els };
+}
+function playW1() {
+  const { w, els } = buildW1();
+  els.filter(o => o.center).forEach(o => pop(o.e, 0));
+  // anticipación: empuja hacia adentro, luego se aleja con slow-out y un leve rebote
+  cam(w, [
+    { transform: "scale(12)" , offset: 0 },
+    { transform: "scale(13.2)", offset: .14, easing: "cubic-bezier(.7,0,.2,1)" },
+    { transform: "scale(1.12) rotate(-4deg)", offset: .82, easing: "cubic-bezier(.2,.8,.2,1)" },
+    { transform: "scale(1) rotate(-3deg)", offset: 1 },
+  ], 3600);
+  // los demás aparecen en onda desde el centro (acción superpuesta)
+  els.filter(o => !o.center).forEach(o => pop(o.e, 450 + o.d * 70));
+}
+function playW2() {
+  const w = document.getElementById("w2"); w.innerHTML = "";
+  const N = 10, gap = 74, R = 52, hits = 68, els = [];
+  for (let i = 0; i < 100; i++) {
+    const x = i % N, y = Math.floor(i / N);
+    const e = document.createElement("i"); e.className = "c";
+    // cabeza + hombros: persona hecha de dos círculos
+    Object.assign(e.style, { left: (x - 4.5) * gap - R / 2 + "px", top: (y - 4.5) * gap - R / 2 + "px", width: R + "px", height: R + "px", background: "#2a3577" });
+    w.appendChild(e); els.push({ e, x, y });
+  }
+  const first = els[44]; first.e.style.background = "#ffce35"; pop(first.e, 100);
+  const compact = document.body.classList.contains("land");
+  cam(w, [
+    { transform: "translate(0px, 260px) scale(9)", offset: 0 },
+    { transform: "translate(0px, 260px) scale(9.8)", offset: .12, easing: "cubic-bezier(.7,0,.2,1)" },
+    { transform: compact ? "translateY(145px) scale(.54)" : "translateY(140px) scale(1.04)", offset: .8, easing: "cubic-bezier(.2,.8,.2,1)" },
+    { transform: compact ? "translateY(145px) scale(.52)" : "translateY(140px) scale(1)", offset: 1 },
+  ], 3200);
+  els.forEach((o) => { if (o !== first) pop(o.e, 600 + (Math.abs(o.x - 4) + Math.abs(o.y - 4)) * 60); });
+  // ola ámbar: 68 de 100 se iluminan (exageración leve en el brillo)
+  const order = els.map((o, i) => i).sort((a, b) => ((a * 37) % 100) - ((b * 37) % 100)).slice(0, hits);
+  order.forEach((i, k) => setTimeout(() => {
+    const e = els[i].e; e.style.transition = "background .25s, box-shadow .4s"; e.style.background = "#ffce35"; e.style.boxShadow = "0 0 26px #ffce3599";
+    e.animate([{ transform: "scale(1)" }, { transform: "scale(1.35,.8)" }, { transform: "scale(.9,1.12)" }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" });
+  }, 3400 + k * 38));
+}
+window.__worlds = { s1: playW1, s2: playW2 };
 
 function fit() { const s = document.getElementById("stage"); const k = Math.min(innerWidth / s.offsetWidth, innerHeight / s.offsetHeight); s.style.transform = `scale(${k})`; }
 addEventListener("resize", fit); fit();
 
-let cur = null;
-function show(id) {
-  if (id === cur) return; cur = id;
-  const w = document.getElementById("wipe"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go");
+// Fondo: partículas suaves que reaccionan al cambio de escena (canvas 2D, barato)
+const cv = document.getElementById("fx"), cx = cv.getContext("2d");
+const st = document.getElementById("stage");
+cv.width = st.offsetWidth; cv.height = st.offsetHeight;
+const P = Array.from({ length: 70 }, (_, i) => ({ x: (i * 197) % cv.width, y: (i * 331) % cv.height, r: 2 + (i % 5), v: .2 + (i % 7) * .07, c: i % 3 }));
+let burst = 0, hue = 0;
+function drawFx(time) {
+  const g = cx.createRadialGradient(cv.width * .8, cv.height * .12, 0, cv.width * .8, cv.height * .12, cv.height * .7);
+  g.addColorStop(0, `rgba(131,152,238,${.28 + burst * .25})`); g.addColorStop(1, "rgba(1,6,27,0)");
+  cx.fillStyle = "#01061b"; cx.fillRect(0, 0, cv.width, cv.height); cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height);
+  const g2 = cx.createRadialGradient(0, cv.height, 0, 0, cv.height, cv.height * .6);
+  g2.addColorStop(0, "rgba(255,206,53,.16)"); g2.addColorStop(1, "rgba(1,6,27,0)"); cx.fillStyle = g2; cx.fillRect(0, 0, cv.width, cv.height);
+  // anillos concéntricos redondeados (sistema gráfico del pitch), expandiéndose lento
+  cx.save(); cx.translate(cv.width * .5, cv.height * .46); cx.lineWidth = 2;
+  for (let k = 0; k < 9; k++) {
+    const r = ((time / 40 + k * 120) % 1080) + 40, a = Math.max(0, .16 - r / 9000) * (1 + burst);
+    cx.strokeStyle = `rgba(131,152,238,${a})`; cx.beginPath(); cx.roundRect(-r, -r, r * 2, r * 2, r * .42); cx.stroke();
+  }
+  cx.restore();
+  for (const p of P) {
+    p.y -= p.v * (1 + burst * 6); if (p.y < -10) p.y = cv.height + 10;
+    const x = p.x + Math.sin(time / 1400 + p.y / 120) * 14;
+    cx.beginPath(); cx.arc(x, p.y, p.r, 0, 7);
+    cx.fillStyle = p.c === 0 ? "rgba(255,206,53,.35)" : p.c === 1 ? "rgba(131,152,238,.35)" : "rgba(146,237,238,.25)"; cx.fill();
+  }
+  burst *= .94;
+}
+
+let cur = null, words = [], lineStart = 0, lineDur = 1;
+function show(id, now) {
+  if (id === cur) return;
+  const prev = cur && document.querySelector(`.sc[data-s="${cur}"]`);
+  if (prev) { prev.classList.add("out"); prev.classList.remove("on"); setTimeout(() => prev.classList.remove("out"), 520); }
+  cur = id; burst = 1;
+  const [rx, ry, z] = CAM[id];
+  document.getElementById("cam").style.transform = `translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
   setTimeout(() => {
-    document.querySelectorAll(".sc").forEach((s) => s.classList.toggle("on", s.dataset.s === id));
-    document.getElementById("cc").innerHTML = `<span>${LINES[id]}</span>`;
+    document.querySelectorAll(".sc").forEach((s) => { if (s.dataset.s === id) { s.classList.add("on"); } });
+    window.__worlds[id]?.();
     const c = document.querySelector(`.sc[data-s="${id}"] .counter`);
-    if (c) { const to = +c.dataset.to, t0 = performance.now(); const step = (n) => { const p = Math.min(1, (n - t0) / 1600); c.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(1).replace(".", ","); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-    const arc = document.querySelector(`.sc[data-s="${id}"] .arc`);
-    if (arc) { arc.style.transition = "none"; arc.style.strokeDashoffset = 502.6; void arc.getBoundingClientRect(); arc.style.transition = "stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1)"; arc.style.strokeDashoffset = 502.6 * (1 - .677); }
-  }, 420);
+    if (c) { const to = +c.dataset.to, t0 = performance.now(); const step = (n) => { const p = Math.min(1, (n - t0) / 1700); c.textContent = (to * (1 - Math.pow(1 - p, 4))).toFixed(1).replace(".", ","); if (p < 1) requestAnimationFrame(step); }; setTimeout(() => requestAnimationFrame(step), 500); }
+  }, prev ? 380 : 0);
+  const cc = document.getElementById("cc");
+  cc.innerHTML = LINES[id].split(" ").map((w) => `<span${HL.test(w) ? ' class="hl"' : ""}>${w}</span>`).join("");
+  words = [...cc.children];
 }
 let t0 = null;
 function tick(now) {
   if (t0 === null) t0 = now;
   const el = (now - t0) / 1000;
-  let active = order[0];
-  for (const c of cues) if (el >= c.t - 0.45) active = c.id;
-  show(active);
+  let active = cues[0];
+  for (const c of cues) if (el >= c.t - 0.5) active = c;
+  show(active.id, now);
+  // karaoke: palabras dichas según el progreso de la frase
+  const p = Math.max(0, Math.min(1, (el - active.t) / active.d));
+  const n = Math.ceil(p * words.length);
+  const page = Math.floor(Math.max(0, n - 1) / 7);
+  words.forEach((w, i) => {
+    w.style.display = Math.floor(i / 7) === page ? "" : "none";
+    w.classList.toggle("said", i < n);
+  });
+  drawFx(now);
   document.getElementById("prog").style.width = Math.min(100, (el / TOTAL) * 100) + "%";
   if (el < TOTAL) requestAnimationFrame(tick); else window.__DONE = true;
 }

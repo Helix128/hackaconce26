@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 440 230" role="img" aria-label="diip">
+  <!-- Logo Diip: «d» redonda, dos «i» cuyos puntos son dos miradas (lavanda = tutor, ámbar = niño) y «p» con botón de play en el ojo. -->
+  <g fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <!-- d -->
+    <circle class="st" cx="78" cy="138" r="48"/>
+    <path class="st" d="M126 30 V186"/>
+    <!-- i -->
+    <path class="st" d="M188 100 V186"/>
+    <!-- i -->
+    <path class="st" d="M250 100 V186"/>
+    <!-- p -->
+    <path class="st" d="M312 100 V222"/>
+    <circle class="st" cx="360" cy="138" r="48"/>
+  </g>
+  <!-- miradas -->
+  <circle class="dot a" cx="188" cy="50" r="22" fill="#8398ee"/>
+  <circle class="dot b" cx="250" cy="50" r="22" fill="#ffce35"/>
+  <!-- play dentro de la p -->
+  <path class="play" d="M347 116 L381 138 L347 160 Z" fill="#ffce35" stroke="#ffce35" stroke-width="6" stroke-linejoin="round"/>
+</svg>

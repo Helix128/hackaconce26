@@ -1,5 +1,7 @@
 # Demo integrada y criterios de decisión
 
+[Plan de desarrollo web con dos vistas, fuentes públicas y Haiku 4.5](plan-demo-web.md)
+
 **Estado actual.** Diseño de prueba. No se ha ejecutado ni se ha medido ahorro de tiempo, adopción, precisión, seguridad o mejora del vínculo familiar.
 
 ## Recorrido para el jurado

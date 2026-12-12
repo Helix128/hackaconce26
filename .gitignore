@@ -8,3 +8,6 @@ AGENTS.md
 
 # PDFs con marca de agua (se conservan solo en local)
 tracks/*.pdf
+
+.claude/settings.local.json
+.env

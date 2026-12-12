@@ -1,0 +1,43 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+Ya, pasa que, de nuevo, todo de nuevo. Un niño que tiene acceso a esta información desde muy temprana edad recibe información que es adelantada a su proceso de madurez. ¿En qué sentido? Que recibe información que uno en un desarrollo en donde la tecnología no era tan avanzada llegaban conceptos más relacionados a la adultez en una edad más tardía de lo que está llegando en la actualidad.
+
+Que hasta niños de 6 a 11 años ya manejan informaciones como consumo de drogas, relaciones sexuales y un sinfín de temas que no le toman el peso necesario porque no tienen la madurez necesaria para entenderlos y manejarlos como realmente son. Esto debido al acceso a internet desde muy temprana edad en donde adicionalmente no hay un espacio diseñado para los niños en este internet de hoy en día. Algo complejo es que los niños no solamente se relacionan entre niños del mismo grupo sino que todo el tema de estar tan conectados lo lleva a interactuar con personas de distintos grupos etarios que puede llevar como algo problemático.
+
+De hecho, por ejemplo, tuvimos un caso registrado donde había un chico con una cierta neurodivergencia que estaba teniendo un comportamiento inapropiado con estos chicos. Y había una diferencia de unos 5 años más relevante. Y, por ejemplo, obviamente esto era una situación que había que atender pero que de repente igual hubo algunos hitos que a vista de los apoderados fueron agravantes pero que venían como a partir de un malentendido por el tipo de contenido.
+
+Porque, por ejemplo, en una de las conversaciones había un speaker que decía algo así como Ahora todos vamos a morir. Y ellos pensaban que era como una especie de amenaza pero en realidad correspondía a un diálogo de una película infantil. Entonces, como que, a ojos de un papá, claro, ahí es raro.
+
+Pero entre lenguaje de niños era como, mira, la escena de la película. Igual esto no sé si va en la grabación pero está pasando que igual tenemos un sesgo, somos cuatro hombres, ¿cachai? Como que estamos viendo solamente la perspectiva del niño, no de la niña. Y ahí, no sé, tenemos que ver en las bases también como es el tema del problema porque también limpiaron estudios y cuestiones que también deberíamos incluirlo en nuestro estudio.
+
+Y que otras cosas ya existen porque seguro que hay gente que ya está trabajando en esto. También tenemos que buscar eso como soluciones que ya se han propuesto. Y definir muy bien el problema porque está el problema, claro, del contenido, de interacción con otras edades, esto como el, ¿cómo le llaman? grooming, creo.
+
+Ahí tenemos que elegir bien el problema todavía. O sea, ya como que nos vamos achicando pero todavía tenemos que elegir un problema más puntual. Claro.
+
+Y creo que está interesante esto de pensar en casos. Como el caso que dijiste tú, eso como que al tiro achica la cancha. ¿Se les vienen otros casos a la vez? Así como casos, no.
+
+Estaba pensando como en la solución práctica pero no quiero como decirlo al tiro porque siento que podríamos caer en eso como de enamorarnos de la solución. Yo creo que no está de más decirlo. Pero por ejemplo, no sé, una cuestión que sea difícil como desactivación por parte del niño pero que esté como constantemente monitoreando el computador como la pantalla.
+
+Porque por ejemplo, no sé, entiendo que había como los antiguos, como que te permite bloquear páginas, te permite como específico y es como bien manual. Pero por ejemplo, no sé, imagínate que un niño está jugando Roblox, jugando LOL, y de repente en el chat aparece como, no sé, amenazas de muerte o algo así, algo que te apague la pantalla. Como un agente que esté como escaneando la pantalla, el contenido que se ve y de repente se apaga.
+
+Y quieres mandarle un mensaje por WhatsApp al papá, oye, pasó esto, tenés que restablecer el PC haciendo esto otro. Claro, me pasa eso mismo. Que por ejemplo, las plataformas, si bien tienen como su control parental, por ejemplo en Youtube, y está pensado para proteger a los niños de contenido inadecuado, realmente está más pensado para que generen dinero para ellos también.
+
+Entonces realmente no hacen un filtro real de las cosas que le pueden salir o las cosas que... porque igual ahí se filtran cosas raras, entonces igual le... pero le interesa más generar el dinero más que la protección, ¿cachai? Entonces claro, pues sí tiene sentido como hacer algo más, realmente pensando en la protección de estas personas vulnerables al final, que están expuestas a estas cosas que estas plataformas no están filtrando, y claro, algo externo enfocado realmente en la protección, no en generar un algoritmo para seguir enganchando a la persona, ¿cachai? Igual tiene sentido. Como tomando de lo que decís, como algo externo que lee como esto y bloquea, o muestra esto y bloquea, claro. Veo que nos estamos acercando, pero igual todavía no parece como un problema tan tangible, porque como, no sé, bloqueo o monitoreo de contenido.
+
+Es que el problema como tal es la exposición, ¿cachai? Como exposición de contenido no adecuado hasta medianas infancias. Y claro, en verdad pues ya al niño no le duela inmediatamente porque no lo va a comprender, o quizás si es que son amenazas más claras, así como amenaza de muerte, amenaza de como voy a ir a tu casa y voy a buscar a tus papás, ¿cachai? Como que eso es algo que el niño entiende, pero de repente hay un daño que pasa súper fiola y que en realidad es un dolor para los papás. Por ejemplo, algo que sí nosotros notábamos mucho en Scout, es como cuando de repente los niños estaban teniendo como comportamiento hipersexualizado, y generalmente esto terminaba en una derivación como tratando de activar las redes con los papás y que ellos activaran la red en el colegio, porque esto era como indicadores de que algo estaba pasando.
+
+Y podía ser desde, por ejemplo, no sé, alguna situación muy grave como de algún tipo de abuso, hasta simplemente como la exposición en redes sociales, así como, no sé, alguien en Roblox me dijo tal cosa y yo lo repito porque me parece gracioso. Claro, claro. ¿Duele bien el peso? Sí, y al final eso se transforma como en un dolor para el papá porque es como, mi niño no entiende lo que está repitiendo, ¿cachai? Y como esto le va a afectar su relación interpersonal en un futuro.
+
+Me hace pensar un poco en lo que también pasa con lo de la IA, en el fondo de cómo se hace una documentación, como estos guardrails, que le llaman guardrails, que para guiar a una IA y se hacen estas estructuras de carpetas con archivos markdown para orientar a la IA y que dé cosas más alineadas con lo que uno quiere. ¿Cómo hacer una lógica similar pero con el contenido que quiero que mi hijo consuma en el fondo y con, como, porque en el fondo algo que veo mucho es que los papás, por ejemplo, le dejan YouTube Kids a los niños, y eso de alguna forma los deja tranquilos, pero igual en YouTube Kids pueden aparecer buenas. O no sé, quizás Roblox, no sé si tendrá sus formas de encauzar cosas.
+
+¿Qué haces? A ver, estoy descargando los papers. Es bacán. Buena, eso.
+
+Pero en el fondo, ¿cómo aplicar un poco esta lógica de qué tipo de cosas quiero que mi hijo interactúe, pero sin ser ultra...? Porque si es que uno es demasiado restrictivo, van a hackear la web. Sí, es el problema, un niño que lo restringe mucho no es como que vaya a quedar soltito, va a aprender a mentir, ¿no? Exactamente. Acá ya conozco el caso de un niño que, por ejemplo, no lo dejaron usar el celular, pero encontró, había un celular que estaba así para abajo, y fueron los papás después a agarrar el celular, y estaba solo la carcasa.
+
+El niño ya sacaba el celular. O, no sé, pues si se bloqueaba con la huella digital, el papá dormía, iba y le bloqueaba el celular. Como que se la rebuscan.
+
+Se lo gastan. Si su incentivo es jugar. Sí.
+
+¿Realmente no? Sí. Voy a ir transcribiendo esto por mientras.
+
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)

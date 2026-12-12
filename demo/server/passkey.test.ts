@@ -35,7 +35,7 @@ function authenticator() {
 }
 
 function authData(opts: { rpId?: string; flags?: number; count?: number; cred?: { credId: Buffer; cose: Map<V, V> } }): Buffer {
-  const parts = [sha(Buffer.from(opts.rpId ?? "localhost")), Buffer.from([opts.flags ?? 0x05]), Buffer.alloc(4)];
+  const parts: Buffer[] = [sha(Buffer.from(opts.rpId ?? "localhost")), Buffer.from([opts.flags ?? 0x05]), Buffer.alloc(4)];
   parts[2].writeUInt32BE(opts.count ?? 0);
   if (opts.cred) {
     const len = Buffer.alloc(2);

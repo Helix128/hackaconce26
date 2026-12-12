@@ -23,4 +23,4 @@ required_sections:
 - [ ] T015: Guion automático de la demo, video de respaldo y bloque de demo en el pitch | depends: T014 | accepts: AC-017 | files: demo/scripts/autodemo.mjs, docs/presentacion/demo | class: impl
 - [ ] T016: Passkey WebAuthn para el tutor además del PIN | depends: T008 | accepts: AC-018 | files: demo/server/passkey.ts, demo/app/api/passkey | class: impl
 - [ ] T017: Chat libre con guardas locales para niño y tutor | depends: T009 | accepts: AC-019 | files: demo/server/chat.ts, demo/server/chat.test.ts, demo/app/api/chat | class: impl
-- [ ] T018: Rediseño de layout TV y tutor según propuesta elegida | depends: T014, T016, T017 | accepts: AC-020 | files: demo/app/tv, demo/app/tutor, demo/app/diip.css | class: impl
+- [ ] T018: Rediseño de layout TV y tutor según propuesta elegida (avance: jerarquía de `/tutor` y cierre de solicitudes; falta la TV) | depends: T014, T016, T017 | accepts: AC-020 | files: demo/app/tv, demo/app/tutor, demo/app/diip.css, demo/app/api/guide, demo/server/guide.ts | class: impl

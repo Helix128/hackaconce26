@@ -44,7 +44,7 @@ Solo al confirmar se simula en el panel local el evento `{"action":"REQUEST_COMP
 
 > ¿Puedes venir un momento? Me gustaría que viéramos algo juntos.
 
-No incluir el mensaje original, el turno, el título, el motivo, una etiqueta de riesgo ni el estado del guía. No enviar notificaciones externas. Cancelar deja el panel intacto. Pedir permiso para un episodio es un flujo distinto que puede incluir título y versión. La recepción simulada no demuestra que una persona haya acudido.
+No incluir el mensaje original, el turno, el título, el motivo, una etiqueta de riesgo ni el estado del guía. No enviar notificaciones externas. Cancelar deja el panel intacto. El tutor cierra la invitación con «Ya voy», lo que la borra sin dejar historial. Pedir permiso para un episodio es un flujo distinto que puede incluir título y versión. La recepción simulada no demuestra que una persona haya acudido.
 
 ## Pruebas para el jurado
 

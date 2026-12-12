@@ -5,8 +5,8 @@ import { isPlayable, versionStatus, type Decision } from "./types.ts";
 
 const [evita, consulta] = criteria;
 const byId = (id: string) => versions.find((v) => v.id === id)!;
-const decide = (versionId: string, fileHash: string, verdict: Decision["verdict"]): Decision => ({
-  versionId, fileHash, criterionId: "x", verdict, decidedAt: "2026-12-12T00:00:00Z",
+const decide = (versionId: string, fileHash: string, verdict: Decision["verdict"], criterionId = consulta.id): Decision => ({
+  versionId, fileHash, criterionId, verdict, decidedAt: "2026-12-12T00:00:00Z",
 });
 
 test("misma marca, dos familias, dos estados distintos", () => {
@@ -36,4 +36,16 @@ test("versión sin revisión completa no se puede aprobar", () => {
 test("los identificadores de versión son únicos y las huellas distintas", () => {
   assert.equal(new Set(versions.map((v) => v.id)).size, versions.length);
   assert.equal(new Set(versions.map((v) => v.fileHash)).size, versions.length);
+});
+
+test("aprobada en una familia no es reproducible en la otra", () => {
+  const v = byId("huellas@1");
+  const d = decide(v.id, v.fileHash, "aprobada", consulta.id);
+  assert.equal(isPlayable(v, consulta, d), true);
+  assert.equal(isPlayable(v, evita, d), false);
+});
+
+test("duración cero nunca cuenta como revisada", () => {
+  const v = { ...byId("huellas@1"), durationSec: 0, reviewedSec: 0 };
+  assert.equal(isPlayable(v, consulta, decide(v.id, v.fileHash, "aprobada")), false);
 });

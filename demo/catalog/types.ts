@@ -103,7 +103,7 @@ export interface VersionStatus {
   reason: string;
 }
 
-export const isFullyReviewed = (v: Version): boolean => v.reviewedSec >= v.durationSec;
+export const isFullyReviewed = (v: Version): boolean => v.durationSec > 0 && v.reviewedSec >= v.durationSec;
 
 /**
  * Estado de una versión para una familia.
@@ -119,7 +119,8 @@ export function versionStatus(
   if (!isFullyReviewed(v)) {
     return { light: "amarillo", label: "Pendiente", reason: "Falta revisar la versión completa" };
   }
-  if (decision && decision.versionId === v.id) {
+  // Una decisión vale solo para su familia y su versión; las demás se ignoran.
+  if (decision && decision.versionId === v.id && decision.criterionId === criterion.id) {
     if (decision.fileHash !== v.fileHash) {
       return { light: "amarillo", label: "Pendiente", reason: "Cambió la versión; hay que revisarla de nuevo" };
     }

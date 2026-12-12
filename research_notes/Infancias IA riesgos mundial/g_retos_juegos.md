@@ -1,0 +1,84 @@
+# Retos virales y juegos en línea como vías de riesgo para niños de 6 a 12 años (mundial, 2022-2026)
+
+Nota metodológica: cobertura parcial (herramienta Firecrawl con límite de tasa; se usó búsqueda web estándar). Casi todas las cifras provienen de resúmenes de búsqueda y prensa, no de lectura completa del original. Verificar antes de citar en el informe final. Ofcom (403) y la demanda de Luisiana (PDF ilegible) no se pudieron leer completos.
+
+## 1. Datos sobre niños de 6-12 que ven o participan en retos virales peligrosos (blackout, imanes, fármacos, fuego, TikTok) y críticas a la sobre-atribución
+
+### Takeaway
+Hay casos documentados de niños de 12 años o menos fallecidos en el "blackout challenge", pero los conteos provienen de recopilaciones periodísticas, no de registros oficiales, y la atribución causal de cada muerte a un reto es débil en varios casos. La encuesta de TikTok es de adolescentes (13-19) y sugiere baja participación en retos realmente peligrosos. No se halló un estudio sistemático de 6-12 sobre imanes, fármacos o fuego como "reto".
+
+### Cited Findings
+- Bloomberg Businessweek recopiló (noticias, expedientes judiciales, entrevistas con familias) al menos 15 niños de 12 años o menos muertos mientras se grababan haciendo el "blackout challenge" en 18 meses antes de nov. 2022, más 5 de 13-14 años (total ~20). Es un conteo periodístico, no oficial — [Bloomberg](https://www.bloomberg.com/news/articles/2022-11-30/video-how-tiktok-struggles-to-moderate-viral-challenges-limit-underage-users); [Yahoo/resumen](https://news.yahoo.com/tiktok-blackout-challenge-linked-deaths-093357105.html?fr=sycsrp_catchall); [Daily Beast](https://www.thedailybeast.com/tiktoks-viral-blackout-challenge-killed-at-least-20-kids-in-last-18-months?via=twitter_page) (titula "al menos 20").
+- El "choking game"/asfixia autoinfligida es anterior a TikTok. Un estudio del CDC (2008) contó 82 muertes probables por "choking game" en 6-19 años entre 1995 y 2007; no es el mismo fenómeno que el reto en TikTok y cubre un rango de edad amplio — [Wikipedia (secundaria, remite al CDC)](https://en.wikipedia.org/wiki/Blackout_challenge). Cifra a verificar contra MMWR original.
+- Críticas de atribución: Insider no halló evidencia de que una niña de 10 años (Nylah Anderson) conociera el reto por un video de TikTok según su reporte; el reto existía antes de TikTok; las atribuciones policiales pueden ser preliminares — [Yahoo/Insider](https://news.yahoo.com/police-said-child-died-blackout-205054811.html); [Wikipedia](https://en.wikipedia.org/wiki/Blackout_challenge). Aviso: la parte de Insider viene vía resumen, no leída en origen.
+- Anderson v. TikTok (3.er Circuito, ago. 2024): niña de 10 años; el tribunal dictaminó que la Sección 230 no protege a TikTok por lo que su algoritmo recomendó en el For You (promoción del video no dependía de entrada específica del usuario) y devolvió el caso para el reclamo de negligencia. Mantiene inmunidad por mero alojamiento. Críticas de fondo de Eric Goldman y EPIC — [ABA Journal](https://abajournal.com/news/article/tiktok-algorithm-eliminates-defense-in-suit-alleging-blackout-challenge-led-to-death-3rd-circuit-says); [Goldman](https://blog.ericgoldman.org/archives/2024/08/bonkers-opinion-repeals-section-230-in-the-third-circuit-anderson-v-tiktok.htm); [EPIC](https://epic.org/in-anderson-v-tiktok-the-third-circuit-applies-questionable-first-amendment-reasoning-to-arrive-at-the-correct-section-230-outcome/); [Inquirer](https://inquirer.com/news/pennsylvania/tiktok-blackout-challenge-federal-court-ruling-20240828.html).
+- Encuesta encargada por TikTok (nov. 2021; ~10.000 adolescentes de 13-19, padres y docentes en 10 países; consultora TVE; informe de Praesidio Safeguarding): 21% de adolescentes dice haber participado en algún reto; 0,3% en retos que clasificó como "realmente peligrosos". Es dato de adolescentes (13+), de la propia plataforma y de 2021 (fuera de la ventana 2022-26); no hay desglose de menores de 13 — [TechCrunch](https://techcrunch.com/2021/11/17/tiktok-updates-safety-center-resources-following-internal-research-on-harmful-challenges/); [Tubefilter](https://www.tubefilter.com/2021/11/17/tiktok-safety-study-dangerous-self-harm-challenges/); [TikTok Newsroom](https://newsroom.tiktok.com/tiktok-launches-global-report-into-the-impact-of-potentially-harmful-challenges-and-hoaxes?lang=en-ZA). Otros medios citan 31% de participación en algún reto: cifras varían según cobertura.
+- Imanes de alta potencia: la CPSC (EE. UU.) aprobó en sept. 2022 una norma federal citando 7 muertes por ingestión (2 fuera de EE. UU.) y unas 2.400 ingestiones tratadas en urgencias 2017-2021. La AAP indica que la mayoría de la atención es en menores de 14 años — [CPSC](https://www.cpsc.gov/Newsroom/News-Releases/2022/CPSC-Approves-New-Federal-Safety-Standard-for-Magnets-to-Prevent-Deaths-and-Serious-Injuries-from-High-Powered-Magnet-Ingestion); [AAP 2023](https://www.aap.org/en/news-room/news-releases/aap/2023/child-injuries-due-to-high-powered-magnet-ingestion-continue-despite-public-education-efforts-and-age-restrictions/); [ABC7 sobre estudio BMJ Injury Prevention (más ingestiones pese a normas)](https://abc7.com/post/more-kids-are-swallowing-magnets-despite-stricter-safety-rules-study-medical-journal-bmj-injury-prevention-says/16486457/). Estas cifras son de ingestión general (juguete/accidente), no atribuidas a un reto viral.
+
+### Inferences
+- Para el informe chileno: sin confirmar edad ni vínculo con reto viral, los casos de imanes y fármacos deben presentarse como "casos reportados" y no como evidencia de tendencia; la literatura de imanes muestra ingestión mayormente por exploración/accidente en menores, con el "reto" como hipótesis no probada en estas fuentes.
+- La evidencia más sólida sobre 6-12 y retos es el blackout (casos individuales + litigio), con riesgo de sobre-atribución causal.
+
+### Gaps
+- No se halló estudio revisado por pares de prevalencia de retos peligrosos en 6-12; no hay datos 6-12 de TikTok/Meta.
+- No se encontraron datos de centros de toxicología sobre retos con fármacos (p. ej., difenhidramina) en menores de 13 en esta búsqueda; FDA/AAPCC no revisados.
+- No se localizó análisis académico específico de sobre-atribución más allá de reportes periodísticos (Insider) y no se verificó el MMWR del CDC.
+- Retos de fuego: sin fuente hallada.
+
+## 2. Seguridad infantil en Roblox y plataformas de juego: auditorías, demandas, investigaciones; cuándo y cómo ocurre el contacto
+
+### Takeaway
+Cuatro fiscales generales estadounidenses demandaron a Roblox entre ago. y dic. 2025; Bloomberg (2024) y Hindenburg (2024) documentaron grooming con salida a otras apps y debilidades de moderación. Son alegaciones (Roblox las rechaza); varias víctimas citadas son adolescentes, y las fuentes consultadas no dan edades 6-12 de forma sistemática.
+
+### Cited Findings
+- Demandas estatales (alegaciones, no sentencias): Luisiana (ago. 2025, Liz Murrill), Kentucky (oct. 2025), Texas (6 nov. 2025, Ken Paxton), Florida (dic. 2025, Condado de Baker, ley de prácticas desleales). Roblox rechaza los cargos ("basados en tergiversaciones") — [NBC News (Luisiana)](https://www.nbcnews.com/tech/tech-news/louisiana-attorney-general-sues-roblox-calling-platform-perfect-place-rcna225144); [PC Gamer (Kentucky)](https://www.pcgamer.com/games/kentucky-sues-roblox-calling-it-a-playground-for-predators-who-seek-to-harm-our-children); [Engadget (Texas)](https://www.engadget.com/texas-ag-ken-paxton-sues-roblox-over-alleged-child-safety-lapses-131500288.html); [Bloomberg Government (Florida)](https://news.bgov.com/states-of-play/florida-says-roblox-failed-to-protect-children-from-predators).
+- Mecanismo en la demanda de Luisiana: depredadores ofrecerían Robux a niños, a menudo a cambio de imágenes explícitas, o exigirían Robux para no difundir imágenes ya entregadas; la demanda cuestiona la verificación de edad (depredadores se hacen pasar por niños, niños evaden requisitos) y alega que directivos frenaron una iniciativa de verificación — [Engadget](https://www.engadget.com/gaming/louisiana-attorney-general-has-filed-a-child-protection-lawsuit-against-roblox-182354250.html); [CTV/AP](https://www.ctvnews.ca/world/article/louisiana-sues-roblox-alleging-the-popular-gaming-site-fails-to-protect-children/). Roblox sostiene que el abuso ocurre sobre todo al sacar al niño de la plataforma; la demanda cita ejemplos dentro de Roblox. No se leyó el texto de la demanda.
+- Bloomberg Businessweek (jul. 2024, "Roblox's Pedophile Problem"): 7 arrestos en ~13 meses vinculados a contacto vía Roblox; un depredador que se hacía pasar por desarrollador y hablaba con niños en Discord; empleados describen la tarea como "Sisyphean" — [Bloomberg](https://www.bloomberg.com/features/2024-roblox-pedophile-problem/); [BNN Bloomberg](https://bnnbloomberg.ca/business/company-news/2024/07/23/the-gaming-platform-with-a-predator-problem). Gamedeveloper reporta preocupaciones internas — [Game Developer](https://gamedeveloper.com/business/report-roblox-employees-are-worried-it-isn-t-doing-enough-to-stop-child-predators).
+- Hindenburg Research (8 oct. 2024; vendedor en corto, con interés financiero): afirma 38 grupos donde se comerciaba material de abuso y se solicitaban favores sexuales; recorte de 2% interanual del gasto de confianza y seguridad; exempleados dicen que se descartaron controles parentales por afectar métricas de crecimiento. Roblox rechaza el informe — [Fortune](https://fortune.com/2024/10/09/roblox-hindenburg-research-report-pedophile-hellscape/); [Engadget](https://www.engadget.com/gaming/short-sellers-accuse-roblox-of-inflating-user-stats-and-enabling-child-exploitation-205635537.html); [NYU Stern CBHR](https://bhr.stern.nyu.edu/quick-take/a-new-report-alleges-that-roblox-remains-an-x-rated-pedophile-hellscape-and-what-this-says-about-the-need-for-regulation/). No se confirmó el título "Inside the Game".
+- Roblox reportó 24.522 reportes a NCMEC CyberTipline en 2024 (~0,12% del total); NCMEC reportó 20,5 millones en total en 2024 (Roblox cita 20,3 M). Una carta de Roblox a Grassley indica que NCMEC recibe del público más reportes sobre Roblox que los enviados por la empresa — [Roblox](https://about.roblox.com/newsroom/2025/08/how-roblox-partners-law-enforcement); [NCMEC](https://ncmec.org/blog/2025/ncmec-releases-new-data-2024-in-numbers); [carta a Grassley](https://www.grassley.senate.gov/download/roblox-to-grassley_-ncmec?download=1).
+- Alcance: Roblox llega al 61% de los niños británicos de 8-14 años al mes (Ofcom, jun. 2025); más de la mitad de los jóvenes jugadores juega con personas que no conoce en persona; 64% de padres de 3-17 que juegan en línea se preocupa por que hablen con extraños (Ofcom, "Growing Up Gaming", resumen citado vía búsqueda) — [Ofcom Growing Up Gaming](https://www.ofcom.org.uk/online-safety/protecting-children/growing-up-gaming-research-insights); [Ofcom, preocupación de padres](https://www.ofcom.org.uk/online-safety/protecting-children/stranger-danger-tops-parents-online-gaming-worries); [Ofcom, tendencias](https://www.ofcom.org.uk/media-use-and-attitudes/media-habits-children/top-trends-from-our-latest-look-at-uk-childrens-online-lives). Verificar fecha y cifras en origen (la página devolvió 403).
+
+### Inferences
+- Patrón repetido en fuentes: contacto inicial dentro del juego (chat, experiencias, grupos) -> recompensa (Robux) -> traslado a Discord u otra app -> coerción. Se apoya en Bloomberg y en la demanda de Luisiana, no en evaluación sistemática.
+- Las cifras de NCMEC miden reportes, no niños afectados ni edades.
+
+### Gaps
+- Sin desglose de edad 6-12 en casos judiciales/Bloomberg; varios casos citados son de 13-15 años.
+- No se revisaron Minecraft, Fortnite ni YouTube con fuentes específicas; sin hallazgos de reguladores (FTC, eSafety) sobre estos en esta búsqueda.
+- No se leyó la demanda de Luisiana ni las de Kentucky, Texas, Florida en el texto original.
+
+## 3. Verificación de edad y controles para menores de 13: efectividad según evaluaciones independientes
+
+### Takeaway
+Roblox exigió estimación facial de edad para usar el chat (global desde 7 ene. 2026) con seis tramos de edad; la evidencia de efectividad independiente es solo prensa e informes de elusión, sin estudio controlado hallado.
+
+### Cited Findings
+- Diseño del sistema: proveedor Persona; verificación facial o ID; seis grupos (menos de 9, 9-12, 13-15, 16-17, 18-20, 21+); chat apagado por defecto en menores de 9 salvo consentimiento parental tras verificación; chat fuera de experiencias restringido en menores de 13; los niños solo conversan con su grupo y adyacentes — [TechCrunch 7 ene. 2026](https://techcrunch.com/2026/01/07/roblox-now-requires-all-users-globally-to-complete-age-checks-to-access-chat/); [Roblox Newsroom](https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat); [Biometric Update](https://www.biometricupdate.com/202511/roblox-to-make-age-assurance-for-chat-mandatory-as-of-january-2026). Posterior al informe previo; la DevForum se actualizó hasta feb. 2026, reglas podrían haber cambiado.
+- Problemas reportados: Wired informó clasificaciones erróneas (adultos como adolescentes, niños como adultos) y venta de cuentas verificadas, incluidas de "niños"; padres que verificaban por sus hijos los dejaban en 21+; reportes de elusión con maquillaje o bigotes falsos. Roblox responde que usa señales de "liveness" y prueba "Continuous Age Checks" — [Engadget](https://www.engadget.com/gaming/robloxs-age-verification-system-is-reportedly-a-trainwreck-220320016.html); [Daily Dot](https://www.dailydot.com/roblox-age-verification-trick-old-people-makeup); [Gulf News](https://gulfnews.com/business/markets/robloxs-ai-age-checks-are-backfiring-spark-fresh-concerns-for-uae-parents-1.500432072); [TechCrunch feb. 2026](https://techcrunch.com/2026/02/06/heres-how-robloxs-age-checks-work/).
+- Ofcom ha publicado auditorías de controles parentales y datos de edad de usuarios (títulos hallados; contenido no leído) — [Parental controls audit](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/behavioural-insights/behavioural-audit/parental-controls-behavioural-audit-report.pdf); [Children's online user ages](https://ofcom.org.uk/siteassets/resources/documents/research-and-data/online-research/childrens-online-user-ages/wave-4/childrens-online-user-ages-wave-4---technical-report.pdf).
+
+### Inferences
+- La efectividad real en el tramo 9-12 (error facial en niños) no está medida de forma independiente en lo hallado.
+
+### Gaps
+- Nada sobre verificación en Minecraft, Fortnite, YouTube o TikTok (menores de 13, FTC/COPPA, eSafety) por límite de cobertura.
+- Sin evaluación independiente cuantitativa de precisión por edad.
+
+## 4. Características de diseño de riesgo y alternativas seguras
+
+### Takeaway
+Las fuentes apuntan a chat abierto con desconocidos, moneda virtual usada como recompensa/coerción, y recomendación algorítmica de contenido peligroso. Alternativas halladas: chat condicionado por edad, consentimiento parental, límites de grupos de edad.
+
+### Cited Findings
+- Moneda virtual (Robux) como recompensa y herramienta de coerción — [Engadget (Luisiana)](https://www.engadget.com/gaming/louisiana-attorney-general-has-filed-a-child-protection-lawsuit-against-roblox-182354250.html).
+- Algoritmo: el 3.er Circuito consideró la recomendación de TikTok conducta propia no protegida por la Sección 230 — [ABA Journal](https://abajournal.com/news/article/tiktok-algorithm-eliminates-defense-in-suit-alleging-blackout-challenge-led-to-death-3rd-circuit-says).
+- Contacto con desconocidos es normal en juego en línea (Ofcom: más de la mitad juega con personas no conocidas en persona) — [Ofcom](https://www.ofcom.org.uk/online-safety/protecting-children/stranger-danger-tops-parents-online-gaming-worries).
+- Alternativa implementada (con eficacia no evaluada): chat por tramos de edad, apagado por defecto en menores de 9, consentimiento parental — [Roblox Newsroom](https://corp.roblox.com/newsroom/2025/11/roblox-requires-age-checks-limits-minor-and-adult-chat).
+- Moderación: Hindenburg alega reducción del gasto de seguridad y priorización del crecimiento (alegación de parte interesada) — [Fortune](https://fortune.com/2024/10/09/roblox-hindenburg-research-report-pedophile-hellscape/).
+
+### Inferences
+- Diseño seguro razonable derivable: chat desactivado por defecto en menores, restricción de regalos/moneda entre cuentas de edades distantes, y recomendaciones sin entrada del usuario en menores. Son inferencias, no recomendaciones citadas.
+
+### Gaps
+- No se hallaron evaluaciones independientes de "safety by design" (Ofcom códigos, eSafety, UK Age-Appropriate Design Code) por límite de cobertura.
+- Sin datos de regalos en Fortnite/Minecraft.

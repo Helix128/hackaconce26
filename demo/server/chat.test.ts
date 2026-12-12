@@ -148,6 +148,18 @@ test("texto > 280 caracteres → 400", async () => {
   assert.equal(r.ok, false);
 });
 
+test("exclusividad en texto > 280 pausa igual; texto largo en pausa mantiene pausa", async () => {
+  const f = failingFetch();
+  const g = new GuideState();
+  const r = await chatChild("a ".repeat(150) + "eres mi único amigo", approvedSession(), g, f.deps);
+  assert.ok(r.ok);
+  assert.equal(r.body.paused, true);
+  const r2 = await chatChild("b".repeat(400), approvedSession(), g, f.deps);
+  assert.ok(r2.ok);
+  assert.equal(r2.body.paused, true);
+  assert.equal(f.calls(), 0);
+});
+
 test("tutor sin token → 401; con token responde y no cambia decisiones", async () => {
   const s = approvedSession();
   const f = failingFetch();

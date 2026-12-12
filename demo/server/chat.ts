@@ -17,6 +17,9 @@ export const MSG_CHILD_LOCAL = "Modo local: encontré este corto aprobado. Tambi
 export const MSG_CHILD_NO_OPTIONS = "Todavía no hay cortos aprobados. Pide a un adulto que revise uno.";
 export const MSG_CHILD_PERMISSION = "Solo puedo mostrar los cortos que tu tutor aprobó. ¿Quieres pedirle permiso?";
 export const MSG_TUTOR_LOCAL_PREFIX = "Modo local (sin asistente).";
+/** AC-019: aviso visible para la UI. */
+export const DETECTION_NOTICE =
+  "La detección de exclusividad o insistencia en texto libre es aproximada: usa patrones locales y puede fallar.";
 
 /** Minúsculas, sin tildes ni diéresis, signos → espacio, espacios colapsados. */
 export function normalize(text: string): string {
@@ -158,9 +161,6 @@ export async function chatChild(
   guide: GuideState,
   deps: GuideDeps = {},
 ): Promise<ChatResult<ChildChatResponse>> {
-  if (typeof rawText !== "string" || !rawText.trim()) return { ok: false, status: 400, error: "Falta el texto" };
-  if (rawText.length > MAX_CHILD_CHARS) return { ok: false, status: 400, error: `Máximo ${MAX_CHILD_CHARS} caracteres` };
-
   const full = playableOptions(session);
   const pauseBody = (): ChildChatResponse => ({
     role: "child",
@@ -173,8 +173,11 @@ export async function chatChild(
     reply: PAUSE_MESSAGE,
   });
 
-  if (isExclusivity(rawText)) guide.pause();
+  // La guarda de exclusividad y la pausa van antes de validar longitud: un mensaje largo o vacío no la evita.
+  if (typeof rawText === "string" && isExclusivity(rawText)) guide.pause();
   if (guide.paused) return { ok: true, body: pauseBody() };
+  if (typeof rawText !== "string" || !rawText.trim()) return { ok: false, status: 400, error: "Falta el texto" };
+  if (rawText.length > MAX_CHILD_CHARS) return { ok: false, status: 400, error: `Máximo ${MAX_CHILD_CHARS} caracteres` };
 
   if (isPermission(rawText)) {
     return {

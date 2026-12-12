@@ -191,7 +191,7 @@ export default function TvPage() {
   const askPermission = async () => {
     try {
       const r = await postJson("/api/guide/permission", { versionId: PENDING_VERSION });
-      setPermissionNote(r.ok ? "Le pediste permiso a tu tutor (aviso simulado). El video sigue bloqueado." : "No se pudo enviar. Pídeselo en persona.");
+      setPermissionNote(r.ok ? "Le pediste permiso a tu familia. El video sigue bloqueado hasta que lo revisen." : "No se pudo enviar. Pídeselo en persona.");
     } catch {
       setPermissionNote("No se pudo enviar. Pídeselo en persona.");
     }
@@ -215,7 +215,7 @@ export default function TvPage() {
     setBusy(true);
     try {
       const r = await postJson("/api/guide/company");
-      setSentNote(r.ok ? "Tu tutor recibió la invitación (aviso simulado)." : "No se pudo enviar. Muéstrale la frase a tu tutor en persona.");
+      setSentNote(r.ok ? "Listo. Le avisamos a tu familia." : "No se pudo enviar. Muéstrale la frase a tu tutor en persona.");
     } catch {
       setSentNote("No se pudo enviar. Muéstrale la frase a tu tutor en persona.");
     } finally {

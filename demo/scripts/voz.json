@@ -1,0 +1,24 @@
+{
+  "_nota": "Voz en off del autodemo. Primero el problema, luego la solución. 'say' se pronuncia (Dip / Di); en pantalla va Diip / Dii.",
+  "voice": "es-CL-LorenzoNeural",
+  "rate": "-4%",
+  "eleven_model": "eleven_multilingual_v2",
+  "eleven_voice_id": "HtuGURxNnKjZKK6Reqa8",
+  "lines": [
+    { "id": "intro", "say": "Mi hija me pide ver un capítulo de dinosaurios. A ella le encantan, pero las arañas le dan miedo." },
+    { "id": "pregunta", "say": "El capítulo dura dieciocho minutos y yo tengo uno para contestarle. No sé si aparece una araña, ni dónde." },
+    { "id": "login", "say": "Para eso hicimos Dip. Entro con mi PIN, o con la huella." },
+    { "id": "criterio", "say": "Marco lo que evitamos en casa: las arañas." },
+    { "id": "marca", "say": "Dip me lleva directo al segundo nueve, donde aparece la araña, y parte tres segundos antes para que vea cómo entra." },
+    { "id": "opiniones", "say": "Dos personas ya revisaron esa escena. A una le dio risa y a la otra la asustó. Me orienta, pero decido yo." },
+    { "id": "decidir", "say": "Este lo dejamos fuera. El de las huellas y el de dibujar, sí." },
+    { "id": "chat", "say": "Si tengo una duda, le pregunto a Di, el guía de Dip." },
+    { "id": "tv", "say": "En la tele, mi hija solo ve lo que aprobé." },
+    { "id": "guia", "say": "Le pide a Di algo sobre cómo caminaban los dinosaurios, y Di le recomienda uno de esos." },
+    { "id": "exclusividad", "say": "Pero ahora escribe: eres mi único amigo." },
+    { "id": "pausa", "say": "Di para ahí mismo. Le dice que es un programa y la invita a buscar a alguien de confianza." },
+    { "id": "compania", "say": "Ella elige pedir compañía." },
+    { "id": "aviso", "say": "A mi teléfono llega una sola frase: ¿puedes venir un momento? La conversación queda con ella." },
+    { "id": "cierre", "say": "Yo reviso la escena. Mi hija elige qué ver. Esto es Dip." }
+  ]
+}

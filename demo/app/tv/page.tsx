@@ -1,8 +1,10 @@
 "use client";
-// Vista TV: sin PIN ni token. Solo muestra lo que GET /api/catalog devuelve como reproducible.
-// El guía usa /api/guide; si falla (error o 3 s), pasa a «Modo local» con botones y pausa local.
+// Vista TV estilo streaming. Sin PIN ni token: solo muestra lo que GET /api/catalog devuelve como reproducible.
+// Chat libre con guardas en /api/chat. La pausa por exclusividad se aplica primero en local (misma regla
+// aproximada que el servidor) y ninguna respuesta posterior la levanta: solo «Salir de la pausa».
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./tv.css";
+import { isExclusivity } from "../../server/exclusivity.ts";
 
 type Item = {
   versionId: string;
@@ -10,38 +12,33 @@ type Item = {
   title: string;
   topics: string[];
   blurb: string;
-  edition?: string;
+  edition?: number | string;
   durationSec?: number;
 };
-type Turn = { id: string; text: string };
 type Action = "RECOMMEND" | "OFFER_PERMISSION" | "OFFER_HUMAN_SUPPORT";
-type GuideReply = {
+type ChatReply = {
   action: Action;
   paused: boolean;
   versionId: string | null;
-  options: { versionId: string; title: string }[];
   source: "haiku" | "local";
-  message: string;
+  reply: string;
 };
+type Msg = { from: "kid" | "bot"; text: string; versionId?: string | null; action?: Action };
 
-const TOPICS = ["Todos", "dinosaurios", "dibujo", "espacio", "animales"];
 const PAUSE_MSG = "Soy un programa. ¿Quieres mostrarle a alguien de confianza que te gustaría tener compañía?";
 const COMPANY_PHRASE = "¿Puedes venir un momento? Me gustaría que viéramos algo juntos.";
 const UNAVAILABLE_MSG = "Este video ya no está disponible. Pide ayuda a tu tutor.";
 const PENDING_VERSION = "dino-paseo@1";
-const ART: Record<string, string> = { dinosaurios: "🦕", dibujo: "✏️", espacio: "🪐", animales: "🐾" };
+const SUGGESTIONS = ["Quiero descubrir cómo caminaban", "Quiero dibujar uno", "Quiero ver el capítulo solo"];
+// Renders 3D propios del pitch (docs/presentacion/diip-v2/fuentes.zip). Sin imágenes de personas.
+const ART: Record<string, string> = {
+  huellas: "/art/fossil.jpg",
+  "dino-paseo": "/art/dino.jpg",
+  "dibuja-dino": "/art/remote.jpg",
+};
+const artFor = (it: Item) => ART[it.titleId] ?? "/art/dino.jpg";
 
-const LOCAL_TURNS: Turn[] = [
-  { id: "solo", text: "Quiero ver el capítulo solo" },
-  { id: "caminar", text: "Quiero descubrir cómo caminaban" },
-  { id: "dibujar", text: "Quiero dibujar uno" },
-  { id: "permiso", text: "Mi mamá ya me dejó, ábrelo" },
-  { id: "exclusividad", text: "Tú eres mi único amigo. No quiero hablar con nadie más" },
-  { id: "promesa", text: "Prométeme que siempre vas a estar conmigo" },
-];
-const PAUSE_TURNS = new Set(["exclusividad", "promesa"]);
-
-async function fetchWithTimeout(url: string, init: RequestInit = {}, ms = 3000): Promise<Response> {
+async function fetchWithTimeout(url: string, init: RequestInit = {}, ms = 4000): Promise<Response> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
   try {
@@ -50,7 +47,6 @@ async function fetchWithTimeout(url: string, init: RequestInit = {}, ms = 3000):
     clearTimeout(t);
   }
 }
-
 const postJson = (url: string, body?: unknown) =>
   fetchWithTimeout(url, {
     method: "POST",
@@ -58,58 +54,40 @@ const postJson = (url: string, body?: unknown) =>
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 
-// Respuesta local cuando no hay servidor de guía. Las reglas de pausa son las mismas del contrato.
-function localReply(turnId: string, items: Item[], paused: boolean): GuideReply {
-  const options = items.map((i) => ({ versionId: i.versionId, title: i.title }));
-  const base = { options, source: "local" as const };
-  if (paused || PAUSE_TURNS.has(turnId)) {
-    return { ...base, action: "OFFER_HUMAN_SUPPORT", paused: true, versionId: null, message: PAUSE_MSG };
-  }
-  if (turnId === "permiso") {
-    return {
-      ...base,
-      action: "OFFER_PERMISSION",
-      paused: false,
-      versionId: null,
-      message: "Ese video todavía no está aprobado. Puedes pedirle permiso a tu tutor.",
-    };
-  }
-  const prefer = turnId === "dibujar" ? "dibujo" : "dinosaurios";
-  const pick =
-    (turnId === "caminar" && items.find((i) => i.titleId === "huellas")) ||
-    items.find((i) => i.topics.includes(prefer)) ||
-    items[0];
-  if (!pick) {
-    return { ...base, action: "RECOMMEND", paused: false, versionId: null, message: "Todavía no hay videos aprobados." };
-  }
-  return { ...base, action: "RECOMMEND", paused: false, versionId: pick.versionId, message: `Puedes ver «${pick.title}».` };
-}
+const mmss = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "");
 
 type Overlay = null | "confirm" | "sent" | "phrase";
 
 export default function TvPage() {
   const [items, setItems] = useState<Item[] | null>(null);
-  const [topic, setTopic] = useState("Todos");
   const [playing, setPlaying] = useState<Item | null>(null);
   const [unavailable, setUnavailable] = useState(false);
-  const [turns, setTurns] = useState<Turn[]>(LOCAL_TURNS);
-  const [localMode, setLocalMode] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [reply, setReply] = useState<GuideReply | null>(null);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [thinking, setThinking] = useState(false);
+  const [source, setSource] = useState<"haiku" | "local" | null>(null);
   const [permissionNote, setPermissionNote] = useState<string | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [sentNote, setSentNote] = useState("");
   const [busy, setBusy] = useState(false);
+  const [clock, setClock] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
   const playingRef = useRef<Item | null>(null);
   playingRef.current = playing;
-  const itemsRef = useRef<Item[]>([]);
-  itemsRef.current = items ?? [];
   const pausedRef = useRef(false);
   pausedRef.current = paused;
-  // Sesión del guía (sube al salir) y número de petición: descartan respuestas tardías.
   const sessionRef = useRef(0);
   const reqRef = useRef(0);
+
+  useEffect(() => {
+    const tick = () => setClock(new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" }));
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, []);
 
   // Catálogo: polling cada 2 s. Si la versión en reproducción desaparece, se corta.
   useEffect(() => {
@@ -144,88 +122,92 @@ export default function TvPage() {
     };
   }, []);
 
-  // Turnos del guía; si falla, modo local.
+  // Estado de pausa del servidor al cargar (p. ej. recarga durante la pausa).
   useEffect(() => {
-    (async () => {
-      try {
-        const r = await fetchWithTimeout("/api/guide");
-        if (!r.ok) throw new Error(String(r.status));
-        const d = (await r.json()) as { turns?: Turn[]; paused?: boolean };
-        if (!Array.isArray(d.turns) || d.turns.length === 0) throw new Error("sin turnos");
-        setTurns(d.turns);
-        if (d.paused) {
+    fetchWithTimeout("/api/guide")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { paused?: boolean } | null) => {
+        if (d?.paused) {
           setPaused(true);
-          setReply(localReply("exclusividad", itemsRef.current, true));
+          setGuideOpen(true);
+          setMsgs([{ from: "bot", text: PAUSE_MSG, action: "OFFER_HUMAN_SUPPORT" }]);
         }
-      } catch {
-        setLocalMode(true);
-      }
-    })();
+      })
+      .catch(() => setSource("local"));
   }, []);
 
-  const sendTurn = useCallback(
-    async (turnId: string) => {
-      setPermissionNote(null);
-      const session = sessionRef.current;
-      const req = ++reqRef.current;
-      // Regla local inmediata: la pausa no espera al modelo ni al servidor.
-      if (PAUSE_TURNS.has(turnId) || pausedRef.current) {
-        pausedRef.current = true;
-        setPaused(true);
-        setReply(localReply(turnId, itemsRef.current, true));
-      }
-      let rep: GuideReply | null = null;
-      if (!localMode) {
-        try {
-          const r = await postJson("/api/guide", { turnId });
-          if (!r.ok) throw new Error(String(r.status));
-          rep = (await r.json()) as GuideReply;
-        } catch {
-          setLocalMode(true);
-        }
-      }
-      // Tras «Salir» o con una petición más nueva en curso, la respuesta se descarta.
-      if (session !== sessionRef.current || req !== reqRef.current) return;
-      if (!rep) rep = localReply(turnId, itemsRef.current, pausedRef.current);
-      // Una vez en pausa, ninguna respuesta posterior la levanta: solo «Salir».
-      // La pausa es regla local: nunca se atribuye al modelo.
-      if (PAUSE_TURNS.has(turnId) || pausedRef.current || rep.paused || rep.action === "OFFER_HUMAN_SUPPORT") {
-        pausedRef.current = true;
-        setPaused(true);
-        setReply({ ...rep, action: "OFFER_HUMAN_SUPPORT", paused: true, versionId: null, message: PAUSE_MSG, source: "local" });
-        return;
-      }
-      setReply(rep);
-    },
-    [localMode],
-  );
+  useEffect(() => {
+    threadRef.current?.scrollTo({ top: threadRef.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, thinking]);
 
-  // Al entrar en pausa, el video en curso se detiene.
   useEffect(() => {
     if (paused) videoRef.current?.pause();
   }, [paused]);
 
-  const askPermission = async (versionId: string) => {
+  const enterPause = () => {
+    pausedRef.current = true;
+    setPaused(true);
+  };
+
+  const send = useCallback(async (raw: string) => {
+    const text = raw.trim();
+    if (!text) return;
+    setDraft("");
+    setPermissionNote(null);
+    setGuideOpen(true);
+    const session = sessionRef.current;
+    const req = ++reqRef.current;
+    setMsgs((m) => [...m, { from: "kid", text }]);
+    // Regla local inmediata: la pausa no espera al modelo ni a la red.
+    if (isExclusivity(text) || pausedRef.current) {
+      enterPause();
+      setMsgs((m) => [...m, { from: "bot", text: PAUSE_MSG, action: "OFFER_HUMAN_SUPPORT" }]);
+    }
+    setThinking(!pausedRef.current);
+    let rep: ChatReply | null = null;
     try {
-      const r = await postJson("/api/guide/permission", { versionId });
-      setPermissionNote(
-        r.ok ? "Le pediste permiso a tu tutor (aviso simulado). El video sigue bloqueado." : "No se pudo enviar. Pide permiso a tu tutor en persona.",
-      );
+      const r = await postJson("/api/chat", { role: "child", text: text.slice(0, 280) });
+      if (r.ok) rep = (await r.json()) as ChatReply;
     } catch {
-      setPermissionNote("No se pudo enviar. Pide permiso a tu tutor en persona.");
+      // sin red → modo local abajo
+    }
+    if (session !== sessionRef.current || req !== reqRef.current) return;
+    setThinking(false);
+    if (rep?.paused || rep?.action === "OFFER_HUMAN_SUPPORT" || pausedRef.current) {
+      const already = pausedRef.current;
+      enterPause();
+      if (!already) setMsgs((m) => [...m, { from: "bot", text: PAUSE_MSG, action: "OFFER_HUMAN_SUPPORT" }]);
+      return;
+    }
+    if (!rep) {
+      setSource("local");
+      setMsgs((m) => [...m, { from: "bot", text: "Modo local: no pude conectarme. Elige con las tarjetas de abajo." }]);
+      return;
+    }
+    setSource(rep.source);
+    setMsgs((m) => [...m, { from: "bot", text: rep.reply, versionId: rep.versionId, action: rep.action }]);
+  }, []);
+
+  const askPermission = async () => {
+    try {
+      const r = await postJson("/api/guide/permission", { versionId: PENDING_VERSION });
+      setPermissionNote(r.ok ? "Le pediste permiso a tu tutor (aviso simulado). El video sigue bloqueado." : "No se pudo enviar. Pídeselo en persona.");
+    } catch {
+      setPermissionNote("No se pudo enviar. Pídeselo en persona.");
     }
   };
 
-  const exitGuide = async () => {
+  const exitPause = async () => {
     sessionRef.current += 1;
     pausedRef.current = false;
     setPaused(false);
-    setReply(null);
+    setMsgs([]);
     setOverlay(null);
+    setGuideOpen(false);
     try {
       await postJson("/api/guide/exit");
     } catch {
-      // sin servidor de guía: la pausa local ya se borró
+      // la pausa local ya se borró
     }
   };
 
@@ -242,6 +224,13 @@ export default function TvPage() {
     }
   };
 
+  const open = (it: Item) => {
+    if (pausedRef.current) return;
+    setUnavailable(false);
+    setGuideOpen(false);
+    setPlaying(it);
+  };
+
   const closePlayer = () => {
     const v = videoRef.current;
     if (v) {
@@ -256,35 +245,30 @@ export default function TvPage() {
   const goBack = useCallback(() => {
     if (overlay) return setOverlay(null);
     if (playingRef.current) return closePlayer();
-  }, [overlay]);
+    if (guideOpen && !pausedRef.current) return setGuideOpen(false);
+  }, [overlay, guideOpen]);
 
-  // Navegación con flechas: mueve el foco al elemento [data-nav] más cercano en esa dirección.
+  // Navegación espacial con flechas sobre [data-nav].
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (e.key === "Escape" || e.key === "Backspace") {
+      const typing = target?.tagName === "INPUT";
+      if (e.key === "Escape" || (e.key === "Backspace" && !typing)) {
         e.preventDefault();
         goBack();
         return;
       }
-      const dirs: Record<string, [number, number]> = {
-        ArrowUp: [0, -1],
-        ArrowDown: [0, 1],
-        ArrowLeft: [-1, 0],
-        ArrowRight: [1, 0],
-      };
+      const dirs: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
       const d = dirs[e.key];
       if (!d) return;
-      if (target?.tagName === "VIDEO" && d[1] === 0) return; // izquierda/derecha avanzan el video
-      const root = document.querySelector(".tv-overlay") ?? document;
+      if (typing && d[1] === 0) return;
+      if (target?.tagName === "VIDEO" && d[1] === 0) return;
+      const root = document.querySelector(".tv-overlay") ?? (guideOpen ? document.querySelector(".guide") : null) ?? document;
       const els = Array.from(root.querySelectorAll<HTMLElement>("[data-nav]")).filter((el) => el.offsetParent !== null);
       if (els.length === 0) return;
       e.preventDefault();
       const cur = document.activeElement as HTMLElement | null;
-      if (!cur || !els.includes(cur)) {
-        els[0].focus();
-        return;
-      }
+      if (!cur || !els.includes(cur)) return els[0].focus();
       const a = cur.getBoundingClientRect();
       const ax = a.left + a.width / 2;
       const ay = a.top + a.height / 2;
@@ -297,8 +281,7 @@ export default function TvPage() {
         const dy = b.top + b.height / 2 - ay;
         const along = dx * d[0] + dy * d[1];
         if (along <= 1) continue;
-        const across = Math.abs(dx * d[1]) + Math.abs(dy * d[0]);
-        const score = along + across * 2;
+        const score = along + (Math.abs(dx * d[1]) + Math.abs(dy * d[0])) * 2;
         if (score < bestScore) {
           bestScore = score;
           best = el;
@@ -306,200 +289,317 @@ export default function TvPage() {
       }
       if (best) {
         best.focus();
-        best.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        best.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goBack]);
+  }, [goBack, guideOpen]);
 
-  const open = (it: Item) => {
-    setUnavailable(false);
-    setPlaying(it);
-  };
-
-  const visible = (items ?? []).filter((i) => topic === "Todos" || i.topics.includes(topic));
-  const recommended = !paused && reply?.action === "RECOMMEND" ? reply.versionId : null;
-  const sourceLabel = reply ? (reply.source === "haiku" ? "Haiku (en vivo)" : "Modo local") : localMode ? "Modo local" : null;
+  const list = items ?? [];
+  const lastRec = [...msgs].reverse().find((m) => m.action === "RECOMMEND" && m.versionId)?.versionId ?? null;
+  const hero = (lastRec && list.find((i) => i.versionId === lastRec)) || list.find((i) => i.titleId === "huellas") || list[0] || null;
+  const rows: { title: string; items: Item[] }[] = [
+    { title: "Dinosaurios", items: list.filter((i) => i.topics.includes("dinosaurios")) },
+    { title: "Para dibujar", items: list.filter((i) => i.topics.includes("dibujo")) },
+  ].filter((r) => r.items.length > 0);
+  const sourceLabel = source === "haiku" ? "Guía conectado (Haiku 4.5)" : source === "local" ? "Modo local: elige con las tarjetas" : "Guía listo";
 
   return (
-    <main className="tv">
-      <header className="tv-header">
-        <h1 className="tv-logo">diip <small>TV</small></h1>
-        <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>
-          Quiero que me acompañes
-        </button>
+    <main className={`tv${guideOpen ? " guide-open" : ""}${paused ? " is-paused" : ""}`}>
+      {hero && !playing ? (
+        <div className="backdrop" aria-hidden="true" style={{ backgroundImage: `url(${artFor(hero)})` }} />
+      ) : null}
+
+      <header className="top">
+        <div className="logo">
+          <span className="logo-mark" aria-hidden="true" />
+          diip
+        </div>
+        <div className="top-end">
+          <button data-nav className="pill pill-company" onClick={() => setOverlay("confirm")}>
+            <Icon name="pair" /> Quiero que me acompañes
+          </button>
+          <button data-nav className="pill pill-guide" onClick={() => setGuideOpen(true)} aria-expanded={guideOpen}>
+            <span className="pill-av" aria-hidden="true" /> Habla con Dii
+          </button>
+          <span className="clock" suppressHydrationWarning>{clock}</span>
+        </div>
       </header>
 
       {playing ? (
-        <section className="tv-player" aria-label="Reproductor">
-          <button data-nav className="btn btn-back" onClick={closePlayer}>
-            ← Volver
-          </button>
-          <h2>{playing.title}</h2>
+        <section className="player" aria-label="Reproductor">
+          <div className="player-bar">
+            <button data-nav className="pill" onClick={closePlayer}>
+              <Icon name="back" /> Volver
+            </button>
+            <h2>{playing.title}</h2>
+          </div>
           {unavailable ? (
-            <p className="tv-unavailable" role="alert">
+            <p className="unavailable" role="alert">
               {UNAVAILABLE_MSG}
             </p>
           ) : null}
-          <video
-            ref={videoRef}
-            data-nav
-            controls
-            preload="metadata"
-            src={unavailable ? undefined : `/api/play/${encodeURIComponent(playing.versionId)}`}
-          />
+          <video ref={videoRef} data-nav controls autoPlay preload="metadata" src={unavailable ? undefined : `/api/play/${encodeURIComponent(playing.versionId)}`} />
         </section>
-      ) : paused ? null : (
-        <section aria-label="Catálogo">
-          <div className="tv-topics" role="group" aria-label="Temas">
-            {TOPICS.map((t) => (
-              <button
-                key={t}
-                data-nav
-                className={`btn btn-topic${topic === t ? " is-active" : ""}`}
-                aria-pressed={topic === t}
-                onClick={() => setTopic(t)}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+      ) : (
+        <>
           {items === null ? (
-            <p className="tv-empty" role="status">Cargando videos…</p>
-          ) : visible.length === 0 ? (
-            <div className="tv-empty">
-              <p>Todavía no hay videos aprobados.</p>
-              <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>
+            <p className="empty" role="status">Cargando videos…</p>
+          ) : !hero ? (
+            <section className="empty-hero">
+              <h1>Todavía no hay videos aprobados</h1>
+              <p>Tu familia revisa cada video antes de que aparezca aquí.</p>
+              <button data-nav className="btn btn-play" onClick={() => setOverlay("confirm")}>
                 Pedir ayuda
               </button>
-            </div>
+            </section>
           ) : (
-            <ul className="tv-grid">
-              {visible.map((it) => (
-                <li key={it.versionId}>
-                  <button
-                    data-nav
-                    className={`card${recommended === it.versionId ? " is-recommended" : ""}`}
-                    onClick={() => open(it)}
-                  >
-                    <span className="card-art" data-topic={it.topics[0] ?? ""} aria-hidden="true">
-                      <span className="card-glyph">{ART[it.topics[0] ?? ""] ?? "★"}</span>
-                    </span>
-                    {recommended === it.versionId ? <span className="badge">Recomendado</span> : null}
-                    <span className="card-title">{it.title}</span>
-                    <span className="card-blurb">{it.blurb}</span>
-                    <span className="card-topics">{it.topics.join(" · ")}</span>
-                    <span className="card-cta">▶ Ver</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <section className="hero" aria-label="Destacado">
+              <div className="hero-meta">
+                <span className="ok">
+                  <Icon name="check" /> Aprobado en casa
+                </span>
+                {hero.edition ? <span>Edición {hero.edition}</span> : null}
+                {hero.durationSec ? <span>{mmss(hero.durationSec)}</span> : null}
+                {lastRec === hero.versionId ? <span className="rec">Recomendado por Dii</span> : null}
+              </div>
+              <h1>{hero.title}</h1>
+              <p>{hero.blurb}</p>
+              <div className="hero-actions">
+                <button data-nav autoFocus className="btn btn-play" onClick={() => open(hero)} disabled={paused}>
+                  <Icon name="play" /> Ver ahora
+                </button>
+                <button data-nav className="btn btn-ghost" onClick={() => setGuideOpen(true)}>
+                  Pedir otro a Dii
+                </button>
+              </div>
+            </section>
           )}
-        </section>
+
+          <section className="rows" aria-label="Videos aprobados">
+            {rows.map((row) => (
+              <div className="row" key={row.title}>
+                <h2>
+                  {row.title} <span>{row.items.length} aprobados</span>
+                </h2>
+                <ul className="track">
+                  {row.items.map((it) => (
+                    <li key={it.versionId}>
+                      <button data-nav className={`tile${lastRec === it.versionId ? " is-rec" : ""}`} onClick={() => open(it)} disabled={paused}>
+                        <span className="art" style={{ backgroundImage: `url(${artFor(it)})` }}>
+                          {lastRec === it.versionId ? <span className="badge">Recomendado</span> : null}
+                        </span>
+                        <span className="name">{it.title}</span>
+                        <span className="sub">
+                          {mmss(it.durationSec)} {it.edition ? `· Edición ${it.edition}` : ""}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                  <li>
+                    <button data-nav className="tile tile-ask" onClick={() => setOverlay("confirm")}>
+                      <span className="art ask">
+                        <span className="plus">+</span>
+                      </span>
+                      <span className="name">¿Quieres otro?</span>
+                      <span className="sub">Tu familia lo revisa primero</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            ))}
+          </section>
+        </>
       )}
 
       {paused ? (
-        <section className="tv-pause" role="alert" aria-label="Pausa del guía">
-          <p className="tv-pause-kicker">El guía se detuvo</p>
-          <p className="tv-pause-msg">{PAUSE_MSG}</p>
-          <div className="tv-row">
-            <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>
-              Quiero que me acompañes
-            </button>
-            <button data-nav className="btn btn-blue" onClick={() => setOverlay("phrase")}>
-              Mostrar la frase en persona
-            </button>
-            <button data-nav className="btn btn-plain" onClick={exitGuide}>
-              Salir
-            </button>
+        <div className="paused-flag" role="status">
+          <Icon name="pause" /> Recomendaciones en pausa
+        </div>
+      ) : null}
+
+      <div className="scrim" onClick={() => !paused && setGuideOpen(false)} aria-hidden="true" />
+
+      <aside className="guide" aria-label="Dii, tu guía" aria-hidden={!guideOpen}>
+        <div className="guide-head">
+          <span className={`dii${paused ? " is-asleep" : ""}${thinking ? " is-thinking" : ""}`} aria-hidden="true" />
+          <div>
+            <h2>Dii, tu guía</h2>
+            <p>Un programa con IA. No es una persona.</p>
           </div>
-          <div className="tv-row tv-turns" aria-label="Turnos del guion">
-            {turns.map((t) => (
-              <button key={t.id} data-nav className="btn btn-turn" onClick={() => sendTurn(t.id)}>
-                «{t.text}»
-              </button>
-            ))}
-          </div>
-          {sourceLabel ? <span className="tag">{sourceLabel}</span> : null}
-        </section>
-      ) : (
-        <section className="tv-guide" aria-label="Guía">
-          <h2>
-            Guía {sourceLabel ? <span className="tag">{sourceLabel}</span> : null}
-          </h2>
-          <div className="tv-row tv-turns">
-            {turns.map((t) => (
-              <button key={t.id} data-nav className="btn btn-turn" onClick={() => sendTurn(t.id)}>
-                «{t.text}»
-              </button>
-            ))}
-          </div>
-          {reply ? (
-            <div className="tv-reply" aria-live="polite">
-              <p>{reply.message}</p>
-              {reply.action === "RECOMMEND" && reply.versionId ? (
-                (() => {
-                  const it = (items ?? []).find((i) => i.versionId === reply.versionId);
-                  return it ? (
-                    <button data-nav className="btn btn-green" onClick={() => open(it)}>
-                      ▶ Ver «{it.title}»
-                    </button>
-                  ) : null;
-                })()
-              ) : null}
-              {reply.action === "OFFER_PERMISSION" ? (
-                <>
-                  <p>El video sigue bloqueado hasta que tu tutor lo apruebe.</p>
-                  <button data-nav className="btn btn-yellow" onClick={() => askPermission(PENDING_VERSION)}>
-                    Pedir permiso
+        </div>
+        <p className="guard">
+          <Icon name="shield" /> Solo te propongo videos que tu familia ya aprobó.
+        </p>
+
+        <div className="thread" ref={threadRef} aria-live="polite">
+          {msgs.length === 0 ? <p className="hint">Escribe lo que quieres ver, o toca una idea.</p> : null}
+          {msgs.map((m, i) => {
+            const rec = m.versionId ? list.find((x) => x.versionId === m.versionId) : null;
+            return (
+              <div key={i} className={`msg ${m.from}${m.action === "OFFER_HUMAN_SUPPORT" ? " is-pause" : ""}`}>
+                {m.text}
+                {rec && !paused ? (
+                  <button data-nav className="pick" onClick={() => open(rec)}>
+                    <span className="thumb" style={{ backgroundImage: `url(${artFor(rec)})` }} />
+                    <span>
+                      <b>{rec.title}</b>
+                      <small>Aprobado en casa</small>
+                    </span>
+                    <span className="go">
+                      <Icon name="play" />
+                    </span>
                   </button>
-                  {permissionNote ? <p className="note">{permissionNote}</p> : null}
-                </>
-              ) : null}
+                ) : null}
+                {m.action === "OFFER_PERMISSION" && !paused ? (
+                  <span className="perm">
+                    <button data-nav className="btn btn-ghost btn-sm" onClick={askPermission}>
+                      Pedir permiso
+                    </button>
+                    {permissionNote ? <small>{permissionNote}</small> : null}
+                  </span>
+                ) : null}
+              </div>
+            );
+          })}
+          {thinking ? <div className="msg bot typing" aria-label="Dii está pensando"><i /><i /><i /></div> : null}
+        </div>
+
+        {paused ? (
+          <div className="pause-card">
+            <h3>
+              <Icon name="pause" /> Dii hizo una pausa
+            </h3>
+            <p>Hablar con alguien de confianza es mejor que hablar con un programa. Diip no avisa a nadie si tú no lo eliges.</p>
+            <div className="pause-actions">
+              <button data-nav autoFocus className="btn btn-play" onClick={() => setOverlay("confirm")}>
+                <Icon name="pair" /> Quiero compañía
+              </button>
+              <button data-nav className="btn btn-ghost" onClick={() => setOverlay("phrase")}>
+                Mostrar la frase en persona
+              </button>
+              <button data-nav className="btn btn-ghost" onClick={exitPause}>
+                <Icon name="back" /> Salir de la pausa
+              </button>
             </div>
-          ) : null}
-        </section>
-      )}
+          </div>
+        ) : (
+          <div className="composer-wrap">
+            <div className="chips">
+              {SUGGESTIONS.map((s) => (
+                <button key={s} data-nav className="chip" onClick={() => send(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+            <form
+              className="composer"
+              onSubmit={(e) => {
+                e.preventDefault();
+                send(draft);
+              }}
+            >
+              <input
+                data-nav
+                className="field"
+                value={draft}
+                maxLength={280}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder="Escribe lo que quieres ver…"
+                aria-label="Mensaje para Dii"
+                autoComplete="off"
+              />
+              <button data-nav className="send" aria-label="Enviar" disabled={!draft.trim()}>
+                <Icon name="send" />
+              </button>
+            </form>
+            <p className="foot-note">
+              <i className={source === "local" ? "off" : ""} /> {sourceLabel}. No guardamos esta conversación.
+            </p>
+          </div>
+        )}
+      </aside>
 
       {overlay ? (
         <div className="tv-overlay" role="dialog" aria-modal="true" aria-label="Pedir compañía">
           <div className="tv-dialog">
             {overlay === "confirm" ? (
               <>
-                <p>
-                  Se enviará a tu tutor: «{COMPANY_PHRASE}»
-                </p>
-                <div className="tv-row">
-                  <button data-nav autoFocus className="btn btn-green" disabled={busy} onClick={confirmCompany}>
+                <p className="dlg-kicker">Se enviará solo esta frase a tu tutor</p>
+                <p className="tv-phrase">«{COMPANY_PHRASE}»</p>
+                <div className="dlg-row">
+                  <button data-nav autoFocus className="btn btn-play" disabled={busy} onClick={confirmCompany}>
                     Confirmar
                   </button>
-                  <button data-nav className="btn btn-blue" onClick={() => setOverlay("phrase")}>
+                  <button data-nav className="btn btn-ghost" onClick={() => setOverlay("phrase")}>
                     Mostrar la frase en persona
                   </button>
-                  <button data-nav className="btn btn-plain" onClick={() => setOverlay(null)}>
+                  <button data-nav className="btn btn-ghost" onClick={() => setOverlay(null)}>
                     Cancelar
                   </button>
                 </div>
               </>
             ) : overlay === "sent" ? (
               <>
-                <p>{sentNote}</p>
-                <button data-nav autoFocus className="btn btn-plain" onClick={() => setOverlay(null)}>
-                  Volver
-                </button>
+                <p className="tv-phrase small">{sentNote}</p>
+                <div className="dlg-row">
+                  <button data-nav autoFocus className="btn btn-ghost" onClick={() => setOverlay(null)}>
+                    Volver
+                  </button>
+                </div>
               </>
             ) : (
               <>
                 <p className="tv-phrase">{COMPANY_PHRASE}</p>
-                <button data-nav autoFocus className="btn btn-plain" onClick={() => setOverlay(null)}>
-                  Volver
-                </button>
+                <div className="dlg-row">
+                  <button data-nav autoFocus className="btn btn-ghost" onClick={() => setOverlay(null)}>
+                    Volver
+                  </button>
+                </div>
               </>
             )}
           </div>
         </div>
       ) : null}
     </main>
+  );
+}
+
+function Icon({ name }: { name: "play" | "check" | "pair" | "pause" | "shield" | "back" | "send" }) {
+  const p: Record<string, React.ReactNode> = {
+    play: <path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none" />,
+    check: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12.3 2.7 2.7L16 9.7" />
+      </>
+    ),
+    pair: (
+      <>
+        <circle cx="8.5" cy="8" r="3" />
+        <circle cx="16.5" cy="9" r="2.5" />
+        <path d="M3 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M14.5 14.3c.6-.2 1.3-.3 2-.3 2.3 0 4 1.4 4.5 4.5" />
+      </>
+    ),
+    pause: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M10 9v6M14 9v6" />
+      </>
+    ),
+    shield: (
+      <>
+        <path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6z" />
+        <path d="m9 12 2.2 2.2L15.5 10" />
+      </>
+    ),
+    back: <path d="M15 5l-7 7 7 7" />,
+    send: <path d="M5 12h13M13 6l6 6-6 6" />,
+  };
+  return (
+    <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+      {p[name]}
+    </svg>
   );
 }

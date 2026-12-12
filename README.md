@@ -2,7 +2,7 @@
 
 ¿Cómo puede una familia elegir videos para sus hijos sin tener que ver cada capítulo antes?
 
-[Leer el pitch](docs/presentacion/pitch.md) · [Entender la idea](docs/propuesta/idea.md) · [Preparar las preguntas del jurado](docs/presentacion/respaldo.md)
+[Guion SCP de 3 minutos](docs/presentacion/pitch-scp.md) · [PowerPoint](docs/presentacion/Pitch-SCP.pptx) · [Reglas y plazos](docs/presentacion/reglas-pitch.md) · [Entender la idea](docs/propuesta/idea.md) · [Preparar las preguntas del jurado](docs/presentacion/respaldo.md)
 
 El pitch propone una app para elegir episodios en familia. Falta medir cuánto tiempo ahorra frente a una lista manual y si los niños quieren usarla. Para el Track 4 también evaluamos otra opción, una auditoría de cuándo la IA debería pedir ayuda humana. El equipo puede revisar [los argumentos a favor de esa alternativa](docs/propuesta/track-4.md) antes de decidir qué presentar.
 
@@ -10,7 +10,7 @@ El pitch propone una app para elegir episodios en familia. Falta medir cuánto t
 
 | Quiero… | Dónde empezar |
 | --- | --- |
-| Ensayar la presentación | [Guion en voz del papá](docs/presentacion/pitch.md) y [fuentes, límites de las cifras y escenas hipotéticas](docs/presentacion/respaldo.md) |
+| Ensayar la presentación | [Versión SCP](docs/presentacion/pitch-scp.md), [guion original](docs/presentacion/pitch.md) y [fuentes, límites de las cifras y escenas hipotéticas](docs/presentacion/respaldo.md) |
 | Entender qué haría la app | [Ejemplo de selección de capítulos](docs/propuesta/idea.md) |
 | Revisar el encaje con la hackathon | [Bases](BASES.md), [introducción](tracks/Intro%20-%20transcripcion.md), [Track 4](tracks/Track%204%20-%20transcripcion.md) y [evaluación de alternativas](docs/propuesta/track-4.md) |
 | Comprobar qué les cuesta a las familias | [Evidencia sobre selección de videos](docs/evidencia/seleccion-de-videos.md) y [contenido según la edad](docs/evidencia/edades-y-contenido.md) |

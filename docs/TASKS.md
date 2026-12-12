@@ -17,3 +17,10 @@ required_sections:
 - [x] T009: Integrar y probar Haiku con respuestas acotadas y modo local y validar acciones y mantener la pausa local | depends: T007 | accepts: AC-011, AC-013 | files: demo/server/guide.ts, demo/app/api/guide, demo/.env.example | class: impl
 - [x] T010: Construir TV con navegación por teclado, guía y confirmación o cancelación de compañía | depends: T007 | accepts: AC-010, AC-011, AC-013 | files: demo/app/tv | class: impl
 - [x] T011: Probar permisos, fallos, pausa, privacidad y confirmación con y sin red | depends: T008, T009, T010 | accepts: AC-008, AC-009, AC-010, AC-011, AC-012, AC-013 | files: demo/tests, demo/README.md | class: impl
+- [ ] T012: Verificar cifras de uso de pantallas infantiles contra fuentes | depends: - | accepts: AC-014 | files: docs/evidencia/cifras-y-causalidad.md, docs/evidencia/cifras-y-causalidad.csv | class: research
+- [ ] T013: Auditar coherencia del pitch con bases, Track 4, demo y evidencia | depends: - | accepts: AC-016 | files: docs/presentacion/diip-v2/guion.md | class: research
+- [x] T014: Pulir diseño, copia y responsividad de la demo según sistema Diip V2 | depends: T008, T010 | accepts: AC-015 | files: demo/app/styles, demo/app/layout.tsx | class: impl
+- [ ] T015: Guion automático de la demo, video de respaldo y bloque de demo en el pitch | depends: T014 | accepts: AC-017 | files: demo/scripts/autodemo.mjs, docs/presentacion/demo | class: impl
+- [ ] T016: Passkey WebAuthn para el tutor además del PIN | depends: T008 | accepts: AC-018 | files: demo/server/passkey.ts, demo/app/api/passkey | class: impl
+- [ ] T017: Chat libre con guardas locales para niño y tutor | depends: T009 | accepts: AC-019 | files: demo/server/chat.ts, demo/server/chat.test.ts, demo/app/api/chat | class: impl
+- [ ] T018: Rediseño de layout TV y tutor según propuesta elegida | depends: T014, T016, T017 | accepts: AC-020 | files: demo/app/tv, demo/app/tutor, demo/app/diip.css | class: impl

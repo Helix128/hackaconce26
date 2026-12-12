@@ -43,3 +43,13 @@ Paleta de AC-002: #E63946, #1E88E5, #43A047, #FFD60A, #FF6FAE. Referencias APA 7
 - AC-011: Haiku 4.5 por servidor recomienda entre opciones aprobadas ante una petición ficticia. Si falla, quedan botones. Ante exclusividad del guion se pausa en ese turno y se ofrece compañía humana. Sin clave en cliente ni historial.
 - AC-012: Ensayar el recorrido de 45 s con red y sin ella, distinguir datos importados, ejemplos y respuestas en vivo, y registrar resultados y fallos.
 - AC-013: Aplicar la [decisión del Track 4](propuesta/decision-track-4.md). Pausar sin esperar al modelo ante exclusividad guionizada. Solo la confirmación en TV genera una invitación simulada idéntica desde navegación normal o pausa. Cancelar o salir no genera avisos. Sin puntajes, perfiles ni contexto en el panel.
+
+### Cierre de entrega · 2026-12-12
+
+- AC-014: Verificar contra la fuente original cada cifra de uso de pantallas y contexto audiovisual infantil citada en evidencia y pitch: valor, población, denominador, página y enlace. Corregir solo lo confirmado e indicar las fuentes no disponibles.
+- AC-015: Pulir `/tutor` y `/tv` con el sistema gráfico de Diip V2 (#8398ee, #ffce35, #c4ceea, fondo #030921, DM Sans) como manual de marca de facto, copia de interfaz sin muletillas de IA, accesibilidad y respuesta de 375 px a 1920 px. Sin cambiar permisos ni reglas del servidor.
+- AC-016: El guion y las láminas coinciden con bases, reglas del pitch, Track 4, la demo realmente construida y la evidencia verificada.
+- AC-017: Demo autoconducida. Un script recorre la plataforma real (tutor → TV → pausa por exclusividad) sin intervención y graba un video de respaldo de hasta dos minutos. El pitch reserva el bloque central para la demo en vivo y usa el video si la demo falla.
+- AC-018: El tutor desbloquea con PIN o con passkey WebAuthn (huella, Face ID o Windows Hello del propio dispositivo) registrada en la sesión. La biometría no sale del dispositivo; el servidor verifica desafío, origen y firma. Sin reconocimiento facial por webcam.
+- AC-019: Chat real con guardas. El niño escribe libremente en la TV y el tutor conversa con el guía sobre el catálogo. Una regla local revisa cada mensaje del niño antes del modelo y pausa ante exclusividad o insistencia, incluso sin red. Haiku solo recomienda versiones aprobadas y responde texto breve filtrado. Sin historial en servidor ni registros. Se declara que la detección de lenguaje libre es aproximada.
+- AC-020: Rediseño de `/tv` como app de TV moderna y de `/tutor` como app móvil y de escritorio, elegido entre propuestas de impeccable.

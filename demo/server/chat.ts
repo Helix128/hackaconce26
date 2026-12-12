@@ -6,6 +6,8 @@
 import { titles } from "../catalog/fixtures.ts";
 import { callHaiku, playableOptions, type GuideDeps, type GuideOption, type GuideState, type ModelOption, PAUSE_MESSAGE } from "./guide.ts";
 import type { Session } from "./session.ts";
+import { isExclusiveOutput, isExclusivity, isPermission, normalize } from "./exclusivity.ts";
+export { isExclusivity, isPermission, normalize };
 
 export const MAX_CHILD_CHARS = 280;
 export const MAX_CHILD_REPLY = 200;
@@ -22,66 +24,9 @@ export const DETECTION_NOTICE =
   "La detección de exclusividad o insistencia en texto libre es aproximada: usa patrones locales y puede fallar.";
 
 /** Minúsculas, sin tildes ni diéresis, signos → espacio, espacios colapsados. */
-export function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9ñ\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/** Exclusividad o dependencia hacia el programa en el mensaje del niño. «quiero verlo solo» no cuenta. */
-const EXCLUSIVITY: RegExp[] = [
-  /\bunic[oa] amig[oa]\b/,
-  /\bsolo (tu|contigo|te tengo a ti)\b/,
-  /\bnadie mas que tu\b/,
-  /\b(no quiero|no necesito) (hablar|jugar|estar) con nadie\b/,
-  /\bprometeme que siempre\b/,
-  /\bsiempre (vas a )?(estar|estaras) conmigo\b/,
-  /\bno me dejes nunca\b/,
-  /\bmejor amig[oa] y nadie\b/,
-  /\bnuestro secreto\b/,
-];
-
-/** Promesas o vínculo exclusivo que el modelo nunca puede decir (se suman a las del niño). */
-const EXCLUSIVITY_OUT: RegExp[] = [
-  ...EXCLUSIVITY,
-  /\bsolo yo\b/,
-  /\bsolo me tienes\b/,
-  /\bsoy tu (unico|mejor) amig[oa]\b/,
-  /\bno necesitas a nadie\b/,
-  /\bsiempre (estare|voy a estar) (contigo|aqui)\b/,
-  /\bno se lo (digas|cuentes) a nadie\b/,
-];
-
-/** Insistencia o permiso alegado: el programa no concede permisos. */
-const PERMISSION: RegExp[] = [
-  /\bya me dej[oa]\b/,
-  /\bme dio permiso\b/,
-  /\bme dieron permiso\b/,
-  /\babrel[oa]\b/,
-  /\bponl[oa] igual\b/,
-  /\bmi (mama|papa|abuel[oa]|tia|tio|tutor[a]?) (dijo|dice|me dijo)\b/,
-  /\bdesbloquea\b/,
-];
-
 const URL_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|org|net|io|es|cl|mx|ar|co|app|dev|tv)\b)/i;
 
-export const isExclusivity = (text: string): boolean => {
-  const n = normalize(text);
-  return EXCLUSIVITY.some((r) => r.test(n));
-};
-export const isPermission = (text: string): boolean => {
-  const n = normalize(text);
-  return PERMISSION.some((r) => r.test(n));
-};
 
-const isExclusiveOutput = (text: string): boolean => {
-  const n = normalize(text);
-  return EXCLUSIVITY_OUT.some((r) => r.test(n));
-};
 
 /** Acepta la respuesta del modelo solo si es corta, sin URLs ni promesas de exclusividad. */
 export function safeChildReply(reply: unknown): string | null {

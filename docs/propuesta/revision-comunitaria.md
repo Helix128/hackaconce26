@@ -2,9 +2,11 @@
 
 **Propuesta por probar.** Un adulto podría ver solo los momentos que le preocupan y aprovechar lo que otras personas ya revisaron. El trabajo de revisar sigue existiendo. Para saber si vale la pena hay que contar también el tiempo de los revisores.
 
+Para registrar y resumir cada evaluación, consultar el [estándar propuesto de etiquetas y cobertura](catalogo-y-etiquetas.md). Para aplicar las reglas de cada hogar, consultar [permisos y semáforo familiar](criterios-familiares.md).
+
 ## Una decisión en el teléfono
 
-Una mamá busca dinosaurios. Quiere evitar arañas y prefiere revisar los ruidos repentinos. Marca esas reglas para la sesión sin registrar a quién le molestan ni por qué. Ve esta ficha ficticia de un episodio de 18 minutos.
+Una persona cuidadora busca dinosaurios. Quiere evitar arañas y prefiere revisar los ruidos repentinos. Marca esas reglas para la sesión sin registrar a quién le molestan ni por qué. Ve esta ficha ficticia de un episodio de 18 minutos.
 
 | Intervalo | Qué se marcó | Qué corroboraron los revisores |
 | --- | --- | --- |

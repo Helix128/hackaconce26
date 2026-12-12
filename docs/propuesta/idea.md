@@ -4,6 +4,10 @@ Imagina que estás preparando la once. Tu hija de ocho años te pregunta si pued
 
 **La idea es que puedas decidir en ese minuto y que ella siga eligiendo qué ver.** Es una escena inventada y una meta por comprobar.
 
+## Cada familia decide
+
+Una abuela, una tía o una niñera pueden acompañar la sesión con permisos distintos. El [semáforo familiar](criterios-familiares.md) explica cómo combinar lo que permite el tutor con lo que le interesa al niño. El [catálogo por episodio](catalogo-y-etiquetas.md) muestra cómo reunir etiquetas de la comunidad y cómo interpretar el desacuerdo entre revisores.
+
 ## ¿Cómo funcionaría?
 
 En el celular escribes «Dinosaurios, hasta 15 minutos, sin sustos». El sistema busca entre episodios que alguien ya revisó. En esta demostración, todos los títulos son ficticios.
@@ -40,6 +44,8 @@ La misma decisión con una lista, un filtro y una IA. Cronometramos cuánto cues
 El punto más débil sigue siendo el [Track 4](../../tracks/Track%204%20-%20transcripcion.md). Mostrar cuándo una IA devuelve una decisión al adulto es defendible, pero no equivale a demostrar que sabe derivar a alguien vulnerable a ayuda humana.
 
 ### Para profundizar
+
+- [Experimentos explicados paso a paso](../evidencia/experimentos-eli20.md) y [cifras con fuentes y límites causales](../evidencia/cifras-y-causalidad.md)
 
 - [Qué preocupa a los cuidadores y cómo medir el tiempo que pierden](../validacion/cuidadores.md)
 - [Qué sabemos sobre contenido, miedo y edades](../evidencia/edades-y-contenido.md)

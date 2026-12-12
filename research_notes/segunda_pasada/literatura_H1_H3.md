@@ -1,0 +1,47 @@
+# Literatura pasada 2, parte A (H1-H3)
+
+Todo viene de resultados reales de `orx discover/paper`, la API de OpenAlex, PubMed y firecrawl_search. Etiquetas: [leído completo] / [solo abstract]. Ningún paper se leyó completo: solo abstract (o primera página del PDF). Las cifras son las del abstract. PDFs en `papers/A/`. "sin PDF abierto" significa que no se encontró PDF descargable (el DOI puede estar en acceso abierto en la web del editor).
+
+## H1. Contacto con desconocido, grooming, multiedad, neurodivergencia
+
+| Paper | Muestra / país | Hallazgo clave | PDF | Etiqueta |
+|---|---|---|---|---|
+| Fry et al. 2025, *Lancet Child Adolesc Health*, "Prevalence estimates and nature of OCSEA" (meta-análisis) | 123 estudios, <18 años y adultos retrospectivos, global | Solicitación en línea último año 12,5% (IC95 10,5-14,7); explotación sexual 4,7%; extorsión 3,5%. Heterogeneidad alta | sin PDF descargable (repositorio Edinburgh bloqueó la descarga): https://www.research.ed.ac.uk/files/494741115/FryEtal2025LCAHPrevalenceEstimates.pdf ; DOI 10.1016/S2352-4642(24)00329-8 | solo abstract |
+| Álvarez-Guerrero et al. 2024, *Disabilities*, revisión sistemática OCSEA y discapacidad | 13 estudios, 1993-2023 | Factores de riesgo: falta de monitoreo parental, aislamiento social, baja percepción de riesgo; técnicas: grooming, manipulación, ciberamenazas | papers/A/alvarez_2024_disabilities.pdf | solo abstract |
+| Motamed et al. 2025, *BMC Psychiatry*, revisión sistemática salud sexual en TEA | estudios 1991-2024 | Personas autistas con mayor riesgo de victimización; dificultades de comunicación y sensoriales. No separa 6-12 | sin descarga; https://bmcpsychiatry.biomedcentral.com/counter/pdf/10.1186/s12888-025-06836-x ; PMC12016163 | solo abstract |
+| Nurse, Perera, Powell 2026, ACM, "Online Experiences and Safety of Neurodivergent Young People" | 57 jóvenes neurodivergentes de 11-13 años y 39 padres, mixto | Preocupaciones más citadas: doxing y estafas. Los jóvenes se ven más competentes que lo que dicen los padres (d=0,54). Contra la narrativa de déficit | sin PDF abierto; DOI 10.1145/3797867.3829011 | solo abstract |
+| Tintori et al. 2023, *Societies*, "Predictive Factors of Cyberbullying and Online Grooming" | n=410, primaria, Roma, Italia | Grooming y ciberacoso "extendidos" en primaria; predictores: tiempo de pantalla, supervisión parental, phubbing | papers/A/tintori_2023_grooming.pdf | solo abstract |
+| Finkelhor, Turner, Colburn 2022, *JAMA Netw Open* | n=2.639 adultos 18-28 años, EE.UU., retrospectivo | Grooming por adultos en la infancia 5,4%; abuso sexual en línea 15,6%; sextorsión 3,5% | PDF listado por OpenAlex, descarga falló: https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2797339/finkelhor_2022_oi_220985_1664988117.67777.pdf ; PMC9568794 | solo abstract |
+| Guerra et al. 2021, *Child Abuse Negl*, acoso sexual en línea y depresión | n=18.872 escolares chilenos 12-17 años (3.063 acosados) | Agresor: varón <18 años 37,6%; adulto varón 22,4%; mujer <18 14,5%; no identificado 22,5%. En mujeres, más depresión si el agresor era mujer <18, adulto varón o no identificado | sin descarga; https://www.research.ed.ac.uk/files/219068751/GuerraEtal2021CANOnlineSexualHarassmentAndDepression.pdf ; DOI 10.1016/j.chiabu.2021.105219 | solo abstract (cifras de PubMed 34315004) |
+| Joleby et al. 2021, *Child Abuse Negl*, estrategias de ofensores | 50 ofensores, 122 víctimas de 7-17 años (mediana 13), Suecia, sentencias | Dos estrategias: presión (amenaza, soborno, insistencia; N=56) y halago/amistad (N=25). Ofensores más jóvenes usan presión con niños mayores | sin descarga; https://www.sciencedirect.com/science/article/pii/S0145213421002878/pdf | solo abstract |
+| Lorenzo-Dus y Evans 2025, *J Pragmatics*, resistencia de niños | 80 chatlogs reales de grooming, policía UK | Los niños resisten con cortesía e descortesía en proporción similar; la resistencia más común es ignorar y bloquear | sin PDF abierto; DOI 10.1016/j.pragma.2025.08.013 | solo abstract |
+| Estudio australiano 2026, *Child Abuse Negl* (PMID 42659940) | N=304, 10-17 años, Australia | ~66% vivió comunicación tipo grooming, 31% solicitación; la mayoría la percibió como de otro niño y respondió ignorando o restringiendo; sin relación con mediación parental | sin PDF (no se obtuvo URL); PMID 42659940 | solo abstract |
+
+## H2. Reacción parental, silencio del niño, mediación, divulgación
+
+| Paper | Muestra / país | Hallazgo clave | PDF | Etiqueta |
+|---|---|---|---|---|
+| Gemara, Mishna, Katz 2023, *Child & Family Social Work*, "If my parents find out, I will not see my phone anymore" | 32 niños solicitados en línea, entrevistas forenses, Israel | Los niños cuentan a pares, no a padres; razones: sexualidad, tecnología y la respuesta del receptor (miedo a perder el teléfono, según el título) | descarga falló; https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/cfs.13069 | solo abstract |
+| Latiff et al. 2023, *Child Abuse Negl*, revisión sistemática de divulgación de abuso sexual infantil | 27 estudios cuantitativos 2000-2022 | 17 predictores. Facilitan: apoyo de cuidador no ofensor, ser mujer, mayor edad. Frenan: discapacidad intelectual, afrontamiento evitativo | descarga falló; https://www.sciencedirect.com/science/article/pii/S0145213423005525/pdf | solo abstract |
+| Dolev-Cohen et al. 2024, *EJIHPE* | 15 padres de adolescentes víctimas de grooming, Israel | Emociones de inseguridad y culpa a sensación de control; desconfianza hacia el sistema educativo | sin PDF abierto; DOI 10.3390/ejihpe14050086 | solo abstract |
+| Caivano, Leduc, Talwar 2020, *Cyberpsychology* | N=102 díadas padre-hijo (8-16 años), Canadá | Padres de primaria subestiman la participación del hijo en ciberagresión; sin mediación restrictiva, padres de adolescentes subestiman lo que el hijo presencia | papers/A/caivano_2020_restrictive.pdf | solo abstract |
+| Giovanelli et al. 2025, *Ciencias Psicológicas* (Uruguay/Brasil), revisión sistemática de mediación parental | 27 estudios incluidos de 28.964 | Mediación activa y restrictiva moderan el efecto del uso digital sobre salud mental; protectora frente a ciberacoso y uso excesivo | sin PDF abierto; DOI 10.22235/cp.v19i1.4130 | solo abstract |
+| Grizólio y Scorsolini-Comin 2020, *Psicologia Escolar e Educacional* (Brasil), revisión integrativa | 28 artículos, 2008-2017, bases latinoamericanas | Los padres usan restricción de contenido y diálogo; el diálogo apunta con más efectos benéficos | papers/A/grizolio_2020_mediacao.pdf | solo abstract |
+| Cavallini et al. 2025, *Social Sciences* | 119 padres de niños 11-15 años (34% con NEE), Italia | Mediación activa alta se asocia con menos riesgos en línea, también en NEE (efecto marginal) | papers/A/cavallini_2025_mediation.pdf | solo abstract |
+| Liu et al. 2023, *Behav Sci* | n=539 escolares, edad media 13,4, China | Mediación activa se asocia a menor uso problemático; media la relación padre-hijo y "ocultar conducta en línea". Edad fuera del rango | papers/A/liu_2023_hiding.pdf | solo abstract |
+| Guerra et al. 2023, *Psicoperspectivas* (Chile) | 82 adolescentes chilenos, encuesta cualitativa | Proponen prevenir con diálogo familiar que equilibre supervisión y apoyo, no normas rígidas | papers/A/guerra_2023_chile.pdf | solo abstract |
+
+## H3. Malentendidos de contexto, memes, falsos positivos
+
+| Paper | Muestra / país | Hallazgo clave | PDF | Etiqueta |
+|---|---|---|---|---|
+| Putri et al. 2026, *Frontiers in Sociology*, análisis de la serie "Adolescence" | análisis de contenido más discusiones en redes | Tres áreas de malinterpretación entre generaciones: emojis según contexto, jerga cambiante, referencias en memes. Los adultos pierden señales y se arriesga malinterpretar evidencia digital. Es análisis de una serie de ficción, no datos de niños | papers/A/putri_2026_adolescence.pdf | solo abstract |
+| Mehta y Giunchiglia 2025, FAccT (arXiv 2505.10588) | 100 expresiones Gen Alpha; usuarios 11-14 años, padres, moderadores, 4 LLM | Brecha de comprensión entre Gen Alpha, padres, moderadores y modelos; los niños no piden ayuda porque creen que el adulto no entiende. Ya citado en el resumen ELI18 (jerga) | papers/A/mehta_2025_genalpha.pdf | solo abstract (más primera página) |
+| Vogt, Leser, Akbik 2021, ACL, detección temprana de depredadores en chats | dataset PANC, BERT | Define detección temprana en chat en curso; no reporta tasa de falsos positivos en el abstract | papers/A/vogt_2021_predators.pdf | solo abstract |
+| Deldari et al. 2024, ACM, percepciones de detección de CSAM | 23 participantes, entrevistas | Preocupación por transparencia, acceso indebido a datos y límites difusos de estos mecanismos | sin PDF abierto; DOI 10.1145/3637424 | solo abstract |
+
+Lo que NO se encontró: ningún estudio con falsos positivos de detección sobre menores de 6-12, ni ninguno que documente una referencia o meme leído como amenaza en niños. H3 sigue sin evidencia directa. Tampoco hay evidencia específica de sesgo de género en moderación para niñas; solo que las niñas divulgan más (Latiff 2023).
+
+## Candidatos solo con snippet de firecrawl (no verificados, no descargados)
+- https://dl.acm.org/doi/pdf/10.1145/3757232.3757270 "Predictors of Online Sexual Behaviors, Solicitations, and Harassment" (adolescentes).
+- https://arxiv.org/pdf/2608.07902 "Beyond I Can't Help With That: How Child Safety Experts Evaluate AI..." (id arXiv no verificado).

@@ -11,3 +11,5 @@ tracks/*.pdf
 
 .claude/settings.local.json
 .env
+# Papers descargados (solo se versiona el índice)
+papers/*/*.pdf

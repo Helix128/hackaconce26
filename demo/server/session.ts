@@ -69,10 +69,15 @@ export class Session {
       return { ok: false, reason: "pin-incorrecto", remaining: MAX_FAILED_ATTEMPTS - this.failed };
     }
     this.failed = 0;
+    return { ok: true, ...this.issueToken() };
+  }
+
+  /** Emite un token de tutor (mismo formato y TTL que el desbloqueo por PIN). Uso: PIN y passkey. */
+  issueToken(): { token: string; expiresAt: number } {
     const token = randomBytes(24).toString("hex");
-    const expiresAt = t + TOKEN_TTL_MS;
+    const expiresAt = this.now() + TOKEN_TTL_MS;
     this.tokens.set(token, expiresAt);
-    return { ok: true, token, expiresAt };
+    return { token, expiresAt };
   }
 
   isTutor(token: string | null | undefined): boolean {

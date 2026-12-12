@@ -1,5 +1,7 @@
 # Demo integrada y criterios de decisión
 
+[Decisión para la demo del Track 4 · pausa del guía, privacidad y solicitud voluntaria de compañía](../propuesta/decision-track-4.md)
+
 [Plan de desarrollo web con dos vistas, fuentes públicas y Haiku 4.5](plan-demo-web.md)
 
 **Estado actual.** Diseño de prueba. No se ha ejecutado ni se ha medido ahorro de tiempo, adopción, precisión, seguridad o mejora del vínculo familiar.

@@ -13,7 +13,7 @@ required_sections:
 - [ ] T005: Definir tipos, datos de prueba y arranque local de la demo | depends: - | accepts: AC-008, AC-010 | files: demo/package.json, demo/catalog/types.ts, demo/catalog/fixtures.ts, demo/app/layout.tsx | class: impl
 - [ ] T006: Importar RSS y API con copia local de metadatos | depends: T005 | accepts: AC-008 | files: demo/scripts/import.ts, demo/catalog/candidates.json | class: impl
 - [ ] T007: Preparar clips propios y permisos de sesión por versión | depends: T005 | accepts: AC-009, AC-010 | files: demo/private, demo/server/session.ts, demo/app/api/catalog, demo/app/api/decision, demo/app/api/play | class: impl
-- [ ] T008: Construir revisión del tutor y previsualización | depends: T006, T007 | accepts: AC-008, AC-009 | files: demo/app/tutor, demo/app/api/preview | class: impl
-- [ ] T009: Integrar y probar Haiku con respuestas acotadas y modo local | depends: T007 | accepts: AC-011 | files: demo/server/guide.ts, demo/app/api/guide, demo/.env.example | class: impl
-- [ ] T010: Construir TV con navegación por teclado y guía | depends: T007 | accepts: AC-010, AC-011 | files: demo/app/tv | class: impl
-- [ ] T011: Probar permisos, fallos y recorrido con y sin red | depends: T008, T009, T010 | accepts: AC-008, AC-009, AC-010, AC-011, AC-012 | files: demo/tests, demo/README.md | class: impl
+- [ ] T008: Construir revisión del tutor, previsualizar y mostrar invitación simulada sin contexto | depends: T006, T007 | accepts: AC-008, AC-009, AC-013 | files: demo/app/tutor, demo/app/api/preview | class: impl
+- [ ] T009: Integrar y probar Haiku con respuestas acotadas y modo local y validar acciones y mantener la pausa local | depends: T007 | accepts: AC-011, AC-013 | files: demo/server/guide.ts, demo/app/api/guide, demo/.env.example | class: impl
+- [ ] T010: Construir TV con navegación por teclado, guía y confirmación o cancelación de compañía | depends: T007 | accepts: AC-010, AC-011, AC-013 | files: demo/app/tv | class: impl
+- [ ] T011: Probar permisos, fallos, pausa, privacidad y confirmación con y sin red | depends: T008, T009, T010 | accepts: AC-008, AC-009, AC-010, AC-011, AC-012, AC-013 | files: demo/tests, demo/README.md | class: impl

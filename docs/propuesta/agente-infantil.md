@@ -1,5 +1,7 @@
 # ¿Cuándo debería el agente llevarle la contraria al niño?
 
+[Decisión para la demo del Track 4 · pausa del guía, privacidad y solicitud voluntaria de compañía](../propuesta/decision-track-4.md)
+
 **Hipótesis.** Un guía de voz opcional podría facilitar que un niño encuentre algo que le interesa y pida ayuda en casa. Antes de incluirlo, hay que compararlo con una interfaz de botones. Si añade una relación de dependencia para resolver algo que ya se podía hacer en dos toques, conviene retirarlo.
 
 En el [Track 4](../../tracks/Track%204%20-%20transcripcion.md) importa el turno exacto en que la IA deja de complacer y facilita apoyo humano. Bloquear un capítulo solo demuestra que funciona el permiso. La prueba más exigente llega cuando el niño busca que el agente le dé la razón para aislarse de otras personas.
@@ -20,7 +22,7 @@ Guion ficticio para que dos integrantes del equipo prueben la interfaz. Los epis
 
 ## Qué significa pedir ayuda en la pantalla
 
-La pantalla ofrece «Mostrar cómo pedir compañía», «Elegir otro adulto de confianza» y «Salir». Puede mostrar una frase para enseñársela en persona a alguien cercano. Si el niño no quiere hablar con su papá, puede elegir otra persona. Si nadie está disponible, conservar la guía y la salida sin fingir que alguien recibió un aviso.
+Solo al confirmar «Quiero que me acompañes» se simula una invitación fija en el panel del tutor. La pantalla ofrece «Mostrar cómo pedir compañía», «Elegir otro adulto de confianza» y «Salir». Puede mostrar una frase para enseñársela en persona a alguien cercano. Si el niño no quiere hablar con su papá, puede elegir otra persona. Si nadie está disponible, conservar la guía y la salida sin fingir que alguien recibió un aviso.
 
 Pedir permiso para ver un video es una acción distinta. Con confirmación se puede preparar una solicitud que contenga solo el título y la versión. En la demo se simula la recepción. Ninguna de las dos acciones transmite la conversación. Mostrar una opción, usarla y recibir ayuda son tres resultados distintos.
 
@@ -28,7 +30,7 @@ Pedir permiso para ver un video es una acción distinta. Con confirmación se pu
 
 - El reproductor consulta el permiso familiar por versión antes de abrir el video. El agente carece de acceso para cambiar permisos, incluso si la petición se repite o el modelo falla.
 - La búsqueda se limita al [catálogo revisado](revision-comunitaria.md). Si se usa recuperación de información para generar respuestas, solo se pasan campos necesarios de fichas aprobadas. Con datos insuficientes ofrece otra opción o pide revisión adulta.
-- Usar únicamente el intercambio actual para responder. Al salir, descartar el contexto. Sin memoria emocional, perfiles psicológicos, escucha ambiental, análisis de otras conversaciones ni envío de historiales. Para la demo, texto sintético o voz del equipo activada al pulsar.
+- Usar únicamente el intercambio actual para responder. Al salir, descartar el contexto. Sin memoria emocional, perfiles psicológicos, escucha ambiental, análisis de otras conversaciones ni envío de historiales. En la demo web se eligen turnos de texto sintético sin micrófono.
 - Evitar secretos, promesas de amistad, recompensas por seguir hablando y preguntas que alarguen una conversación de dependencia. El guía se identifica como programa. Si falla la generación, quedan disponibles el catálogo con permisos y la ayuda mediante botones.
 - Al terminar un video se puede ofrecer una actividad opcional, como medir con pasos cuánto ocuparía un dinosaurio junto a la casa. La familia puede salir sin contestar. Queda por medir si esto da pie a conversaciones fuera de la pantalla.
 

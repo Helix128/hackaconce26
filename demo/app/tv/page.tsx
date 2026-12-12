@@ -198,6 +198,11 @@ export default function TvPage() {
     [localMode],
   );
 
+  // Al entrar en pausa, el video en curso se detiene.
+  useEffect(() => {
+    if (paused) videoRef.current?.pause();
+  }, [paused]);
+
   const askPermission = async (versionId: string) => {
     try {
       const r = await postJson("/api/guide/permission", { versionId });

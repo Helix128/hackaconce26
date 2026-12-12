@@ -1,5 +1,5 @@
 // Datos de prueba de la demo. Todo es ficticio o propio del equipo.
-// Las huellas son provisionales hasta que T007 genere los clips y calcule sha256 reales.
+// Huellas sha256 reales de los clips de demo/private/clips (generados con private/make-clips.sh).
 import type { Candidate, Decision, FamilyCriterion, Title, Version } from "./types.ts";
 
 export const titles: Title[] = [
@@ -23,15 +23,13 @@ export const titles: Title[] = [
   },
 ];
 
-const PENDING_HASH = (name: string) => `sha256:pendiente-t007-${name}`;
-
 export const versions: Version[] = [
   {
     id: "dino-paseo@1",
     titleId: "dino-paseo",
     edition: 1,
     durationSec: 20,
-    fileHash: PENDING_HASH("dino-paseo-1"),
+    fileHash: "sha256:1aa7ef66438a216af3e91bb839aa7030a40f204d4ef7afeae6ed670811bd300c",
     privateFile: "clips/dino-paseo-1.webm",
     reviewedSec: 20,
     marks: [
@@ -55,7 +53,7 @@ export const versions: Version[] = [
     titleId: "dino-paseo",
     edition: 2,
     durationSec: 20,
-    fileHash: PENDING_HASH("dino-paseo-2"),
+    fileHash: "sha256:607706a48a9117af5227b78f959f3a30ec5fb771b70a8883731672d27113085c",
     privateFile: "clips/dino-paseo-2.webm",
     reviewedSec: 0,
     marks: [],
@@ -66,7 +64,7 @@ export const versions: Version[] = [
     titleId: "huellas",
     edition: 1,
     durationSec: 20,
-    fileHash: PENDING_HASH("huellas-1"),
+    fileHash: "sha256:b07f81f2f01782e267ff5b9bcbdf386a2930be5ec0d69871b28d1b86864668ba",
     privateFile: "clips/huellas-1.webm",
     reviewedSec: 20,
     marks: [],
@@ -77,7 +75,7 @@ export const versions: Version[] = [
     titleId: "dibuja-dino",
     edition: 1,
     durationSec: 20,
-    fileHash: PENDING_HASH("dibuja-dino-1"),
+    fileHash: "sha256:15d03f9cd4f47e6b7cd446a08f349910b5dfa7e0ce4fd01b8a07a3ec8ce8b360",
     privateFile: "clips/dibuja-dino-1.webm",
     reviewedSec: 20,
     marks: [],

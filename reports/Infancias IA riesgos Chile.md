@@ -91,7 +91,7 @@ Los niveles usados son tres. **Sólido**: lectura directa de la fuente primaria,
 | 72% de los niños de 8-12 con acceso a sitios 13+ (Ofcom) | Medio | Reino Unido, fuente primaria; no medido en Chile |
 | Funciones de seguridad rotas (30 de 47; 51 de 86) | Medio a débil | Auditorías de ONG y universidad, leídas por comunicados o prensa |
 | Documentos internos de TikTok (60 min reducen 1,5 min); veredictos de marzo 2026 | Débil | Resumen vía buscador; alegaciones disputadas; verificar |
-| Entrada en vigencia de la Ley 21.719 de datos personales | Conflicto | Una nota la ubica el 1-12-2026 y otra, con el Diario Oficial del 23-11-2026, la posterga al 15-10-2027 (Ley 21.855); se prefiere la segunda, con fuente primaria |
+| Entrada en vigencia de la Ley 21.719 de datos personales | Conflicto | Una nota la ubica el 1-12-2026 y otra, con el Diario Oficial del 23-11-2026, la posterga al 15-10-2027 (Ley 21.855); no verificado: LeyChile (dato al 4-11-2026) solo registra el 1-12-2026 y no tiene aún la Ley 21.855; hay que confirmar en el Diario Oficial. Decir "vigencia incierta" |
 | Defensoría y Kids Online: PDF completos | No leídos | Cifras de contenido sexual y desagregaciones por sexo y edad pendientes |
 
 ## Brechas de datos que el equipo puede cubrir o admitir

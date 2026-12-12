@@ -1,0 +1,9 @@
+# Material del organizador (transcripciones de terceros) e instrucciones internas
+tracks/
+AGENTS.md
+
+# Herramientas locales
+.hypercoop/
+.claude/
+*.local
+.DS_Store

@@ -1,0 +1,98 @@
+# Marco legal, protocolos y líneas de ayuda en Chile: niños de 6 a 12 años y riesgos en línea
+
+Fecha de investigación: 2026-12-12. Solo hechos con fuente; no es asesoría legal. Muchas páginas oficiales (BCN LeyChile, ChileAtiende, Ayuda Mineduc) no se pudieron leer de forma directa (JS, 403 o sitio caído); los datos vienen de resúmenes de buscador y de fuentes secundarias, marcadas como tales. Lo no verificado va en "Gaps".
+
+## 1. Caso Corte Suprema 2025 (deepfakes en colegio) y obligaciones de los colegios
+
+### Takeaway
+El caso es Saint George's College (Vitacura). La Tercera Sala de la Corte Suprema revocó en febrero de 2025 la orden de la Corte de Apelaciones de cancelar matrículas, por autonomía del colegio y sanción prevista en su reglamento. El fallo trata sobre la sanción a los agresores, no define un protocolo de respuesta. La Ley 21.809 (2026) fija obligaciones nuevas y más detalladas para los colegios.
+
+### Cited Findings
+- Hechos: cuatro alumnos del Saint George's de Vitacura fueron acusados de difundir fotos desnudas de compañeras generadas con IA. En agosto de 2024 la Corte de Apelaciones de Santiago acogió recursos de protección de apoderados y ordenó la cancelación de matrícula. — [Chilevisión, 20-02-2025](https://www.chilevision.cl/noticias/nacional/suprema-revoco-expulsiones-de-alumnos-que-difundieron-fotos-de-companeras-con-ia-en-saint-georges/amp/)
+- La Tercera Sala de la Suprema revocó esa decisión (nota publicada el 20-02-2025; otros medios dan el fallo como 19 o 20 de febrero). Descartó ilegalidad o arbitrariedad: la condicionalidad de matrícula estaba en el reglamento interno y no se acreditó actuación caprichosa. Invocó autonomía de los cuerpos intermedios y libertad de enseñanza, y que la sanción forma parte del proyecto formativo. — [Chilevisión](https://www.chilevision.cl/noticias/nacional/suprema-revoco-expulsiones-de-alumnos-que-difundieron-fotos-de-companeras-con-ia-en-saint-georges/amp/)
+- Fallo dividido según prensa; la nota de Chilevisión no detalla los votos. Los apoderados de las víctimas expresaron "desazón" y acusaron desprotección. — [La Tercera](https://www.latercera.com/nacional/noticia/apoderados-de-victimas-de-fotos-alteradas-en-saint-georges-college-manifiestan-su-desazon-con-fallo-de-la-corte-suprema/PJ2EOGWKCVAWNNL7YOZV5NHYTE/); [Emol](https://www.emol.com/noticias/Nacional/2025/02/20/1158078/saint-george-corte-revierte-fallo.html)
+- En ese caso, según prensa, el colegio debía haber denunciado primero al Ministerio Público o Tribunal de Familia y no lo hizo; la Superintendencia de Educación abrió un proceso sancionatorio administrativo contra el colegio. — [T13 (Fiscalía investiga de oficio)](https://www.t13.cl/noticia/nacional/fiscalia-investigacion-oficio-denuncia-fotos-alumnas-desnudas-colegio-saint-george); [CNN Chile, 24-05-2024](https://www.cnnchile.com/pais/alumnos-san-georges-usaron-inteligencia-artificial-imagenes-companeras-desnudas_20240524/)
+- Ley 21.809 (convivencia, buen trato y bienestar escolar): promulgada 25-03-2026 según Historia de la Ley BCN; publicada en el Diario Oficial el 1-04-2026 según Actualidad Jurídica DOE; Ayuda Mineduc indicaría vigencia plena desde el 1-07-2026 (reportado por buscador, página no accesible). — [BCN LeyChile](https://www.bcn.cl/leychile/navegar?idNorma=1222799); [Actualidad Jurídica DOE](https://actualidadjuridica.doe.cl/ley-sobre-convivencia-buen-trato-y-bienestar-escolar/)
+- Obligaciones según Actualidad Jurídica DOE: reemplaza "convivencia escolar" por "convivencia educativa y buen trato"; cada colegio debe tener un Plan de Gestión de Convivencia Educativa; reglamento interno con canales de denuncia, canal confidencial con reserva de identidad, deber de reporte del personal adulto y procedimientos de investigación (plazo máximo de dos meses para casos de estudiantes); expulsión y cancelación de matrícula son medidas excepcionales y se prefieren las formativas; equipo liderado por Coordinación de Convivencia Educativa con jornada completa (excepciones: rurales, matrícula menor a 150, etc.); no hay medidas disciplinarias por infracciones de convivencia en educación parvularia. — [Actualidad Jurídica DOE](https://actualidadjuridica.doe.cl/ley-sobre-convivencia-buen-trato-y-bienestar-escolar/)
+- Mineduc debe elaborar una Política Nacional de Convivencia Educativa y un Plan de Acción Nacional (vigencia de ocho años, evaluación bienal). — [Actualidad Jurídica DOE](https://actualidadjuridica.doe.cl/ley-sobre-convivencia-buen-trato-y-bienestar-escolar/)
+- La Superintendencia de Educación abre procesos por ciberacoso: 664 denuncias por ciberbullying en el tercer trimestre de 2024 (+15% anual), según el resultado de búsqueda sobre prensa; sin fuente primaria leída. — [El Mostrador, 2025](https://www.elmostrador.cl/agenda-pais/educacion/2025/05/16/ciberacoso-y-difamacion-en-la-escuela-como-enfrentarlo/)
+- Casos 2026 con intervención de la Superintendencia: caso Rancagua, el colegio entregó antecedentes a la Superintendencia en paralelo a la investigación judicial. — [Emol, 10-07-2026](https://www.emol.com/noticias/Nacional/2026/07/10/1205254/red-pornografia-infantil-colegio-rancagua.html)
+
+### Inferences
+- Para niños de 6 a 12 años, la ley de convivencia aplica en educación básica, pero el fallo Saint George's trata adolescentes de enseñanza media; no hay jurisprudencia equivalente verificada para menores de 14 años.
+- El fallo Suprema favorece al colegio en materia de sanción; no exime del deber de denunciar ni de la fiscalización administrativa (ver caso Superintendencia arriba).
+- Los deberes de denuncia penal de directores y docentes (art. 175 Código Procesal Penal) no se verificaron aquí; ver Gaps.
+
+### Gaps
+- No se leyó el fallo de la Suprema (rol, votos, redacción). El enlace de PJUD encontrado es el fallo de la Corte de Apelaciones del 6-11-2024 (Primera Sala; ministros Zepeda, Araya, abogada integrante Vásquez), sin texto legible: [PJUD](https://www.pjud.cl/prensa-y-comunicaciones/getRulingNew/55560). Nota: esta es una resolución de noviembre 2024, posterior al fallo de agosto 2024; su relación exacta con el caso no se confirmó.
+- No se pudo verificar en texto primario: artículos de la Ley 21.809 sobre ciberacoso, plazos de denuncia, ni circulares de la Superintendencia (Circular 482 de reglamentos internos u otras). No hay evidencia en lo leído de plazo de 24 horas.
+- Leyes 21.153 y 21.430 no se investigaron en fuente. Por conocimiento previo, sin verificar: la 21.430 (2022) es la Ley de Garantías y Protección Integral de los Derechos de la Niñez y Adolescencia; la 21.153 (2019) tipifica acoso sexual en espacios públicos, por lo que probablemente no es relevante para colegios (confirmar en bcn.cl).
+
+## 2. Leyes y proyectos: IA, deepfakes, grooming, delitos informáticos, datos de menores
+
+### Takeaway
+A diciembre de 2026 no existe ley vigente específica de IA ni de deepfakes sexuales. El proyecto de ley de IA está en segundo trámite en el Senado; varios proyectos sobre deepfakes y grooming están en trámite. La Ley 21.719 de datos personales está publicada pero su vigencia se postergó al 15-10-2027 (Ley 21.855).
+
+### Cited Findings
+- Proyecto de ley de IA (boletines 15.869-19 y 16.821-19 refundidos): ingresó el 7-05-2024; la Cámara lo despachó en octubre de 2025; en el Senado la Comisión de Desafíos del Futuro lo aprobó en general; plazo de indicaciones propuesto el 4-12-2026 (pendiente de ratificar por la Sala); el Ejecutivo anunció una indicación sustitutiva. Estado: en trámite, no es ley. — [Diario Constitucional, 23-02-2026](https://www.diarioconstitucional.cl/2026/02/23/proyecto-de-ley-que-regula-integralmente-la-inteligencia-artificial-en-chile-prosigue-su-tramitacion-en-el-senado); [Cámara](https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17429); [BioBioChile, 28-10-2026](https://www.biobiochile.cl/noticias/opinion/columnas-bbcl/2026/10/28/la-inteligencia-artificial-no-espera-a-chile.shtml)
+- Ley 21.719 (protección de datos personales): la Ley 21.855, publicada en el Diario Oficial el 23-11-2026 (Núm. 44.606), fija la entrada en vigor el 15-10-2027 (antes 1-12-2026). No cambia obligaciones sustantivas; amplía el Consejo Directivo de la Agencia de tres a cinco miembros. Estado: publicada, aún no vigente. — [Diario Oficial 23-11-2026](https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf); [BCN Ley 21.855](https://www.bcn.cl/leychile/navegar?idLey=21855); [Garrigues](https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica.md)
+- Un artículo previo de Garrigues hablaba de un proyecto que postergaba a 1-12-2027; quedó superado por la Ley 21.855 publicada. — [Garrigues](https://www.garrigues.com/es_ES/noticia/chile-ejecutivo-refuerza-futura-agencia-proteccion-datos-concede-ano-adicional-adaptacion.md)
+- Proyecto "Con mi imagen no" (Ejecutivo y presidenta del Senado, presentado 3-12-2026): sanciona creación y difusión de deepfakes sexuales; creación sin autorización de mayores de 18 años, 61 a 540 días de presidio; difusión hasta 3 años; creación y difusión por la misma persona hasta 5 años; bloqueo o retiro de contenido por tribunales. La nota no aborda disposiciones sobre menores. Estado: recién presentado. — [Pauta, 3-12-2026](https://www.pauta.cl/actualidad/2026/12/03/gobierno-presenta-proyecto-con-mi-imagen-no-sanciona-la-creacion-y-difusion-de-deepfakes-sexuales.html); [BioBioChile](https://www.biobiochile.cl/noticias/nacional/chile/2026/12/03/proyecto-busca-castigar-con-hasta-5-anos-de-carcel-la-creacion-de-imagenes-intimas-con-ia.shtml)
+- Proyecto de violencia digital (boletín 13928): aprobado por la Cámara, en el Senado; tipificaría deepfakes, doxing y hostigamiento (el análisis BCN menciona Art. 161-E del Código Penal). Estado: en trámite. — [Cámara, 4-12-2026](https://www.camara.cl/cms/2026/12/04/mujeres-y-equidad-de-genero-aborda-alternativas-legislativas-sobre-violencia-digital/); [Senado](https://www.senado.cl/comunicaciones/noticias/comision-de-la-mujer-impulsa-debate-sobre-violencia-digital-urge-prevencion)
+- Proyecto de imitaciones digitales con IA (boletín 17795): aprobado en general por la Sala de la Cámara en julio de 2026, primer trámite. Según la Cámara no existe norma específica sobre suplantación mediante IA. — [Cámara](https://www.camara.cl/cms/?p=91261); [Cámara, 20-01-2026](https://www.camara.cl/cms/2026/01/20/ia-avanza-votacion-de-proyecto-sobre-representaciones-digitales-realistas/); [CNN Chile](https://www.cnnchile.com/pais/con-multas-de-hasta-716-millones-camara-de-diputadas-y-diputados-aprueba-proyecto-que-sanciona-las-deepfakes/)
+- Grooming (boletín 17534): moción para ampliar las hipótesis del delito de grooming; en Comisión de Constitución (Cámara) en diciembre de 2025. Estado: en trámite. — [Cámara](https://www.camara.cl/cms/?p=92778)
+- Prohibir el acceso a redes sociales a menores de 14 años: avanzó a segundo trámite. Estado: en trámite. — [Cámara](https://www.camara.cl/cms/?p=101325)
+
+### Inferences
+- Hoy un deepfake sexual con rostro de un menor se enfrenta con tipos penales existentes (material de explotación sexual infantil, etc.), pero esto no se verificó con fuente primaria.
+
+### Gaps
+- Ley 21.459 (delitos informáticos): no se investigó en fuente primaria. Por conocimiento previo, sin verificar, fue publicada en 2022 y reemplazó la Ley 19.223; confirmar en bcn.cl y sus tipos penales (acceso ilícito, ataque a la integridad de datos, falsificación y fraude informático).
+- Tipos penales de grooming/material sexual infantil vigentes (Código Penal, arts. 366 quáter y siguientes) no verificados; no se leyó el texto del boletín 17534.
+- Tratamiento de datos de menores en la Ley 21.719 (consentimiento parental, interés superior) no verificado: ninguna fuente leída lo trata.
+- Estado actual exacto (boletines, comisión, urgencias) de cada proyecto a la fecha: verificar en senado.cl y camara.cl.
+
+## 3. Líneas de ayuda
+
+### Takeaway
+La línea *4141 es del Minsal, de prevención del suicidio, 24/7, y NO hay evidencia en las fuentes oficiales leídas de que sea específica para niños de 6 a 12 años ni para padres. Para riesgos en línea de menores las líneas más relevantes son Fono Niños 147 (Carabineros), Fono Infancia 800 200 818 (Fundación Integra) y Denuncia Seguro *4242.
+
+### Cited Findings
+Fecha de verificación de todas las filas: 2026-12-12 (vía buscador; fuentes primarias ChileAtiende inaccesibles por 403, indicado en cada caso).
+
+- *4141 ("No estás solo, no estás sola"), Minsal: gratuita, confidencial, 24 horas, lunes a domingo; atiende a personas en emergencia o crisis de salud mental asociada al suicidio, con psicólogos. La página oficial no indica edad mínima ni si atiende a menores o a padres. Creada en diciembre de 2022. Minsal informó el 13-07-2025 que atendió 117.177 de 184.868 llamadas (63,38%); con 30 psicólogos especializados en crisis suicida. — [Minsal, página de la línea](https://www.minsal.cl/linea-de-atencion-4141-no-estas-solo-no-estas-sola/); [Minsal, aclaración 13-07-2025](https://www.minsal.cl/?p=127111)
+- Implicación: el video del track la cita; el uso para un niño expuesto a un deepfake solo aplica si hay riesgo suicida o crisis emocional grave; no es una línea de denuncia ni de orientación sobre ciberacoso.
+- Fono Infancia 800 200 818 (Fundación Integra): gratuito, confidencial, psicólogos especialistas en infancia y familia; lunes a viernes 8:30 a 19:00 según ChileAtiende (indicado por buscador; un artículo de 2021 mencionaba ampliar a 21:00 sin confirmación). — [ChileAtiende Fono Infancia](https://www.chileatiende.gob.cl/fichas/1783-fono-infancia); [Child Helpline International](https://childhelplineinternational.org/chile-fonoinfancia-800-200-818/)
+- Fono Niños 147 (Carabineros): orienta y apoya si se cree que un niño o adolescente es víctima de amenazas o vulneración de derechos; 24 horas, todo el año, gratuito, confidencial. "Fono Niños" y "147" son la misma línea. — [ChileAtiende Fono Niños 147](https://www.chileatiende.gob.cl/fichas/385-fono-ninos-147)
+- Fono Familia 149 (Carabineros): orientación y apoyo por violencia intrafamiliar; 24 horas. — [ChileAtiende Fono Familia 149](https://www.chileatiende.gob.cl/fichas/28630-fono-familia-149)
+- Denuncia Seguro: número vigente *4242 y sitio web, 24/7, denuncia anónima; el número 600 400 0101 aparece solo en una ficha de 2020 y probablemente está desactualizado. — [ChileAtiende Denuncia Seguro](https://www.chileatiende.gob.cl/fichas/22611)
+- Salud Responde 600 360 7777 (Minsal): opción 2 salud mental, lunes a viernes 8:30 a 20:00; opción 4 Línea de Salud Mental Digital, lunes a domingo 8:00 a 24:00 (según resultado de búsqueda sobre publicaciones 2024-2026; sin fuente oficial leída). — [Resumen vía buscador, UNAB 2024](https://desarrolloestudiantil.unab.cl/wp-content/uploads/2024/12/Lineasexternas-ayuda-saludmental-apoyopsicosocial-final-1.pdf)
+- 1455 (orientación en violencias de género): existe ficha en ChileAtiende; no se pudo leer horario ni población (la línea es del Ministerio de la Mujer/SernamEG por conocimiento previo, sin verificar). — [ChileAtiende 1455](https://www.chileatiende.gob.cl/fichas/11937)
+- PDI Brigada del Cibercrimen: denuncia por grooming a la PDI, Carabineros o Fiscalía; un artículo antiguo cita el correo grooming@cibercrimen.cl (desactualizado, verificar). — [Emol 2020](https://www.emol.com/noticias/Nacional/2020/07/08/991281/PDI-grooming-pornografia-infantil-pandemia.html); [El Mostrador, 18-06-2026](https://www.elmostrador.cl/agenda-pais/agenda-multimedia/2026/06/18/pdi-alerta-sobre-nuevas-formas-de-captacion-de-menores-en-plataformas-digitales/)
+- Defensoría de la Niñez: recibió 13.178 solicitudes por vulneración de derechos entre junio de 2018 y abril de 2025; una guía del Colegio de Profesores indica que para denunciar no se requiere autorización de los padres. Publicó el estudio sobre entornos digitales de NNA (mayo de 2026), con contacto de niños con desconocidos subiendo de 19% a 42%. — [24horas](https://www.24horas.cl/informe-especial/data/mas-de-13-mil-casos-vulneracion-derechos-ninos-adolescentes-defensoria-ninez); [Defensoría, Resumen ejecutivo 2026](https://www.defensorianinez.cl/wp-content/uploads/2026/05/2026-Resumen-Ejecutivo-Estudio-entornos-digitales-NNA.pdf)
+
+### Inferences
+- Para un menor de 12 años afectado por un deepfake o grooming, el camino con evidencia es: 147 (orientación 24 h) y denuncia (Fiscalía/PDI/Carabineros); Fono Infancia para apoyo psicológico en horario hábil.
+- 800 200 818 y 147 son líneas distintas: 800 200 818 es de Integra (psicólogos), 147 es de Carabineros.
+
+### Gaps
+- *4141: no se encontró fuente oficial que diga si atiende a menores de 12 o a padres que llaman por un hijo. Pendiente llamar o consultar al Minsal. Hubo un proyecto de ley de permiso laboral para padres de niños de 5 a 17 años hospitalizados por intento suicida (propuesta, no ley): [Radio UChile, 16-10-2026](https://radio.uchile.cl/2026/10/16/gobierno-propone-permiso-laboral-de-hasta-30-dias-para-padres-de-hijos-que-intenten-suicidarse/).
+- No verificado: Fono Niños "800 200 818" frente a otros números, existencia actual de "Línea Libre" (Fundación Paz Ciudadana/Confianza) y horarios; OPD (oficinas municipales, sin ficha leída), Mejor Niñez (Servicio Nacional de Protección Especializada, sin ficha leída), Defensoría (teléfono y canal de denuncia no leídos).
+- Todas las fichas ChileAtiende dieron HTTP 403; las fechas de última actualización no se obtuvieron.
+
+## 4. Protocolo de colegios en las primeras 24 horas ante deepfake sexual
+
+### Takeaway
+No se encontró un protocolo oficial de 24 horas específico para deepfakes sexuales. Solo hay deberes generales (reglamento interno, canal de denuncia, deber de reporte, plazo de investigación de dos meses) y la práctica de denunciar a la Fiscalía.
+
+### Cited Findings
+- Ley 21.809 exige canales de denuncia, reserva de identidad, deber de reporte del personal y procedimientos de investigación (plazo máximo dos meses para estudiantes); no se leyó un plazo de 24 horas. — [Actualidad Jurídica DOE](https://actualidadjuridica.doe.cl/ley-sobre-convivencia-buen-trato-y-bienestar-escolar/)
+- En el caso Saint George's, según prensa, la norma exigía que el colegio denunciara primero a Ministerio Público o Tribunal de Familia; la Superintendencia lo consideró un incumplimiento. — [CNN Chile](https://www.cnnchile.com/pais/alumnos-san-georges-usaron-inteligencia-artificial-imagenes-companeras-desnudas_20240524/); [T13](https://www.t13.cl/noticia/nacional/fiscalia-investigacion-oficio-denuncia-fotos-alumnas-desnudas-colegio-saint-george)
+- Hay una publicación Universidad de Chile / Defensoría sobre violencia sexual digital contra niños (detección, denuncia, investigación): [UChile](https://uchile.cl/dam/jcr:d5d62f65-1c60-42fb-b018-b29e61d07cab/VIOLENCIA-DIGITAL-DEFENSOR&Iacute;AS%20NI&Ntilde;EZ-FINAL.pdf) (no leída).
+
+### Inferences
+- Una secuencia razonable de 24 h, no verificada como protocolo oficial: proteger a la víctima, avisar a su familia, no reenviar ni almacenar el material, denunciar a Fiscalía/PDI/Carabineros, activar el reglamento interno y el canal de convivencia, derivar apoyo psicológico (Fono Infancia, 147), informar a la Superintendencia. Esto es síntesis del investigador, no norma.
+
+### Gaps
+- No se ubicó circular o guía oficial de Mineduc o Superintendencia sobre este caso. Verificar en supereduc.cl y mineduc.cl.
+- No se verificó la obligación de denuncia del art. 175 CPP para directores y profesores ni su plazo de 24 horas.

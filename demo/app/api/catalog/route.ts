@@ -2,7 +2,8 @@
 // Con x-tutor-token válido: todas las versiones con estado, marcas, opiniones, criterios y candidatos.
 // Nunca expone privateFile.
 import { NextResponse } from "next/server";
-import { criteria, exampleCandidates, titles } from "../../../catalog/fixtures.ts";
+import { criteria, titles } from "../../../catalog/fixtures.ts";
+import { loadCandidates } from "../../../catalog/candidates.ts";
 import { getSession, tutorToken } from "../../../server/session.ts";
 
 export const runtime = "nodejs";
@@ -49,7 +50,7 @@ export async function GET(req: Request) {
       titles,
       versions,
       decisions: s.allDecisions(),
-      candidates: exampleCandidates,
+      candidates: loadCandidates(),
     },
     { headers: noStore },
   );

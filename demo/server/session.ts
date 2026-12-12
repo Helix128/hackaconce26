@@ -1,0 +1,183 @@
+// Estado de sesión de la demo: en memoria, por proceso, compartido entre rutas.
+// Se borra al reiniciar. El PIN evita cambios casuales; no es control parental de producción.
+import { randomBytes, randomInt, timingSafeEqual } from "node:crypto";
+import { criteria, initialDecisions, versions } from "../catalog/fixtures.ts";
+import {
+  isFullyReviewed,
+  isPlayable,
+  versionStatus,
+  type Decision,
+  type FamilyCriterion,
+  type Version,
+  type VersionStatus,
+} from "../catalog/types.ts";
+
+export const MAX_FAILED_ATTEMPTS = 5;
+export const LOCKOUT_MS = 60_000;
+export const TOKEN_TTL_MS = 15 * 60_000;
+
+export type UnlockResult =
+  | { ok: true; token: string; expiresAt: number }
+  | { ok: false; reason: "pin-incorrecto"; remaining: number }
+  | { ok: false; reason: "bloqueado"; retryAfterSec: number };
+
+export type DecideResult =
+  | { ok: true; decision: Decision; status: VersionStatus }
+  | { ok: false; code: 404 | 409 | 400; error: string };
+
+export interface SessionOptions {
+  pin?: string;
+  now?: () => number;
+}
+
+export class Session {
+  readonly pin: string;
+  private now: () => number;
+  activeCriterionId: string = criteria[0].id;
+  /** Clave `${versionId}|${criterionId}` → decisión vigente. */
+  private decisions = new Map<string, Decision>();
+  /** Huella vigente en memoria por versión (permite simular una nueva edición). */
+  private hashes = new Map<string, string>();
+  private tokens = new Map<string, number>();
+  private failed = 0;
+  private lockedUntil = 0;
+  private editionCounter = 0;
+
+  constructor(opts: SessionOptions = {}) {
+    this.pin = opts.pin ?? String(randomInt(0, 10_000)).padStart(4, "0");
+    this.now = opts.now ?? Date.now;
+    for (const v of versions) this.hashes.set(v.id, v.fileHash);
+    for (const d of initialDecisions) this.decisions.set(`${d.versionId}|${d.criterionId}`, d);
+  }
+
+  // --- Autorización del tutor -------------------------------------------------
+  unlock(pin: unknown): UnlockResult {
+    const t = this.now();
+    if (t < this.lockedUntil) {
+      return { ok: false, reason: "bloqueado", retryAfterSec: Math.ceil((this.lockedUntil - t) / 1000) };
+    }
+    const given = Buffer.from(String(pin ?? ""));
+    const expected = Buffer.from(this.pin);
+    const match = given.length === expected.length && timingSafeEqual(given, expected);
+    if (!match) {
+      this.failed += 1;
+      if (this.failed >= MAX_FAILED_ATTEMPTS) {
+        this.failed = 0;
+        this.lockedUntil = t + LOCKOUT_MS;
+        return { ok: false, reason: "bloqueado", retryAfterSec: Math.ceil(LOCKOUT_MS / 1000) };
+      }
+      return { ok: false, reason: "pin-incorrecto", remaining: MAX_FAILED_ATTEMPTS - this.failed };
+    }
+    this.failed = 0;
+    const token = randomBytes(24).toString("hex");
+    const expiresAt = t + TOKEN_TTL_MS;
+    this.tokens.set(token, expiresAt);
+    return { ok: true, token, expiresAt };
+  }
+
+  isTutor(token: string | null | undefined): boolean {
+    if (!token) return false;
+    const exp = this.tokens.get(token);
+    if (exp === undefined) return false;
+    if (this.now() >= exp) {
+      this.tokens.delete(token);
+      return false;
+    }
+    return true;
+  }
+
+  revoke(token: string | null | undefined): boolean {
+    return token ? this.tokens.delete(token) : false;
+  }
+
+  // --- Catálogo y permisos ----------------------------------------------------
+  activeCriterion(): FamilyCriterion {
+    return criteria.find((c) => c.id === this.activeCriterionId) ?? criteria[0];
+  }
+
+  setActiveCriterion(id: string): boolean {
+    if (!criteria.some((c) => c.id === id)) return false;
+    this.activeCriterionId = id;
+    return true;
+  }
+
+  /** Versión con la huella vigente en memoria. */
+  current(versionId: string): Version | undefined {
+    const v = versions.find((x) => x.id === versionId);
+    return v ? { ...v, fileHash: this.hashes.get(v.id) ?? v.fileHash } : undefined;
+  }
+
+  currentVersions(): Version[] {
+    return versions.map((v) => this.current(v.id)!);
+  }
+
+  decisionFor(versionId: string, criterionId: string = this.activeCriterionId): Decision | undefined {
+    return this.decisions.get(`${versionId}|${criterionId}`);
+  }
+
+  allDecisions(): Decision[] {
+    return [...this.decisions.values()];
+  }
+
+  status(versionId: string, criterionId: string = this.activeCriterionId): VersionStatus | undefined {
+    const v = this.current(versionId);
+    const c = criteria.find((x) => x.id === criterionId);
+    if (!v || !c) return undefined;
+    return versionStatus(v, c, this.decisionFor(versionId, criterionId));
+  }
+
+  playable(versionId: string): boolean {
+    const v = this.current(versionId);
+    if (!v) return false;
+    const c = this.activeCriterion();
+    return isPlayable(v, c, this.decisionFor(versionId, c.id));
+  }
+
+  decide(versionId: string, verdict: unknown, criterionId: string = this.activeCriterionId): DecideResult {
+    const v = this.current(versionId);
+    if (!v) return { ok: false, code: 404, error: "Versión desconocida" };
+    if (!criteria.some((c) => c.id === criterionId)) return { ok: false, code: 400, error: "Criterio desconocido" };
+    if (verdict !== "aprobada" && verdict !== "descartada") {
+      return { ok: false, code: 400, error: "verdict debe ser 'aprobada' o 'descartada'" };
+    }
+    if (!isFullyReviewed(v)) return { ok: false, code: 409, error: "Falta revisar la versión completa" };
+    const decision: Decision = {
+      versionId,
+      fileHash: v.fileHash,
+      criterionId,
+      verdict,
+      decidedAt: new Date(this.now()).toISOString(),
+    };
+    this.decisions.set(`${versionId}|${criterionId}`, decision);
+    return { ok: true, decision, status: this.status(versionId, criterionId)! };
+  }
+
+  /** Solo demo: cambia la huella vigente como si el archivo hubiera cambiado. Las aprobaciones previas dejan de valer. */
+  simulateNewEdition(versionId: string): string | undefined {
+    const base = versions.find((x) => x.id === versionId);
+    if (!base) return undefined;
+    this.editionCounter += 1;
+    const hash = `${base.fileHash}-simulada-${this.editionCounter}`;
+    this.hashes.set(versionId, hash);
+    return hash;
+  }
+}
+
+const KEY = Symbol.for("diip.demo.session");
+type G = typeof globalThis & { [KEY]?: Session };
+
+/** Singleton por proceso; sobrevive al hot reload de `next dev` y se comparte entre rutas. */
+export function getSession(): Session {
+  const g = globalThis as G;
+  if (!g[KEY]) {
+    const envPin = process.env.DIIP_PIN?.trim();
+    g[KEY] = new Session({ pin: envPin || undefined });
+    if (!envPin) console.log(`\n[diip] PIN temporal del tutor: ${g[KEY].pin}\n`);
+    else console.log("[diip] PIN del tutor tomado de DIIP_PIN");
+  }
+  return g[KEY]!;
+}
+
+export const TUTOR_HEADER = "x-tutor-token";
+
+export const tutorToken = (req: Request): string | null => req.headers.get(TUTOR_HEADER);

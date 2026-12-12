@@ -14,6 +14,14 @@ export async function POST() {
   return NextResponse.json({ ok: true }, { headers: noStore });
 }
 
+// DELETE /api/guide/company (x-tutor-token) → {ok:true,cleared:n}. El tutor marca la invitación como atendida.
+export async function DELETE(req: Request) {
+  if (!getSession().isTutor(tutorToken(req))) {
+    return NextResponse.json({ error: "Falta autorización del tutor" }, { status: 401, headers: noStore });
+  }
+  return NextResponse.json({ ok: true, cleared: getGuide().clearCompany() }, { headers: noStore });
+}
+
 export async function GET(req: Request) {
   if (!getSession().isTutor(tutorToken(req))) {
     return NextResponse.json({ error: "Falta autorización del tutor" }, { status: 401, headers: noStore });

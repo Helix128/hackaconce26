@@ -22,6 +22,20 @@ export async function POST(req: Request) {
   return NextResponse.json({ ok: true }, { headers: noStore });
 }
 
+// DELETE /api/guide/permission (x-tutor-token) body {versionId} → {ok:true,resolved:n}. Cierra la solicitud; no cambia la aprobación.
+export async function DELETE(req: Request) {
+  if (!getSession().isTutor(tutorToken(req))) {
+    return NextResponse.json({ error: "Falta autorización del tutor" }, { status: 401, headers: noStore });
+  }
+  let body: { versionId?: unknown } = {};
+  try {
+    body = await req.json();
+  } catch {
+    // cuerpo inválido → nada que resolver
+  }
+  return NextResponse.json({ ok: true, resolved: getGuide().resolvePermission(body?.versionId) }, { headers: noStore });
+}
+
 export async function GET(req: Request) {
   if (!getSession().isTutor(tutorToken(req))) {
     return NextResponse.json({ error: "Falta autorización del tutor" }, { status: 401, headers: noStore });

@@ -248,6 +248,25 @@ export default function TutorPage() {
       setMsg(`No se guardó el cambio: ${j.error ?? r.status}`);
     }
     await refresh(t);
+    return r.ok;
+  }
+
+  async function attendCompany() {
+    const t = tokenRef.current;
+    if (!t) return;
+    const r = await fetch("/api/guide/company", { method: "DELETE", headers: auth(t) });
+    if (r.ok) { setCompany([]); setSeenCompany(0); }
+    else setMsg(`No se pudo cerrar la invitación (${r.status}).`);
+  }
+
+  // Resuelve una solicitud de permiso: permitir aprueba la versión y la cierra; rechazar solo la cierra.
+  async function resolvePermission(versionId: string, grant: boolean) {
+    const t = tokenRef.current;
+    if (!t) return;
+    if (grant && !(await post({ versionId, verdict: "aprobada" }))) return;
+    const r = await fetch("/api/guide/permission", { method: "DELETE", headers: auth(t), body: JSON.stringify({ versionId }) });
+    if (r.ok) setPerms((p) => p.filter((x) => x.versionId !== versionId));
+    else setMsg(`No se pudo cerrar la solicitud (${r.status}).`);
   }
 
   async function openPreview(v: VersionItem, startSec: number) {
@@ -321,10 +340,21 @@ export default function TutorPage() {
 
   const active = catalog.criteria.find((c) => c.id === catalog.activeCriterionId);
   const sel = catalog.versions.find((v) => v.id === selected) ?? catalog.versions.find((v) => v.status.light === "amarillo") ?? catalog.versions[0];
-  const pending = catalog.versions.filter((v) => v.status.light !== "verde");
-  const approved = catalog.versions.filter((v) => v.status.light === "verde");
+  const byLabel = (l: Status["label"]) => catalog.versions.filter((v) => v.status.label === l);
+  const pending = byLabel("Pendiente");
+  const approved = byLabel("Aprobada");
+  const discarded = byLabel("Descartada");
+
+  // Una solicitud por versión (la más reciente), con cuántas veces la pidió el niño.
+  const asked = new Map<string, { req: PermissionReq; times: number }>();
+  for (const p of perms) {
+    const prev = asked.get(p.versionId);
+    asked.set(p.versionId, { req: p, times: (prev?.times ?? 0) + 1 });
+  }
+  const waiting = company.length + asked.size;
+  const isFull = (v: VersionItem) => v.durationSec > 0 && v.reviewedSec >= v.durationSec;
   const newCompany = Math.max(0, company.length - seenCompany);
-  const avisos = newCompany + perms.length;
+  const avisos = newCompany + asked.size;
 
   const pick = (id: string) => {
     setSelected(id);
@@ -332,8 +362,8 @@ export default function TutorPage() {
     setPreview((p) => (p && p.versionId !== id ? (URL.revokeObjectURL(p.url), null) : p));
   };
 
-  const VersionRow = ({ v }: { v: VersionItem }) => (
-    <li>
+  const renderVersionRow = (v: VersionItem) => (
+    <li key={v.id}>
       <button className={`tt-row${sel?.id === v.id ? " is-sel" : ""}`} onClick={() => pick(v.id)} aria-current={sel?.id === v.id}>
         <span className="tt-thumb" style={{ backgroundImage: `url(${artFor(v.id)})` }} aria-hidden="true" />
         <span className="tt-row-main">
@@ -388,6 +418,78 @@ export default function TutorPage() {
             {pending.length} por decidir · {approved.length} permitidas
           </p>
         </header>
+      <section aria-labelledby="pendiente" className={`tutor-inbox${waiting > 0 ? " tutor-inbox--on" : ""}`}>
+        <h2 id="pendiente" className="tutor-h2 tutor-h2--first">
+          {waiting > 0 ? `Tu hijo te pidió ${waiting === 1 ? "algo" : `${waiting} cosas`}` : "Nada pendiente"}
+        </h2>
+        <div aria-live="polite">
+          {waiting === 0 && (
+            <p className="d-muted">Cuando tu hijo pida compañía o un video que aún no aprobaste, aparece aquí.</p>
+          )}
+
+          {company.length > 0 && (
+            <div className="tutor-ask tutor-ask--company">
+              <div>
+                <strong>Quiere que lo acompañes</strong>
+                <p className="tutor-meta">
+                  {hora(company[company.length - 1].at)}
+                  {company.length > 1 ? ` · lo pidió ${company.length} veces` : ""}
+                </p>
+                <p className="tutor-say">{company[company.length - 1].message}</p>
+              </div>
+              <button onClick={attendCompany} className="d-btn d-btn--accent">Ya voy</button>
+            </div>
+          )}
+
+          {[...asked.values()].map(({ req, times }) => {
+            const v = catalog.versions.find((x) => x.id === req.versionId);
+            const full = v ? isFull(v) : false;
+            const already = v?.status.label === "Aprobada";
+            return (
+              <div key={req.versionId} className="tutor-ask">
+                <div>
+                  <strong>Pidió ver «{req.title}»</strong>
+                  <p className="tutor-meta">
+                    {hora(req.at)}
+                    {times > 1 ? ` · lo pidió ${times} veces` : ""}
+                    {v ? ` · ${v.status.label.toLowerCase()} hoy` : ""}
+                  </p>
+                  {!already && !full && (
+                    <p className="tutor-hint">Antes de permitirlo, revisa la versión completa abajo.</p>
+                  )}
+                </div>
+                <div className="d-row">
+                  {already ? (
+                    <button onClick={() => resolvePermission(req.versionId, false)} className="d-btn">Cerrar</button>
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => resolvePermission(req.versionId, true)}
+                        disabled={!full}
+                        className="d-btn d-btn--success"
+                      >
+                        Permitir
+                      </button>
+                      <button onClick={() => resolvePermission(req.versionId, false)} className="d-btn">Ahora no</button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+        {msg && <p role="alert" className="tt-alert">{msg}</p>}
+        <h2>Por decidir</h2>
+        <ul className="tt-rows">{pending.map(renderVersionRow)}</ul>
+        <h2>En la TV</h2>
+        <ul className="tt-rows">{approved.length ? approved.map(renderVersionRow) : <li className="tt-fine">Aún nada aprobado.</li>}</ul>
+        <details>
+          <summary>Descartadas ({discarded.length})</summary>
+          <ul className="tt-rows">{discarded.map(renderVersionRow)}</ul>
+        </details>
+        <details>
+          <summary>Criterio familiar · {active?.label}</summary>
         <div className="tt-criteria" role="group" aria-label="Criterio de la casa">
           {catalog.criteria.map((c) => (
             <button key={c.id} onClick={() => post({ activeCriterionId: c.id })} aria-pressed={c.id === catalog.activeCriterionId} className="tt-chip">
@@ -395,27 +497,21 @@ export default function TutorPage() {
             </button>
           ))}
         </div>
-        {company.length > 0 ? (
-          <div className="tt-callout" role="status">
-            <PairIcon />
-            <div>
-              <b>La TV pide compañía</b>
-              <p>«{company[company.length - 1].message}» · {hora(company[company.length - 1].at)}</p>
-              <small>Solo el aviso. La conversación no se comparte.</small>
-            </div>
-          </div>
-        ) : null}
-        {msg && <p role="alert" className="tt-alert">{msg}</p>}
-        <h2>Por decidir</h2>
-        <ul className="tt-rows">{pending.map((v) => <VersionRow key={v.id} v={v} />)}</ul>
-        <h2>Permitidas</h2>
-        <ul className="tt-rows">{approved.length ? approved.map((v) => <VersionRow key={v.id} v={v} />) : <li className="tt-fine">Aún nada aprobado.</li>}</ul>
+        </details>
+        <details>
+          <summary>Herramientas de ensayo</summary>
+          {catalog.versions.map((v) => (
+            <button key={v.id} className="tt-chip" onClick={() => post({ simulateNewEdition: v.id })}>
+              Simular nueva edición · {v.title} (ed. {v.edition})
+            </button>
+          ))}
+        </details>
         {catalog.candidates.length > 0 ? (
-          <>
-            <h2>Fichas importadas sin revisar</h2>
+          <details>
+            <summary>Fichas importadas sin revisar</summary>
             <p className="tt-fine">Solo metadatos con procedencia. No llegan a la TV hasta tener una versión propia revisada.</p>
             <ul className="tt-rows">
-              {catalog.candidates.slice(0, 4).map((c) => (
+              {catalog.candidates.map((c) => (
                 <li key={`${c.source}|${c.sourceItemId}`} className="tt-cand">
                   <b>{c.title}</b>
                   <small>
@@ -428,7 +524,7 @@ export default function TutorPage() {
                 </li>
               ))}
             </ul>
-          </>
+          </details>
         ) : null}
       </section>
 
@@ -528,15 +624,16 @@ export default function TutorPage() {
               Criterio activo: <b>{active?.label}</b>
             </p>
             <div className="tt-decide-row">
-              <button onClick={() => post({ versionId: sel.id, verdict: "aprobada" })} disabled={!full} className="tt-btn tt-btn--ok" aria-describedby={full ? undefined : "falta"}>
-                Permitir
-              </button>
-              <button onClick={() => post({ versionId: sel.id, verdict: "descartada" })} className="tt-btn tt-btn--no">
-                Evitar
-              </button>
-              <button onClick={() => post({ simulateNewEdition: sel.id })} className="tt-btn tt-btn--ghost">
-                Simular nueva edición
-              </button>
+              {sel.status.label !== "Aprobada" && (
+                <button onClick={() => asked.has(sel.id) ? resolvePermission(sel.id, true) : post({ versionId: sel.id, verdict: "aprobada" })} disabled={!full} className="tt-btn tt-btn--ok" aria-describedby={full ? undefined : "falta"}>
+                  {sel.status.label === "Descartada" ? "Permitir igual" : "Permitir"}
+                </button>
+              )}
+              {sel.status.label !== "Descartada" && (
+                <button onClick={() => post({ versionId: sel.id, verdict: "descartada" })} className="tt-btn tt-btn--no">
+                  {sel.status.label === "Aprobada" ? "Quitar de la TV" : "Evitar"}
+                </button>
+              )}
             </div>
             {!full ? (
               <p id="falta" className="tt-fine">
@@ -592,6 +689,11 @@ export default function TutorPage() {
 
         <section className="tt-avisos" aria-label="Avisos de la TV">
           <h2>Avisos de la TV</h2>
+          {waiting > 0 && <button className="tt-chip" onClick={() => {
+            setTab("decisiones");
+            setMobileDetail(false);
+            requestAnimationFrame(() => document.getElementById("pendiente")?.scrollIntoView());
+          }}>Resolver solicitudes</button>}
           {company.length === 0 && perms.length === 0 ? <p className="tt-fine">Sin avisos.</p> : null}
           <ul aria-live="polite">
             {company.map((e, i) => (
@@ -603,12 +705,12 @@ export default function TutorPage() {
                 </span>
               </li>
             ))}
-            {perms.map((p, i) => (
+            {[...asked.values()].map(({ req: p }, i) => (
               <li key={`p${i}`} className="tt-aviso">
                 <BellIcon />
                 <span>
                   <b>Pide permiso para «{p.title}»</b>
-                  <small>{hora(p.at)} · sigue bloqueado hasta que decidas</small>
+                  <small>{hora(p.at)}</small>
                 </span>
               </li>
             ))}

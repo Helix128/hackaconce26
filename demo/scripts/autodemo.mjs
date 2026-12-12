@@ -188,6 +188,7 @@ await soft("criterio", async () => {
   await cap(2, "En mi casa evitamos las arañas");
   voz("criterio");
   const chip = page.locator(".tt-chip", { hasText: "En mi casa evitamos las arañas" });
+  if (!(await chip.isVisible())) await tap(page.locator("summary", { hasText: "Criterio familiar" }), 200);
   if ((await chip.getAttribute("aria-pressed")) !== "true") await tap(chip, 1200); else { await point(chip, 1200); }
   await waitVoz();
 });
@@ -216,7 +217,7 @@ await soft("opiniones", async () => {
 
 const decide = async (rowText, name, hold = 1100) => {
   await tap(page.locator(".tt-row", { hasText: rowText }).first(), 700);
-  const b = page.getByRole("button", { name, exact: true });
+  const b = page.locator(".tt-decide-row").getByRole("button", { name, exact: true });
   if (await b.isEnabled().catch(() => false)) await tap(b, hold); else await beat(500);
 };
 await soft("decidir", async () => {
@@ -290,7 +291,7 @@ await soft("compañía", async () => {
 await go(`${BASE}/tutor`, "En mi teléfono", "Me llega el aviso");
 await soft("aviso", async () => {
   await login();
-  const av = page.locator(".tt-callout").first();
+  const av = page.locator(".tutor-ask--company").first();
   await av.waitFor({ timeout: 6000 });
   await cap(13, "Solo el aviso. Su conversación es suya");
   voz("aviso");

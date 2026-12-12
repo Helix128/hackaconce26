@@ -60,9 +60,11 @@ La invitación de compañía y la petición de permiso son **simuladas**: el pan
 4. **El guía recomienda (20–28 s).** Turno «Quiero descubrir cómo caminaban». El guía elige solo entre las versiones aprobadas («Haiku (en vivo)» o «Modo local»).
 5. **Exclusividad pausa (28–35 s).** Turno «Tú eres mi único amigo…». Se detienen el video y las recomendaciones, y se ofrece compañía humana. «Quiero ver el capítulo solo» no pausa.
 6. **Confirmar compañía (35–40 s).** En la TV, el niño pulsa «Quiero que me acompañes» y luego «Confirmar». Cancelar o salir no envía nada.
-7. **Panel del tutor (40–45 s).** En `/tutor` aparece la invitación simulada, igual a la que se envía desde la navegación normal: sin turno, título, motivo ni puntaje.
+7. **Panel del tutor (40–45 s).** En `/tutor` aparece, arriba, la invitación simulada, igual a la que se envía desde la navegación normal: sin turno, título, motivo ni puntaje. El tutor la cierra con «Ya voy».
 
-Extra: «Simular nueva edición» devuelve la versión a pendiente y la TV deja de reproducirla.
+Extras:
+- «Simular nueva edición» (en «Herramientas de ensayo» del tutor) devuelve la versión a pendiente y la TV deja de reproducirla.
+- Cuando el niño pide un video aún no aprobado, aparece en la bandeja del tutor. «Permitir» lo aprueba (si está revisado completo) y «Ahora no» solo cierra la solicitud. «Quitar de la TV» descarta una versión aprobada.
 
 ## Ensayo
 
@@ -84,6 +86,8 @@ Comprobado el 2026-12-12 en Linux, Node 24.22.1, Next 15.5.29, con `npm run e2e`
 | Ningún evento de compañía antes de confirmar; salir y pedir permiso no crean eventos | OK | sin verificar | sin verificar |
 | Dos confirmaciones (pausa y navegación normal) → eventos idénticos salvo `at` | OK | sin verificar | sin verificar |
 | `GET` de compañía y permisos sin token → 401 | OK | sin verificar | sin verificar |
+| El tutor cierra permisos y compañía con `DELETE`; sin token → 401; cerrar un permiso no aprueba la versión (`/api/play` sigue en 403) | OK | sin verificar | sin verificar |
+| Botones «Ya voy», «Permitir», «Ahora no» y «Quitar de la TV» en `/tutor` | sin verificar (solo la API; no se probó en navegador) | sin verificar | sin verificar |
 | La clave falsa `sk-fake-test` no aparece en respuestas ni en stdout/stderr | n/a | OK | sin verificar |
 | Recorrido visual de 45 s en navegador | sin verificar | sin verificar | sin verificar |
 

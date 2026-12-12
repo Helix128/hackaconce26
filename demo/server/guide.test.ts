@@ -282,3 +282,29 @@ test("permission registra versión y título, nunca REQUEST_COMPANY; 404 lógico
   assert.equal(g.listPermissions().length, 1);
   assert.equal(g.listCompany().length, 0);
 });
+
+test("el tutor cierra solicitudes: resolver un permiso solo quita esa versión y no toca compañía", () => {
+  const g = new GuideState();
+  const s = approvedSession();
+  g.requestPermission(s, "dino-paseo@2");
+  g.requestPermission(s, "dino-paseo@2");
+  g.requestPermission(s, "huellas@1");
+  g.requestCompany();
+  assert.equal(g.resolvePermission("dino-paseo@2"), 2);
+  assert.deepEqual(g.listPermissions().map((p) => p.versionId), ["huellas@1"]);
+  assert.equal(g.listCompany().length, 1);
+  assert.equal(g.resolvePermission("no-existe@9"), 0);
+  assert.equal(g.resolvePermission(42), 0);
+});
+
+test("el tutor marca la compañía como atendida: vacía la lista y no toca permisos", () => {
+  const g = new GuideState();
+  const s = approvedSession();
+  g.requestPermission(s, "huellas@1");
+  g.requestCompany();
+  g.requestCompany();
+  assert.equal(g.clearCompany(), 2);
+  assert.equal(g.listCompany().length, 0);
+  assert.equal(g.listPermissions().length, 1);
+  assert.equal(g.clearCompany(), 0);
+});

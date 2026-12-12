@@ -132,17 +132,40 @@ export default function TutorPage() {
     };
   }, [token, auth]);
 
-  async function post(body: unknown) {
+  async function post(body: unknown): Promise<boolean> {
     const t = tokenRef.current;
-    if (!t) return;
+    if (!t) return false;
     setMsg("");
     const r = await fetch("/api/decision", { method: "POST", headers: auth(t), body: JSON.stringify(body) });
-    if (r.status === 401) return lockLocal("La sesión expiró. Escribe el PIN otra vez.");
+    if (r.status === 401) {
+      lockLocal("La sesión expiró. Escribe el PIN otra vez.");
+      return false;
+    }
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
       setMsg(`No se guardó el cambio (${r.status}): ${j.error ?? "error"}`);
     }
     await refresh(t);
+    return r.ok;
+  }
+
+  // Marca la invitación de compañía como atendida. No toca permisos ni aprobaciones.
+  async function attendCompany() {
+    const t = tokenRef.current;
+    if (!t) return;
+    const r = await fetch("/api/guide/company", { method: "DELETE", headers: auth(t) });
+    if (r.ok) setCompany([]);
+    else setMsg(`No se pudo cerrar la invitación (${r.status}).`);
+  }
+
+  // Resuelve una solicitud de permiso: permitir aprueba la versión y la cierra; rechazar solo la cierra.
+  async function resolvePermission(versionId: string, grant: boolean) {
+    const t = tokenRef.current;
+    if (!t) return;
+    if (grant && !(await post({ versionId, verdict: "aprobada" }))) return;
+    const r = await fetch("/api/guide/permission", { method: "DELETE", headers: auth(t), body: JSON.stringify({ versionId }) });
+    if (r.ok) setPerms((p) => p.filter((x) => x.versionId !== versionId));
+    else setMsg(`No se pudo cerrar la solicitud (${r.status}).`);
   }
 
   async function openPreview(v: VersionItem, startSec: number, label: string) {
@@ -184,6 +207,97 @@ export default function TutorPage() {
   }
 
   const active = catalog.criteria.find((c) => c.id === catalog.activeCriterionId);
+  const byLabel = (l: Status["label"]) => catalog.versions.filter((v) => v.status.label === l);
+  const pending = byLabel("Pendiente");
+  const approved = byLabel("Aprobada");
+  const discarded = byLabel("Descartada");
+
+  // Una solicitud por versión (la más reciente), con cuántas veces la pidió el niño.
+  const asked = new Map<string, { req: PermissionReq; times: number }>();
+  for (const p of perms) {
+    const prev = asked.get(p.versionId);
+    asked.set(p.versionId, { req: p, times: (prev?.times ?? 0) + 1 });
+  }
+  const askedIds = new Set(asked.keys());
+  const waiting = company.length + asked.size;
+  const isFull = (v: VersionItem) => v.durationSec > 0 && v.reviewedSec >= v.durationSec;
+  const versionLabel = (v: VersionItem) => `${v.title}, edición ${v.edition}`;
+
+  function renderVersion(v: VersionItem, group: "pending" | "approved" | "discarded") {
+    const full = isFull(v);
+    return (
+      <article key={v.id} data-version={v.id} className="d-card tutor-version">
+        <div className="tutor-version-head">
+          <h3 className="tutor-version-title">{v.title}</h3>
+          <span data-testid={`estado-${v.id}`} className={`d-pill d-pill--${v.status.light}`}>
+            {v.status.label}
+          </span>
+          {askedIds.has(v.id) && <span className="d-pill d-pill--neutral">Lo pidió tu hijo</span>}
+        </div>
+        <p className="tutor-meta">
+          Edición {v.edition} · Dura {mmss(v.durationSec)} · Revisado {mmss(v.reviewedSec)} de {mmss(v.durationSec)}
+        </p>
+        <p className="tutor-reason">{v.status.reason}</p>
+
+        <div className="d-row tutor-marks">
+          <button onClick={() => openPreview(v, 0, versionLabel(v))} className="d-btn">
+            Ver versión completa
+          </button>
+          {v.marks.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => openPreview(v, Math.max(0, m.startSec - 3), `${v.title} · ${mmss(m.startSec)}–${mmss(m.endSec)}`)}
+              className="d-btn tutor-mark"
+            >
+              <span className="tutor-mark-time">{mmss(m.startSec)}–{mmss(m.endSec)}</span> {m.description}
+            </button>
+          ))}
+        </div>
+
+        {v.opinions.length > 0 && (
+          <ul className="tutor-opinions">
+            {v.opinions.map((o, i) => (
+              <li key={i}>
+                <span className="d-pill d-pill--neutral">Ejemplo preparado</span> <strong>{o.reviewer}:</strong> {o.note}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="d-row tutor-actions">
+          {group === "approved" ? (
+            <button onClick={() => post({ versionId: v.id, verdict: "descartada" })} className="d-btn d-btn--danger">
+              Quitar de la TV
+            </button>
+          ) : (
+            <>
+              <button
+                onClick={() => post({ versionId: v.id, verdict: "aprobada" })}
+                disabled={!full}
+                aria-describedby={full ? undefined : `falta-${v.id}`}
+                className="d-btn d-btn--success"
+              >
+                {group === "discarded" ? "Permitir igual" : "Aprobar"}
+              </button>
+              {group === "pending" && (
+                <button onClick={() => post({ versionId: v.id, verdict: "descartada" })} className="d-btn d-btn--danger">
+                  Descartar
+                </button>
+              )}
+            </>
+          )}
+        </div>
+        {group !== "approved" && !full && (
+          <p id={`falta-${v.id}`} className="tutor-hint">
+            Para aprobar, falta revisar la versión completa.
+          </p>
+        )}
+        {group === "discarded" && active?.conversationPrompt && (
+          <p className="tutor-prompt">Pregunta para conversar: «{active.conversationPrompt}»</p>
+        )}
+      </article>
+    );
+  }
 
   return (
     <main className="d-page">
@@ -191,12 +305,127 @@ export default function TutorPage() {
         <div>
           <p className="d-eyebrow">Diip</p>
           <h1 className="tutor-title">Vista del tutor</h1>
+          <p className="tutor-criterion">
+            Criterio activo: <strong>{active?.label}</strong>
+          </p>
         </div>
         <button onClick={lock} className="d-btn">Bloquear</button>
       </header>
 
-      <section aria-labelledby="criterio">
-        <h2 id="criterio" className="tutor-h2">Criterio familiar activo</h2>
+      {msg && <p role="alert" className="d-alert" style={{ marginTop: 16 }}>{msg}</p>}
+
+      <section aria-labelledby="pendiente" className={`tutor-inbox${waiting > 0 ? " tutor-inbox--on" : ""}`}>
+        <h2 id="pendiente" className="tutor-h2 tutor-h2--first">
+          {waiting > 0 ? `Tu hijo te pidió ${waiting === 1 ? "algo" : `${waiting} cosas`}` : "Nada pendiente"}
+        </h2>
+        <div aria-live="polite">
+          {waiting === 0 && (
+            <p className="d-muted">Cuando tu hijo pida compañía o un video que aún no aprobaste, aparece aquí.</p>
+          )}
+
+          {company.length > 0 && (
+            <div className="tutor-ask tutor-ask--company">
+              <div>
+                <strong>Quiere que lo acompañes</strong>
+                <p className="tutor-meta">
+                  {hora(company[company.length - 1].at)}
+                  {company.length > 1 ? ` · lo pidió ${company.length} veces` : ""}
+                </p>
+                <p className="tutor-say">{company[company.length - 1].message}</p>
+              </div>
+              <button onClick={attendCompany} className="d-btn d-btn--accent">Ya voy</button>
+            </div>
+          )}
+
+          {[...asked.values()].map(({ req, times }) => {
+            const v = catalog.versions.find((x) => x.id === req.versionId);
+            const full = v ? isFull(v) : false;
+            const already = v?.status.label === "Aprobada";
+            return (
+              <div key={req.versionId} className="tutor-ask">
+                <div>
+                  <strong>Pidió ver «{req.title}»</strong>
+                  <p className="tutor-meta">
+                    {hora(req.at)}
+                    {times > 1 ? ` · lo pidió ${times} veces` : ""}
+                    {v ? ` · ${v.status.label.toLowerCase()} hoy` : ""}
+                  </p>
+                  {!already && !full && (
+                    <p className="tutor-hint">Antes de permitirlo, revisa la versión completa abajo.</p>
+                  )}
+                </div>
+                <div className="d-row">
+                  {already ? (
+                    <button onClick={() => resolvePermission(req.versionId, false)} className="d-btn">Cerrar</button>
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => resolvePermission(req.versionId, true)}
+                        disabled={!full}
+                        className="d-btn d-btn--success"
+                      >
+                        Permitir
+                      </button>
+                      <button onClick={() => resolvePermission(req.versionId, false)} className="d-btn">Ahora no</button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {preview && (
+        <div className="d-card tutor-preview" style={{ borderColor: "var(--primary)", marginTop: 24 }}>
+          <strong>Previsualización privada: {preview.label}</strong>
+          <video
+            ref={videoRef}
+            key={preview.url}
+            src={preview.url}
+            controls
+            autoPlay
+            muted
+            onLoadedMetadata={(e) => {
+              e.currentTarget.currentTime = preview.startSec;
+            }}
+          />
+          <button onClick={() => setPreview((p) => (p && URL.revokeObjectURL(p.url), null))} className="d-btn">
+            Cerrar previsualización
+          </button>
+        </div>
+      )}
+
+      <section aria-labelledby="por-decidir">
+        <h2 id="por-decidir" className="tutor-h2">
+          Por decidir <span className="tutor-count">{pending.length}</span>
+        </h2>
+        {pending.length === 0 ? <p className="d-muted">No quedan versiones por decidir.</p> : pending.map((v) => renderVersion(v, "pending"))}
+      </section>
+
+      <section aria-labelledby="en-tv">
+        <h2 id="en-tv" className="tutor-h2">
+          En la TV <span className="tutor-count">{approved.length}</span>
+        </h2>
+        {approved.length === 0 ? (
+          <p className="d-muted">Tu hijo todavía no ve nada: aprueba una versión para que aparezca en la TV.</p>
+        ) : (
+          approved.map((v) => renderVersion(v, "approved"))
+        )}
+      </section>
+
+      {discarded.length > 0 && (
+        <details className="tutor-fold">
+          <summary>
+            Descartadas <span className="tutor-count">{discarded.length}</span>
+          </summary>
+          {discarded.map((v) => renderVersion(v, "discarded"))}
+        </details>
+      )}
+
+      <details className="tutor-fold">
+        <summary>Criterio familiar</summary>
+        <p className="d-muted">Cambia lo que se sugiere evitar. Tus decisiones por versión se mantienen.</p>
         <div className="d-row">
           {catalog.criteria.map((c) => (
             <button
@@ -209,149 +438,45 @@ export default function TutorPage() {
             </button>
           ))}
         </div>
-      </section>
+      </details>
 
-      {msg && <p role="alert" className="d-alert" style={{ marginTop: 16 }}>{msg}</p>}
-
-      <div className="tutor-grid">
-        <div>
-          <h2 className="tutor-h2">Versiones</h2>
-          {preview && (
-            <div className="d-card tutor-preview" style={{ borderColor: "var(--primary)", marginBottom: 12 }}>
-              <strong>Previsualización privada: {preview.label}</strong>
-              <video
-                ref={videoRef}
-                key={preview.url}
-                src={preview.url}
-                controls
-                autoPlay
-                muted
-                onLoadedMetadata={(e) => {
-                  e.currentTarget.currentTime = preview.startSec;
-                }}
-              />
-              <button onClick={() => setPreview((p) => (p && URL.revokeObjectURL(p.url), null))} className="d-btn">
-                Cerrar previsualización
-              </button>
-            </div>
-          )}
-          {catalog.versions.map((v) => {
-            const full = v.durationSec > 0 && v.reviewedSec >= v.durationSec;
-            return (
-              <article key={v.id} data-version={v.id} className="d-card">
-                <div className="tutor-version-head">
-                  <h3 className="tutor-version-title">{v.title}</h3>
-                  <span data-testid={`estado-${v.id}`} className={`d-pill d-pill--${v.status.light}`}>
-                    {v.status.label}
-                  </span>
-                </div>
-                <p style={{ margin: "8px 0" }}>{v.status.reason}</p>
-                <p className="tutor-meta">
-                  Edición {v.edition} · Dura {mmss(v.durationSec)} · Revisado {mmss(v.reviewedSec)} de {mmss(v.durationSec)}
-                </p>
-                <div className="d-row tutor-marks">
-                  <button onClick={() => openPreview(v, 0, `${v.title}, edición ${v.edition}`)} className="d-btn">
-                    Ver versión completa
-                  </button>
-                  {v.marks.map((m) => (
-                    <button
-                      key={m.id}
-                      onClick={() => openPreview(v, Math.max(0, m.startSec - 3), `${v.title} · ${mmss(m.startSec)}–${mmss(m.endSec)}`)}
-                      className="d-btn tutor-mark"
-                    >
-                      <span className="tutor-mark-time">{mmss(m.startSec)}–{mmss(m.endSec)}</span> {m.description}
-                    </button>
-                  ))}
-                </div>
-                {v.opinions.length > 0 && (
-                  <ul className="tutor-opinions">
-                    {v.opinions.map((o, i) => (
-                      <li key={i}>
-                        <span className="d-pill d-pill--neutral">Ejemplo preparado</span> <strong>{o.reviewer}:</strong> {o.note}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className="d-row tutor-actions">
-                  <button
-                    onClick={() => post({ versionId: v.id, verdict: "aprobada" })}
-                    disabled={!full}
-                    aria-describedby={full ? undefined : `falta-${v.id}`}
-                    className="d-btn d-btn--success"
-                  >
-                    Aprobar
-                  </button>
-                  <button onClick={() => post({ versionId: v.id, verdict: "descartada" })} className="d-btn d-btn--danger">
-                    Descartar
-                  </button>
-                  <button onClick={() => post({ simulateNewEdition: v.id })} className="d-btn">
-                    Simular nueva edición
-                  </button>
-                </div>
-                {!full && (
-                  <p id={`falta-${v.id}`} className="tutor-hint">
-                    Para aprobar, falta revisar la versión completa.
-                  </p>
-                )}
-                {v.status.label === "Descartada" && active?.conversationPrompt && (
-                  <p className="tutor-prompt">Pregunta para conversar: «{active.conversationPrompt}»</p>
-                )}
-              </article>
-            );
-          })}
-
-          <h2 className="tutor-h2">Fichas importadas sin revisar</h2>
-          <p className="d-muted">
-            Solo metadatos con procedencia. No se reproducen ni se aprueban hasta tener una versión revisada propia.
-          </p>
-          {catalog.candidates.length === 0 && <p className="d-muted">No hay fichas importadas.</p>}
-          {catalog.candidates.map((c) => (
-            <div key={`${c.source}|${c.sourceItemId}`} className="d-card tutor-candidate">
-              <div className="tutor-version-head">
-                <strong>{c.title}</strong>
-                <span className="d-pill d-pill--amarillo">Falta revisar</span>
-              </div>
-              <p className="tutor-meta">
-                Fuente: {c.source} · Consultada: {hora(c.fetchedAt)} {new Date(c.fetchedAt).toLocaleDateString("es-CL")}
-                {c.isExample ? " · Ejemplo" : ""}
-              </p>
-              <p className="tutor-meta">
-                Procedencia:{" "}
-                <a href={c.url} target="_blank" rel="noopener noreferrer nofollow">{c.url}</a>
-              </p>
-            </div>
+      <details className="tutor-fold">
+        <summary>Herramientas de ensayo</summary>
+        <p className="d-muted">Solo para la demo: simula que el archivo de una versión cambió. Su aprobación deja de valer.</p>
+        <div className="d-row">
+          {catalog.versions.map((v) => (
+            <button key={v.id} onClick={() => post({ simulateNewEdition: v.id })} className="d-btn">
+              Simular nueva edición de {versionLabel(v)}
+            </button>
           ))}
         </div>
+      </details>
 
-        <aside className="tutor-aside" aria-label="Avisos desde la TV">
-          <h2 className="tutor-h2">Solicitudes</h2>
-          {company.length === 0 ? (
-            <p className="d-muted">Sin solicitudes</p>
-          ) : (
-            <ul className="tutor-feed" aria-live="polite">
-              {company.map((e, i) => (
-                <li key={i}>
-                  <time>{hora(e.at)}</time>
-                  {e.message}
-                </li>
-              ))}
-            </ul>
-          )}
-          <h2 className="tutor-h2">Permisos pedidos</h2>
-          {perms.length === 0 ? (
-            <p className="d-muted">Sin solicitudes</p>
-          ) : (
-            <ul className="tutor-feed" aria-live="polite">
-              {perms.map((p, i) => (
-                <li key={i}>
-                  <time>{hora(p.at)}</time>
-                  {p.title} <span className="d-muted">({p.versionId})</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </aside>
-      </div>
+      <details className="tutor-fold">
+        <summary>
+          Fichas importadas sin revisar <span className="tutor-count">{catalog.candidates.length}</span>
+        </summary>
+        <p className="d-muted">
+          Solo metadatos con procedencia. No se reproducen ni se aprueban hasta tener una versión revisada propia.
+        </p>
+        {catalog.candidates.length === 0 && <p className="d-muted">No hay fichas importadas.</p>}
+        {catalog.candidates.map((c) => (
+          <div key={`${c.source}|${c.sourceItemId}`} className="d-card tutor-candidate">
+            <div className="tutor-version-head">
+              <strong>{c.title}</strong>
+              <span className="d-pill d-pill--amarillo">Falta revisar</span>
+            </div>
+            <p className="tutor-meta">
+              Fuente: {c.source} · Consultada: {hora(c.fetchedAt)} {new Date(c.fetchedAt).toLocaleDateString("es-CL")}
+              {c.isExample ? " · Ejemplo" : ""}
+            </p>
+            <p className="tutor-meta">
+              Procedencia:{" "}
+              <a href={c.url} target="_blank" rel="noopener noreferrer nofollow">{c.url}</a>
+            </p>
+          </div>
+        ))}
+      </details>
     </main>
   );
 }

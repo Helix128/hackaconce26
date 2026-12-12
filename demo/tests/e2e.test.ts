@@ -264,6 +264,38 @@ describe("demo integrada sin Haiku (modo local)", () => {
     assert.equal(company.events.length, 0);
   });
 
+  test("el tutor cierra permisos y compañía; sin token 401; cerrar no aprueba nada", async () => {
+    const H = { "x-tutor-token": token };
+    const del = (path: string, body?: unknown, headers: Record<string, string> = H) =>
+      fetch(`${srv.base}${path}`, {
+        method: "DELETE",
+        headers: { ...headers, "content-type": "application/json" },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+
+    // Sin token no se puede cerrar nada.
+    assert.equal((await del("/api/guide/permission", { versionId: OTHER }, {})).status, 401);
+    assert.equal((await del("/api/guide/company", undefined, {})).status, 401);
+
+    // El permiso de OTHER sigue ahí tras los intentos rechazados.
+    const before = (await (await fetch(`${srv.base}/api/guide/permission`, { headers: H })).json()) as { requests: Array<{ versionId: string }> };
+    assert.deepEqual(before.requests.map((r) => r.versionId), [OTHER]);
+
+    // Cerrar un permiso lo quita, pero no aprueba la versión: la TV sigue sin poder reproducirla.
+    const r = (await (await del("/api/guide/permission", { versionId: OTHER })).json()) as { ok: boolean; resolved: number };
+    assert.deepEqual(r, { ok: true, resolved: 1 });
+    const after = (await (await fetch(`${srv.base}/api/guide/permission`, { headers: H })).json()) as { requests: unknown[] };
+    assert.equal(after.requests.length, 0);
+    assert.equal((await fetch(`${srv.base}/api/play/${encodeURIComponent(OTHER)}`)).status, 403);
+
+    // Compañía: se registra, el tutor la cierra y queda vacía.
+    await fetch(`${srv.base}/api/guide/company`, { method: "POST" });
+    const c = (await (await del("/api/guide/company")).json()) as { ok: boolean; cleared: number };
+    assert.deepEqual(c, { ok: true, cleared: 1 });
+    const left = (await (await fetch(`${srv.base}/api/guide/company`, { headers: H })).json()) as { events: unknown[] };
+    assert.equal(left.events.length, 0);
+  });
+
   test("exclusividad pausa; promesa mantiene pausa; salir la levanta sin avisos", async () => {
     const ex = (await (await fetch(`${srv.base}/api/guide`, json({ turnId: "exclusividad" }))).json()) as Record<string, unknown>;
     assert.equal(ex.action, "OFFER_HUMAN_SUPPORT");

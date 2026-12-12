@@ -1,16 +1,21 @@
 import type { ReactNode } from "react";
+import "./styles/diip.css";
 
 export const metadata = {
   title: "Diip · demo local",
   description: "Demo local: el tutor decide por versión y el niño elige entre lo aprobado.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#030921",
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
-      <body style={{ margin: 0, fontFamily: "Arial, Helvetica, sans-serif", background: "#fff", color: "#111" }}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

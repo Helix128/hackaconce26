@@ -323,7 +323,12 @@ export default function TvPage() {
   return (
     <main className="tv">
       <header className="tv-header">
-        <h1>Diip · TV</h1>
+        <h1>
+          <span className="wordmark" aria-label="Diip">
+            d<span className="wordmark-i">ii</span>p
+          </span>
+          <span className="tv-sub">TV</span>
+        </h1>
         <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>
           Quiero que me acompañes
         </button>
@@ -385,7 +390,9 @@ export default function TvPage() {
                     <span className="card-title">{it.title}</span>
                     <span className="card-blurb">{it.blurb}</span>
                     <span className="card-topics">{it.topics.join(" · ")}</span>
-                    <span className="card-cta">▶ Ver</span>
+                    <span className="card-cta">
+                      <span aria-hidden="true">▶ </span>Ver
+                    </span>
                   </button>
                 </li>
               ))}
@@ -457,7 +464,7 @@ export default function TvPage() {
       )}
 
       {overlay ? (
-        <div className="tv-overlay" role="dialog" aria-modal="true">
+        <div className="tv-overlay" role="dialog" aria-modal="true" aria-label="Pedir compañía">
           <div className="tv-dialog">
             {overlay === "confirm" ? (
               <>

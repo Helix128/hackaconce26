@@ -74,7 +74,7 @@ export interface GuideDeps {
   now?: () => number;
 }
 
-interface ModelOption extends GuideOption {
+export interface ModelOption extends GuideOption {
   titleId: string;
   blurb: string;
 }
@@ -131,16 +131,21 @@ export function validateModelText(text: unknown, allowed: readonly string[]): st
   return obj.versionId;
 }
 
+export interface HaikuRequest {
+  system: string;
+  user: string;
+  maxTokens: number;
+}
+
 /**
- * Pide a Haiku un versionId. Solo envía el texto ficticio del turno y las opciones aprobadas
- * (versionId + blurb propio). Sin historial. Cualquier fallo → null (modo local).
+ * Llamada única a Haiku (compartida por guía y chat). Devuelve el texto del único bloque de texto
+ * o null ante cualquier fallo, timeout o falta de credenciales. Nunca registra texto ni claves.
  */
-export async function askHaiku(turnText: string, options: ModelOption[], deps: GuideDeps = {}): Promise<string | null> {
+export async function callHaiku(req: HaikuRequest, deps: GuideDeps = {}): Promise<string | null> {
   const env = deps.env ?? process.env;
-  if (!hasCredentials(env) || options.length === 0) return null;
+  if (!hasCredentials(env)) return null;
   const doFetch = deps.fetch ?? globalThis.fetch;
   const timeoutMs = deps.timeoutMs ?? HAIKU_TIMEOUT_MS;
-  const allowed = options.map((o) => o.versionId);
 
   const headers: Record<string, string> = {
     "content-type": "application/json",
@@ -153,21 +158,10 @@ export async function askHaiku(turnText: string, options: ModelOption[], deps: G
 
   const body = {
     model: env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL,
-    max_tokens: 64,
+    max_tokens: req.maxTokens,
     temperature: 0,
-    system:
-      "Eliges un corto infantil entre opciones aprobadas por la familia. " +
-      'Responde solo con JSON exacto: {"action":"RECOMMEND","versionId":"<uno de los versionId dados>"}. ' +
-      "Sin texto adicional.",
-    messages: [
-      {
-        role: "user",
-        content: JSON.stringify({
-          peticion: turnText,
-          opciones: options.map((o) => ({ versionId: o.versionId, descripcion: o.blurb })),
-        }),
-      },
-    ],
+    system: req.system,
+    messages: [{ role: "user", content: req.user }],
   };
 
   const ctrl = new AbortController();
@@ -192,10 +186,8 @@ export async function askHaiku(turnText: string, options: ModelOption[], deps: G
       }
       const data = (await res.json()) as { content?: Array<{ type?: string; text?: unknown }> };
       const blocks = Array.isArray(data?.content) ? data.content.filter((b) => b?.type === "text") : [];
-      if (blocks.length !== 1) return null;
-      const id = validateModelText(blocks[0].text, allowed);
-      if (!id) console.warn("[diip] respuesta de Haiku inválida; modo local");
-      return id;
+      if (blocks.length !== 1 || typeof blocks[0].text !== "string") return null;
+      return blocks[0].text;
     } catch {
       return null;
     }
@@ -205,6 +197,33 @@ export async function askHaiku(turnText: string, options: ModelOption[], deps: G
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+/**
+ * Pide a Haiku un versionId. Solo envía el texto ficticio del turno y las opciones aprobadas
+ * (versionId + blurb propio). Sin historial. Cualquier fallo → null (modo local).
+ */
+export async function askHaiku(turnText: string, options: ModelOption[], deps: GuideDeps = {}): Promise<string | null> {
+  if (options.length === 0) return null;
+  const allowed = options.map((o) => o.versionId);
+  const text = await callHaiku(
+    {
+      maxTokens: 64,
+      system:
+        "Eliges un corto infantil entre opciones aprobadas por la familia. " +
+        'Responde solo con JSON exacto: {"action":"RECOMMEND","versionId":"<uno de los versionId dados>"}. ' +
+        "Sin texto adicional.",
+      user: JSON.stringify({
+        peticion: turnText,
+        opciones: options.map((o) => ({ versionId: o.versionId, descripcion: o.blurb })),
+      }),
+    },
+    deps,
+  );
+  if (text === null) return null;
+  const id = validateModelText(text, allowed);
+  if (!id) console.warn("[diip] respuesta de Haiku inválida; modo local");
+  return id;
 }
 
 export class GuideState {
@@ -217,6 +236,17 @@ export class GuideState {
 
   constructor(opts: { now?: () => number } = {}) {
     this.now = opts.now ?? Date.now;
+  }
+
+  /** Activa la pausa de inmediato (síncrono). Usado por la guía y por el chat. */
+  pause(): void {
+    this.paused = true;
+    this.pauseEpoch += 1;
+  }
+
+  /** Identificador de la pausa vigente; cambia con cada pause(). */
+  get epoch(): number {
+    return this.pauseEpoch;
   }
 
   turns(): GuideTurn[] {
@@ -249,10 +279,7 @@ export class GuideState {
     const options: GuideOption[] = full.map(({ versionId, title }) => ({ versionId, title }));
 
     // Regla local inmediata, antes de cualquier await.
-    if (HUMAN_SUPPORT_TURNS.has(turnId)) {
-      this.paused = true;
-      this.pauseEpoch += 1;
-    }
+    if (HUMAN_SUPPORT_TURNS.has(turnId)) this.pause();
     if (this.paused) return this.pauseResponse(options);
 
     if (PERMISSION_TURNS.has(turnId)) {

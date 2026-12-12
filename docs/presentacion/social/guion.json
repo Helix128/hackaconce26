@@ -1,0 +1,13 @@
+{
+  "voice_id": "HtuGURxNnKjZKK6Reqa8",
+  "lines": [
+    { "id": "s1", "say": "¿Te ha pasado? Tu hija te pide ver un capítulo, y tú no tienes idea de qué trae." },
+    { "id": "s2", "say": "En una consulta del CNTV, dos de cada tres adultos que respondieron por niños de seis a doce años dijeron que les preocupa que vean programas inadecuados para su edad." },
+    { "id": "s3", "say": "Y nadie tiene dieciocho minutos para verlo antes. Por eso hicimos Dip." },
+    { "id": "s4", "say": "Con Dip, tú vas directo a la escena que te preocupa. ¿Una araña en el segundo nueve? La miras, y decides." },
+    { "id": "s5", "say": "En la tele, tu hija elige solo entre lo que aprobaste, y conversa con Di, nuestro guía." },
+    { "id": "s6", "say": "Y si un día le dice a Di que es su único amigo, Di se detiene y la invita a buscar a alguien de confianza." },
+    { "id": "s7", "say": "Es un prototipo que armamos en la Hackaconce dos mil veintiséis, para el Track cuatro." },
+    { "id": "s8", "say": "Dip. Tú revisas la escena. Ellos eligen qué ver." }
+  ]
+}

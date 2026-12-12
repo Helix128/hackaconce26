@@ -347,6 +347,10 @@ textarea {
   margin-bottom: var(--space-2);
 }
 
+.tutor-pin .d-row {
+  gap: var(--space-4);
+}
+
 .tutor-pin input {
   min-height: var(--tap);
   width: 9ch;
@@ -473,6 +477,107 @@ textarea {
   color: var(--muted);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+}
+
+.tutor-criterion {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+.tutor-h2--first {
+  margin-top: 0;
+}
+
+.tutor-count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 8px;
+  margin-left: var(--space-2);
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: var(--w-ui);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Bandeja de lo que pidió el niño: lo primero que se ve. */
+.tutor-inbox {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+}
+
+.tutor-inbox--on {
+  border: 2px solid var(--accent);
+  background: #ffce351a;
+}
+
+.tutor-ask {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.tutor-ask + .tutor-ask {
+  margin-top: var(--space-3);
+}
+
+.tutor-ask--company {
+  border-left: 6px solid var(--accent);
+}
+
+.tutor-ask .tutor-meta {
+  margin: var(--space-1) 0 0;
+}
+
+.tutor-say {
+  margin: var(--space-2) 0 0;
+  font-style: italic;
+}
+
+.tutor-reason {
+  margin: var(--space-2) 0;
+}
+
+.tutor-version + .tutor-version {
+  margin-top: var(--space-3);
+}
+
+/* Secciones plegables: lo que el tutor consulta de vez en cuando. */
+.tutor-fold {
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--line-soft);
+}
+
+.tutor-fold > summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: var(--w-strong);
+}
+
+.tutor-fold > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--radius-sm);
+}
+
+.tutor-fold[open] > summary {
+  margin-bottom: var(--space-3);
 }
 
 @media (max-width: 480px) {

@@ -347,6 +347,21 @@ export class GuideState {
   listPermissions(): PermissionRequest[] {
     return this.permissionRequests.map((r) => ({ ...r }));
   }
+
+  /** El tutor cierra la solicitud de compañía (ya la atendió). No toca permisos ni catálogo. */
+  clearCompany(): number {
+    const n = this.companyEvents.length;
+    this.companyEvents = [];
+    return n;
+  }
+
+  /** El tutor resuelve las solicitudes de una versión (otorgada o rechazada). La decisión vive en Session. */
+  resolvePermission(versionId: unknown): number {
+    if (typeof versionId !== "string") return 0;
+    const before = this.permissionRequests.length;
+    this.permissionRequests = this.permissionRequests.filter((r) => r.versionId !== versionId);
+    return before - this.permissionRequests.length;
+  }
 }
 
 const KEY = Symbol.for("diip.demo.guide");

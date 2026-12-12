@@ -1,11 +1,14 @@
 # URLs de papers (todos, para retrieval)
-Generado de las notas de la segunda pasada. Los PDF locales no se versionan (derechos de autor); aquí van los enlaces. Cada fila: paper → enlaces directos (PDF/landing) y DOI. Etiqueta de lectura: solo abstract salvo que la nota diga otra cosa.
+
+Generado de las notas de la segunda pasada. Los PDF locales no se versionan (derechos de autor); aquí van los enlaces. Etiqueta de lectura: solo abstract salvo que la nota diga otra cosa.
+
 Total de papers/fuentes con enlace: 50
 
 ## literatura_H1_H3.md
+
 - **Fry et al. 2025, *Lancet Child Adolesc Health*, "Prevalence estimates and nature of OCSEA" (meta-análisis)**
   - https://www.research.ed.ac.uk/files/494741115/FryEtal2025LCAHPrevalenceEstimates.pdf
-  - https://doi.org/10.1016/S2352-4642(24
+  - https://doi.org/10.1016/S2352-4642(24)00329-8
 - **Motamed et al. 2025, *BMC Psychiatry*, revisión sistemática salud sexual en TEA**
   - https://bmcpsychiatry.biomedcentral.com/counter/pdf/10.1186/s12888-025-06836-x
 - **Nurse, Perera, Powell 2026, ACM, "Online Experiences and Safety of Neurodivergent Young People"**
@@ -31,6 +34,7 @@ Total de papers/fuentes con enlace: 50
   - https://doi.org/10.1145/3637424
 
 ## literatura_H4_H6.md
+
 - **Ringrose et al., "Sexualized Deepfakes in UK Schools"**
   - https://doi.org/10.3390/bs16040554
 - **Steel et al., prevalencia de uso de imágenes sexualizadas GenAI**
@@ -80,6 +84,7 @@ Total de papers/fuentes con enlace: 50
   - https://doi.org/10.1016/j.jpubeco.2020.104208
 
 ## verificacion.md
+
 - **1a**
   - https://www.unicef.org/chile/media/9376/file/Informe%20kids%20online.pdf
 - **2**
@@ -101,10 +106,10 @@ Total de papers/fuentes con enlace: 50
   - https://www.iwf.org.uk/annual-report-2023/trends-and-data/self-generated-child-sex-abuse
 - **7**
   - https://www.gaggle.net/hubfs/Website/Content%20Overview/White%20Papers/Guardian%20Angel%20or%20Big%20Brother%3F%20What%20Educators%20Really%20Think%20of%20Safety%20Platforms.pdf
-  - https://wusf.org/text/education/2025-08-07/students-have-been-called-to-the-office-and-even-arrested-for-ai-surveillance-false-alarms
+  - https://wusf.org/text/education/2025-08-07/students-have-been-called-to-the-office-and-even-arrested-for-ai-surveillance-false-alarms)
 - **8**
   - https://www.economia.gob.cl/2026/11/17/congreso-aprueba-postergacion-ley-de-proteccion-de-datos-hasta-octubre-de-2027.htm
-  - https://www.bezal.cl/blog/congreso-despacha-postergacion-ley-21719
+  - https://www.bezal.cl/blog/congreso-despacha-postergacion-ley-21719)
   - https://www.bcn.cl/leychile/navegar?idNorma=1209272
 - **9**
   - https://www.minsal.cl/linea-de-atencion-4141-no-estas-solo-no-estas-sola/

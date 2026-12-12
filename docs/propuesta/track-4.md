@@ -2,6 +2,8 @@
 
 **Recomendación para la hackathon.** Conservar la TV como escenario de prueba y elegir Explorar. Posponer la plataforma, el perfil persistente y el RAG. La evidencia revisada permite justificar una prueba sobre el comportamiento de una IA. La adopción infantil y la mejora del vínculo siguen abiertas.
 
+**Variante posterior.** Si se prueba un [guía conversacional](agente-infantil.md), la [demo integrada](../validacion/demo-integrada.md) permite observar cómo responde ante la presión por dar la razón y cuándo ofrece apoyo humano. La auditoría que sigue puede ejecutarse independientemente de la app.
+
 ## ¿Qué sabemos?
 
 | Hipótesis | Evidencia y alcance | Consecuencia |

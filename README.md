@@ -16,6 +16,14 @@ El pitch propone una app para elegir episodios en familia. Falta medir cuánto t
 | Comprobar qué les cuesta a las familias | [Evidencia sobre selección de videos](docs/evidencia/seleccion-de-videos.md) y [contenido según la edad](docs/evidencia/edades-y-contenido.md) |
 | Diseñar una prueba con cuidadores | [Preguntas, comparación y métricas](docs/validacion/cuidadores.md) |
 
+## Variante en evaluación
+
+La familia podría saltar a los momentos relevantes de cada episodio y decidir con ayuda de revisiones compartidas. El guía de voz es opcional y se evalúa por separado.
+
+1. [Análisis audiovisual y revisión comunitaria](docs/propuesta/revision-comunitaria.md) explica cómo marcar escenas, contrastar opiniones y gestionar información incompleta.
+2. [Agente infantil](docs/propuesta/agente-infantil.md) muestra qué hacer ante la insistencia y cuándo ofrecer apoyo humano.
+3. [Demo integrada](docs/validacion/demo-integrada.md) propone cómo comparar el agente con botones y calcular el trabajo que cuesta revisar el catálogo.
+
 ## Investigación previa
 
 El [resumen de riesgos en línea](docs/antecedentes/resumen.md) reúne las hipótesis iniciales. Para seguir el análisis están los informes de [Chile](docs/antecedentes/chile.md) y [otros países](docs/antecedentes/mundo.md), la [verificación de cifras](docs/antecedentes/verificacion.md) y el [análisis de denuncias de Supereduc](docs/antecedentes/supereduc.md).

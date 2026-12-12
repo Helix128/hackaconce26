@@ -23,6 +23,10 @@ Podría entender que «sin sustos» significa evitar sobresaltos y proponer opci
 
 **Alguien tiene que revisar el contenido.** Si terminas haciendo tú todo ese trabajo, solo movimos el problema a otro momento. Por eso empezaríamos con un catálogo pequeño y compararíamos la IA con un filtro sencillo. No necesitamos guardar conversaciones ni deducir la personalidad de tu hija.
 
+## ¿Y si otras familias ya revisaron ese episodio?
+
+La [revisión comunitaria por minuto](revision-comunitaria.md) permitiría saltar a la escena exacta, consultar opiniones y decidir. El niño podría elegir con botones o pedirle una sugerencia a un [guía de voz opcional](agente-infantil.md). La [demo propuesta](../validacion/demo-integrada.md) separa dos preguntas. ¿La revisión compartida ahorra trabajo? ¿Qué aporta el agente frente a los botones?
+
 ## ¿Por qué alguien lo necesitaría hoy?
 
 Porque hoy apareció una petición nueva mientras tenía otra cosa que hacer. Si esto se repite y revisar episodios le cuesta tiempo, hay un motivo para probar la herramienta. Si una lista de favoritos ya resuelve el problema, hay pocas razones para cambiarse.

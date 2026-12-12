@@ -28,9 +28,6 @@ em { font-style: normal; color: var(--amb); }
 .sp { opacity: 0; transform: translate3d(0, 90px, 0) scale(.92) rotate(-2deg); }
 .on .sp { animation: spring 1.05s cubic-bezier(.34,1.56,.64,1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 380ms); }
 @keyframes spring { 0% { opacity: 0; transform: translate3d(0, 90px, 0) scale(.92, .92) } 55% { opacity: 1; transform: translate3d(0, -12px, 0) scale(.97, 1.04) } 78% { transform: translate3d(0, 4px, 0) scale(1.02, .98) } 100% { opacity: 1; transform: none; } }
-.out .sp { animation: leave .45s cubic-bezier(.7,0,.84,0) forwards; animation-delay: calc(var(--i, 0) * 40ms); }
-@keyframes leave { to { opacity: 0; transform: translate3d(0, -60px, 0) scale(.96); filter: blur(6px); } }
-.sc.out { opacity: 1; visibility: visible; }
 /* palabras que se revelan */
 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
 .w > span { display: inline-block; transform: translateY(105%); }
@@ -80,10 +77,9 @@ em { font-style: normal; color: var(--amb); }
 .vs .y { font-size: 150px; font-weight: 900; letter-spacing: -.06em; color: var(--amb); }
 /* mundos de círculos con cámara */
 .world-sc { padding: 0; }
-.world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
-.world .c { position: absolute; border-radius: 50%; transform: scale(0); }
-.world .c.pl::after { content: ""; position: absolute; left: 38%; top: 30%; border-left: .34em solid var(--navy); border-top: .22em solid transparent; border-bottom: .22em solid transparent; }
-.world .c.q::before { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; color: #ffffff55; }
+.world { position:absolute; inset:0; width:100%; height:100%; }
+#w2 { mask-image:linear-gradient(transparent 32%, black 39%, black 77%, transparent 84%); }
+body.land #w2 { mask-image:linear-gradient(transparent 39%, black 46%, black 75%, transparent 81%); }
 .ov { position: absolute; left: var(--pad); right: var(--pad); bottom: 300px; z-index: 2; }
 .ov-top { top: 150px; bottom: auto; }
 .ov-src { position: absolute; left: var(--pad); right: var(--pad); bottom: 230px; z-index: 2; }
@@ -146,7 +142,7 @@ body.land [data-s=s6] { padding-bottom:230px }
   <div id="cam">
 
   <section class="sc world-sc" data-s="s1">
-    <div class="world" id="w1"></div>
+    <svg class="world" id="w1" aria-hidden="true"></svg>
     <div class="ov">
       <p class="k sp" style="--i:6">Antes de darle play</p>
       <h1><span class="w" style="--d:8"><span>Miles</span></span> <span class="w" style="--d:9"><span>de</span></span> <span class="w" style="--d:10"><span>capítulos.</span></span><br><span class="w" style="--d:11"><span><em>¿Qué</em></span></span> <span class="w" style="--d:12"><span><em>traen?</em></span></span></h1>
@@ -154,7 +150,7 @@ body.land [data-s=s6] { padding-bottom:230px }
   </section>
 
   <section class="sc world-sc" data-s="s2">
-    <div class="world" id="w2"></div>
+    <svg class="world" id="w2" aria-hidden="true"></svg>
     <div class="ov ov-top">
       <p class="k sp" style="--i:10">Consejo Nacional de Televisión · 2023</p>
       <div class="num sp" style="--i:12"><span class="counter" data-to="67.7">0</span><small>%</small></div>
@@ -249,82 +245,45 @@ for (const id of order) { cues.push({ id, t, d: DUR[id] }); t += DUR[id] + GAP +
 const TOTAL = t + 2.6;
 window.__CUES = cues; window.__TOTAL = TOTAL;
 
-// personas del dato: 10x? puntos, 68 % resaltados
-const pp = document.getElementById("people");
-if (pp) {
-const N = 30; for (let i = 0; i < N; i++) { const e = document.createElement("i"); e.style.setProperty("--n", i); if (i < Math.round(N * .677)) e.className = "hit"; pp.appendChild(e); }
-}
-
-// Mundos de círculos: estructura fija, la cámara hace el trabajo (puesta en escena + timing).
-function pop(el, delay, sz) {
-  // anticipación → estirar/comprimir → asentamiento
-  el.animate([
-    { transform: "scale(0)" },
-    { transform: "scale(.85,1.2)", offset: .45 },
-    { transform: "scale(1.15,.88)", offset: .7 },
-    { transform: "scale(.97,1.03)", offset: .86 },
-    { transform: "scale(1)" },
-  ], { duration: 620, delay, fill: "forwards", easing: "cubic-bezier(.3,0,.2,1)" });
-}
-function cam(world, frames, dur) {
-  // slow in / slow out con anticipación al inicio y follow-through al final
-  return world.animate(frames, { duration: dur, fill: "forwards", easing: "linear" });
-}
-function buildW1() {
-  const w = document.getElementById("w1"); w.innerHTML = "";
-  const N = 21, gap = 64, R = 46;
-  const els = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const e = document.createElement("i"); const cx = (x - 10) * gap, cy = (y - 10) * gap;
-    const center = x === 10 && y === 10;
-    e.className = "c " + (center ? "pl" : "q");
-    const col = center ? "#ffce35" : ["#8398ee", "#2a3577", "#141d48", "#92edee"][(x * 7 + y * 3) % 4];
-    Object.assign(e.style, { left: cx - R / 2 + "px", top: cy - R / 2 + "px", width: R + "px", height: R + "px", background: col, fontSize: R * .5 + "px" });
-    if (!center && col !== "#2a3577" && col !== "#141d48") e.style.opacity = ".9";
-    w.appendChild(e); els.push({ e, d: Math.hypot(x - 10, y - 10), center });
-  }
-  return { w, els };
-}
-function playW1() {
-  const { w, els } = buildW1();
-  els.filter(o => o.center).forEach(o => pop(o.e, 0));
-  // anticipación: empuja hacia adentro, luego se aleja con slow-out y un leve rebote
-  cam(w, [
-    { transform: "scale(12)" , offset: 0 },
-    { transform: "scale(13.2)", offset: .14, easing: "cubic-bezier(.7,0,.2,1)" },
-    { transform: "scale(1.12) rotate(-4deg)", offset: .82, easing: "cubic-bezier(.2,.8,.2,1)" },
-    { transform: "scale(1) rotate(-3deg)", offset: 1 },
-  ], 3600);
-  // los demás aparecen en onda desde el centro (acción superpuesta)
-  els.filter(o => !o.center).forEach(o => pop(o.e, 450 + o.d * 70));
-}
-function playW2() {
-  const w = document.getElementById("w2"); w.innerHTML = "";
-  const N = 10, gap = 74, R = 52, hits = 68, els = [];
-  for (let i = 0; i < 100; i++) {
-    const x = i % N, y = Math.floor(i / N);
-    const e = document.createElement("i"); e.className = "c";
-    // cabeza + hombros: persona hecha de dos círculos
-    Object.assign(e.style, { left: (x - 4.5) * gap - R / 2 + "px", top: (y - 4.5) * gap - R / 2 + "px", width: R + "px", height: R + "px", background: "#2a3577" });
-    w.appendChild(e); els.push({ e, x, y });
-  }
-  const first = els[44]; first.e.style.background = "#ffce35"; pop(first.e, 100);
+// Las coordenadas SVG se recalculan antes de rasterizar cada cuadro.
+const smooth = x => {
+  const t = Math.max(0, Math.min(1, x));
+  return t*t*(3-2*t);
+};
+function makeGrid(id, n, gap, radius) {
+  const svg = document.getElementById(id);
+  const opening = id === "w1";
+  const dots = Array.from({length:n*n}, (_, i) => {
+    const x = i%n - (n-1)/2, y = Math.floor(i/n) - (n-1)/2;
+    const d = Math.hypot(x,y);
+    const color = opening ? (d === 0 ? "#ffce35" : ["#8398ee","#2a3577","#141d48","#92edee"][(i*7+2*Math.floor(i/n))%4]) : "#2a3577";
+    const icon = d === 0
+      ? '<path fill="#030921" d="M-5 -10 Q-7 -11 -7 -8 V8 Q-7 11 -5 10 L10 1 Q12 0 10 -1Z"/>'
+      : '<path d="M-5 -5 C-5 -12 6 -12 6 -5 Q6 -2 2 0 Q0 1 0 3 M0 9v.1" stroke="white" stroke-opacity=".4" stroke-width="3.6" stroke-linecap="round" fill="none"/>';
+    const el = document.createElementNS(svg.namespaceURI, "g");
+    el.innerHTML = `<circle r="${radius}" fill="${color}"/>${opening ? icon : ""}`;
+    svg.append(el);
+    return {el, x:x*gap, y:y*gap, d, rank:(i*37)%100};
+  });
   const compact = document.body.classList.contains("land");
-  cam(w, [
-    { transform: "translate(0px, 260px) scale(9)", offset: 0 },
-    { transform: "translate(0px, 260px) scale(9.8)", offset: .12, easing: "cubic-bezier(.7,0,.2,1)" },
-    { transform: compact ? "translateY(145px) scale(.54)" : "translateY(140px) scale(1.04)", offset: .8, easing: "cubic-bezier(.2,.8,.2,1)" },
-    { transform: compact ? "translateY(145px) scale(.52)" : "translateY(140px) scale(1)", offset: 1 },
-  ], 3200);
-  els.forEach((o) => { if (o !== first) pop(o.e, 600 + (Math.abs(o.x - 4) + Math.abs(o.y - 4)) * 60); });
-  // ola ámbar: 68 de 100 se iluminan (exageración leve en el brillo)
-  const order = els.map((o, i) => i).sort((a, b) => ((a * 37) % 100) - ((b * 37) % 100)).slice(0, hits);
-  order.forEach((i, k) => setTimeout(() => {
-    const e = els[i].e; e.style.transition = "background .25s, box-shadow .4s"; e.style.background = "#ffce35"; e.style.boxShadow = "0 0 26px #ffce3599";
-    e.animate([{ transform: "scale(1)" }, { transform: "scale(1.35,.8)" }, { transform: "scale(.9,1.12)" }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" });
-  }, 3400 + k * 38));
+  const h = document.getElementById("stage").offsetHeight;
+  svg.setAttribute("viewBox", `-540 ${-h/2} 1080 ${h}`);
+  return seconds => {
+    const pull = smooth((seconds-.34)/3.35);
+    const zoom = opening ? 12*Math.pow(1/12,pull) : 6*Math.pow((compact ? .52 : 1)/6,pull);
+    const shift = opening ? 0 : 140*pull;
+    const angle = opening ? -3*pull : 0;
+    for (const {el,x,y,d,rank} of dots) {
+      const reveal = opening ? (d===0 ? 0 : .36+d*.069) : .13+d*.088;
+      const pop = smooth((seconds-reveal)/.52);
+      const wave = !opening && rank<68 ? smooth((seconds-3.8-rank*.038)/.38) : 0;
+      const size = zoom*pop*(1+.14*Math.sin(Math.PI*wave));
+      el.setAttribute("transform", `translate(0 ${shift}) rotate(${angle}) translate(${x*zoom} ${y*zoom}) scale(${size})`);
+      if (wave>0) el.firstChild.setAttribute("fill", `rgb(${42+213*wave},${53+153*wave},${119-66*wave})`);
+    }
+  };
 }
-window.__worlds = { s1: playW1, s2: playW2 };
+const grids = {s1:makeGrid("w1",21,64,23), s2:makeGrid("w2",10,74,26)};
 
 function fit() { const s = document.getElementById("stage"); const k = Math.min(innerWidth / s.offsetWidth, innerHeight / s.offsetHeight); s.style.transform = `scale(${k})`; }
 addEventListener("resize", fit); fit();
@@ -354,23 +313,19 @@ function drawFx(time) {
     cx.beginPath(); cx.arc(x, p.y, p.r, 0, 7);
     cx.fillStyle = p.c === 0 ? "rgba(255,206,53,.35)" : p.c === 1 ? "rgba(131,152,238,.35)" : "rgba(146,237,238,.25)"; cx.fill();
   }
-  burst *= .94;
+
 }
 
-let cur = null, words = [], lineStart = 0, lineDur = 1;
+let cur = null, words = [], changedAt = 0, outgoing = null;
 function show(id, now) {
   if (id === cur) return;
-  const prev = cur && document.querySelector(`.sc[data-s="${cur}"]`);
-  if (prev) { prev.classList.add("out"); prev.classList.remove("on"); setTimeout(() => prev.classList.remove("out"), 520); }
-  cur = id; burst = 1;
+  outgoing = cur && document.querySelector(`.sc[data-s="${cur}"]`);
+  changedAt = now;
+  const incoming = document.querySelector(`.sc[data-s="${id}"]`);
+  incoming.classList.add("on");
+  cur = id;
   const [rx, ry, z] = CAM[id];
   document.getElementById("cam").style.transform = `translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  setTimeout(() => {
-    document.querySelectorAll(".sc").forEach((s) => { if (s.dataset.s === id) { s.classList.add("on"); } });
-    window.__worlds[id]?.();
-    const c = document.querySelector(`.sc[data-s="${id}"] .counter`);
-    if (c) { const to = +c.dataset.to, t0 = performance.now(); const step = (n) => { const p = Math.min(1, (n - t0) / 1700); c.textContent = (to * (1 - Math.pow(1 - p, 4))).toFixed(1).replace(".", ","); if (p < 1) requestAnimationFrame(step); }; setTimeout(() => requestAnimationFrame(step), 500); }
-  }, prev ? 380 : 0);
   const cc = document.getElementById("cc");
   cc.innerHTML = LINES[id].split(" ").map((w) => `<span${HL.test(w) ? ' class="hl"' : ""}>${w}</span>`).join("");
   words = [...cc.children];
@@ -382,6 +337,26 @@ function tick(now) {
   let active = cues[0];
   for (const c of cues) if (el >= c.t - 0.5) active = c;
   show(active.id, now);
+  const age = (now - changedAt)/1000;
+  const fade = smooth(age/1.05);
+  if (outgoing) {
+    outgoing.style.opacity = 1-fade;
+    outgoing.style.transform = `translateY(${-48*fade}px)`;
+    if (fade >= 1) {
+      outgoing.classList.remove("on");
+      outgoing = null;
+    }
+  }
+  const incoming = document.querySelector(`.sc[data-s="${cur}"]`);
+  incoming.style.opacity = smooth(age/.85);
+  incoming.style.transform = `translateY(${38*(1-fade)}px)`;
+  if (age < 7) grids[cur]?.(age);
+  if (cur === "s2") {
+    const c = incoming.querySelector(".counter");
+    c.textContent = (+c.dataset.to*smooth((age-.85)/2.4)).toFixed(1).replace(".", ",");
+  }
+  burst = Math.sin(Math.PI*fade)*.55;
+  document.getElementById("cc").style.opacity = smooth(age/.45)*smooth((active.t+active.d+.05-el)/.26);
   // karaoke: palabras dichas según el progreso de la frase
   const p = Math.max(0, Math.min(1, (el - active.t) / active.d));
   const n = Math.ceil(p * words.length);

@@ -18,19 +18,15 @@ await p.goto(`file://${DIR}/video.html?rec=1${fmt === "land" ? "&f=land" : ""}`)
 const { cues, total } = await p.evaluate(async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map(img => img.decode()));
-  let time = 0, callbacks = [], timers = [];
+  let time = 0, callbacks = [];
   const starts = new WeakMap();
   performance.now = () => time;
   window.requestAnimationFrame = cb => callbacks.push(cb);
-  window.setTimeout = (cb, delay = 0) => timers.push({ cb, at: time + delay });
   window.__frame = ms => {
     time = ms;
     const pending = callbacks;
     callbacks = [];
     for (const cb of pending) cb(ms);
-    const due = timers.filter(t => t.at <= ms);
-    timers = timers.filter(t => t.at > ms);
-    for (const timer of due) timer.cb();
     // Incluye las transiciones CSS y las animaciones creadas con animate().
     for (const anim of document.getAnimations()) {
       if (!starts.has(anim)) {

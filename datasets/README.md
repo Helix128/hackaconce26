@@ -40,4 +40,4 @@ Hay quiebre en 2020-2021 (pandemia, 3.379 y 3.961). Los años 2014-2021 tienen m
 ## Verificación: maltrato entre estudiantes (enero-septiembre)
 Subtema "Maltrato entre estudiantes (excluye parvulario)". El total coincide con el comunicado de Supereduc: 3.552 (2025) → 3.870 (2026), +9%.
 
-**No interpretar el desglose por nivel como tendencia:** "sin dato de nivel" pasa de 249 a 693 y explica todo el aumento; los niveles conocidos casi no cambian. Detalle y limitaciones en `reports/Analisis Supereduc educacion basica.md`. El dataset no distingue agresiones grupales ni golpizas. Script: `supereduc/analisis_basica.py`.
+**No interpretar el desglose por nivel como tendencia:** "sin dato de nivel" pasa de 249 a 693 y explica todo el aumento; los niveles conocidos casi no cambian. Detalle y limitaciones en [análisis de educación básica](../docs/antecedentes/supereduc.md). El dataset no distingue agresiones grupales ni golpizas. Script: `supereduc/analisis_basica.py`.

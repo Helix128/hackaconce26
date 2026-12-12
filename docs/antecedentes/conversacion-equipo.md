@@ -34,5 +34,5 @@ Registro de lo que el equipo dijo sobre el usuario del proyecto (Track 4, cuidad
 - Camino del track: explorar, construir o proponer.
 
 ## Dónde está la evidencia (sin elegir problema por el equipo)
-Seis ejes de hipótesis, todos con respaldo parcial y sin elegir: H1 contacto con desconocido, H2 reacción en caliente y silencio del niño, H3 malentendido de contexto, H4 imagen sexual alterada con IA, H5 chatbots y juguetes con IA, H6 retos virales y juegos. Ver `research_notes/segunda_pasada/` y `reports/`.
+Seis ejes de hipótesis, todos con respaldo parcial y sin elegir: H1 contacto con desconocido, H2 reacción en caliente y silencio del niño, H3 malentendido de contexto, H4 imagen sexual alterada con IA, H5 chatbots y juguetes con IA, H6 retos virales y juegos. Ver `research_notes/segunda_pasada/` y [antecedentes](./).
 Huecos: no hay datos empíricos de 6-12 años ni de Chile en H3-H6, ni de tiempos de reacción de colegios.

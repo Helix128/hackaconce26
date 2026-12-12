@@ -55,3 +55,5 @@ PDFs descargados (solo local, ignorados por git por derechos de autor). Las URLs
 - https://www.sciencedirect.com/science/article/pii/S0145213421002878/pdf
 - https://www.sciencedirect.com/science/article/pii/S0145213423005525/pdf
 - https://www.unicef.org/chile/media/9376/file/Informe%20kids%20online.pdf
+
+Lista completa de enlaces: [URLS.md](URLS.md)

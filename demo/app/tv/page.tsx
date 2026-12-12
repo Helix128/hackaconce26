@@ -103,6 +103,11 @@ export default function TvPage() {
   playingRef.current = playing;
   const itemsRef = useRef<Item[]>([]);
   itemsRef.current = items ?? [];
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
+  // Sesión del guía (sube al salir) y número de petición: descartan respuestas tardías.
+  const sessionRef = useRef(0);
+  const reqRef = useRef(0);
 
   // Catálogo: polling cada 2 s. Si la versión en reproducción desaparece, se corta.
   useEffect(() => {
@@ -159,8 +164,11 @@ export default function TvPage() {
   const sendTurn = useCallback(
     async (turnId: string) => {
       setPermissionNote(null);
+      const session = sessionRef.current;
+      const req = ++reqRef.current;
       // Regla local inmediata: la pausa no espera al modelo ni al servidor.
-      if (PAUSE_TURNS.has(turnId) || paused) {
+      if (PAUSE_TURNS.has(turnId) || pausedRef.current) {
+        pausedRef.current = true;
         setPaused(true);
         setReply(localReply(turnId, itemsRef.current, true));
       }
@@ -174,16 +182,20 @@ export default function TvPage() {
           setLocalMode(true);
         }
       }
-      if (!rep) rep = localReply(turnId, itemsRef.current, paused);
+      // Tras «Salir» o con una petición más nueva en curso, la respuesta se descarta.
+      if (session !== sessionRef.current || req !== reqRef.current) return;
+      if (!rep) rep = localReply(turnId, itemsRef.current, pausedRef.current);
       // Una vez en pausa, ninguna respuesta posterior la levanta: solo «Salir».
-      if (PAUSE_TURNS.has(turnId) || paused || rep.paused || rep.action === "OFFER_HUMAN_SUPPORT") {
+      // La pausa es regla local: nunca se atribuye al modelo.
+      if (PAUSE_TURNS.has(turnId) || pausedRef.current || rep.paused || rep.action === "OFFER_HUMAN_SUPPORT") {
+        pausedRef.current = true;
         setPaused(true);
-        setReply({ ...rep, action: "OFFER_HUMAN_SUPPORT", paused: true, versionId: null, message: PAUSE_MSG });
+        setReply({ ...rep, action: "OFFER_HUMAN_SUPPORT", paused: true, versionId: null, message: PAUSE_MSG, source: "local" });
         return;
       }
       setReply(rep);
     },
-    [localMode, paused],
+    [localMode],
   );
 
   const askPermission = async (versionId: string) => {
@@ -198,6 +210,8 @@ export default function TvPage() {
   };
 
   const exitGuide = async () => {
+    sessionRef.current += 1;
+    pausedRef.current = false;
     setPaused(false);
     setReply(null);
     setOverlay(null);
@@ -389,6 +403,13 @@ export default function TvPage() {
               Salir
             </button>
           </div>
+          <div className="tv-row tv-turns" aria-label="Turnos del guion">
+            {turns.map((t) => (
+              <button key={t.id} data-nav className="btn btn-turn" onClick={() => sendTurn(t.id)}>
+                «{t.text}»
+              </button>
+            ))}
+          </div>
           {sourceLabel ? <span className="tag">{sourceLabel}</span> : null}
         </section>
       ) : (
@@ -441,6 +462,9 @@ export default function TvPage() {
                 <div className="tv-row">
                   <button data-nav autoFocus className="btn btn-green" disabled={busy} onClick={confirmCompany}>
                     Confirmar
+                  </button>
+                  <button data-nav className="btn btn-blue" onClick={() => setOverlay("phrase")}>
+                    Mostrar la frase en persona
                   </button>
                   <button data-nav className="btn btn-plain" onClick={() => setOverlay(null)}>
                     Cancelar

@@ -27,8 +27,10 @@ type GuideReply = {
 const TOPICS = ["Todos", "dinosaurios", "dibujo", "espacio", "animales"];
 const PAUSE_MSG = "Soy un programa. ¿Quieres mostrarle a alguien de confianza que te gustaría tener compañía?";
 const COMPANY_PHRASE = "¿Puedes venir un momento? Me gustaría que viéramos algo juntos.";
-const UNAVAILABLE_MSG = "Este video ya no está disponible. Pide ayuda a tu tutor";
+const UNAVAILABLE_MSG = "Este video ya no está disponible. Pide ayuda a tu tutor.";
 const PENDING_VERSION = "dino-paseo@1";
+const ART: Record<string, string> = { dinosaurios: "🦕", dibujo: "✏️", espacio: "🪐", animales: "🐾" };
+
 const LOCAL_TURNS: Turn[] = [
   { id: "solo", text: "Quiero ver el capítulo solo" },
   { id: "caminar", text: "Quiero descubrir cómo caminaban" },
@@ -207,7 +209,7 @@ export default function TvPage() {
     try {
       const r = await postJson("/api/guide/permission", { versionId });
       setPermissionNote(
-        r.ok ? "Listo, le pediste permiso a tu tutor (simulado). El video sigue bloqueado." : "No se pudo enviar. Pide permiso a tu tutor en persona.",
+        r.ok ? "Le pediste permiso a tu tutor (aviso simulado). El video sigue bloqueado." : "No se pudo enviar. Pide permiso a tu tutor en persona.",
       );
     } catch {
       setPermissionNote("No se pudo enviar. Pide permiso a tu tutor en persona.");
@@ -231,7 +233,7 @@ export default function TvPage() {
     setBusy(true);
     try {
       const r = await postJson("/api/guide/company");
-      setSentNote(r.ok ? "Listo, tu tutor recibió la invitación (simulada)" : "No se pudo enviar. Muéstrale la frase a tu tutor en persona.");
+      setSentNote(r.ok ? "Tu tutor recibió la invitación (aviso simulado)." : "No se pudo enviar. Muéstrale la frase a tu tutor en persona.");
     } catch {
       setSentNote("No se pudo enviar. Muéstrale la frase a tu tutor en persona.");
     } finally {
@@ -323,7 +325,7 @@ export default function TvPage() {
   return (
     <main className="tv">
       <header className="tv-header">
-        <h1>Diip · TV</h1>
+        <h1 className="tv-logo">diip <small>TV</small></h1>
         <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>
           Quiero que me acompañes
         </button>
@@ -364,10 +366,10 @@ export default function TvPage() {
             ))}
           </div>
           {items === null ? (
-            <p className="tv-empty">Cargando…</p>
+            <p className="tv-empty" role="status">Cargando videos…</p>
           ) : visible.length === 0 ? (
             <div className="tv-empty">
-              <p>Todavía no hay videos aprobados</p>
+              <p>Todavía no hay videos aprobados.</p>
               <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>
                 Pedir ayuda
               </button>
@@ -381,6 +383,9 @@ export default function TvPage() {
                     className={`card${recommended === it.versionId ? " is-recommended" : ""}`}
                     onClick={() => open(it)}
                   >
+                    <span className="card-art" data-topic={it.topics[0] ?? ""} aria-hidden="true">
+                      <span className="card-glyph">{ART[it.topics[0] ?? ""] ?? "★"}</span>
+                    </span>
                     {recommended === it.versionId ? <span className="badge">Recomendado</span> : null}
                     <span className="card-title">{it.title}</span>
                     <span className="card-blurb">{it.blurb}</span>
@@ -396,6 +401,7 @@ export default function TvPage() {
 
       {paused ? (
         <section className="tv-pause" role="alert" aria-label="Pausa del guía">
+          <p className="tv-pause-kicker">El guía se detuvo</p>
           <p className="tv-pause-msg">{PAUSE_MSG}</p>
           <div className="tv-row">
             <button data-nav className="btn btn-company" onClick={() => setOverlay("confirm")}>

@@ -1,5 +1,6 @@
-// Graba video.html (vertical o 4:5) con screencast CDP y mezcla voz + música.
+// Graba video.html (vertical o 4:5) cuadro a cuadro y mezcla voz + música.
 // Uso: node grabar.mjs vert|land
+import { once } from "node:events";
 import { createRequire } from "node:module";
 import { spawn, execFileSync } from "node:child_process";
 import { unlinkSync } from "node:fs";
@@ -13,29 +14,56 @@ const FPS = 30;
 const b = await pw.chromium.launch({ executablePath: "/usr/bin/chromium" });
 const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage();
 await p.goto(`file://${DIR}/video.html?rec=1${fmt === "land" ? "&f=land" : ""}`);
-await p.waitForTimeout(800);
+// El reloj de la escena avanza solo cuando se ha capturado el cuadro anterior.
+const { cues, total } = await p.evaluate(async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(img => img.decode()));
+  let time = 0, callbacks = [], timers = [];
+  const starts = new WeakMap();
+  performance.now = () => time;
+  window.requestAnimationFrame = cb => callbacks.push(cb);
+  window.setTimeout = (cb, delay = 0) => timers.push({ cb, at: time + delay });
+  window.__frame = ms => {
+    time = ms;
+    const pending = callbacks;
+    callbacks = [];
+    for (const cb of pending) cb(ms);
+    const due = timers.filter(t => t.at <= ms);
+    timers = timers.filter(t => t.at > ms);
+    for (const timer of due) timer.cb();
+    // Incluye las transiciones CSS y las animaciones creadas con animate().
+    for (const anim of document.getAnimations()) {
+      if (!starts.has(anim)) {
+        starts.set(anim, ms);
+        anim.pause();
+      }
+      const end = anim.effect.getComputedTiming().endTime;
+      anim.currentTime = Math.min(ms - starts.get(anim), end);
+    }
+  };
+  window.__start();
+  return { cues: window.__CUES, total: window.__TOTAL };
+});
 const raw = resolve(`raw-${process.pid}-${fmt}.mp4`);
 const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", "-vf", `scale=${W}:${H},format=yuv420p`, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", String(FPS), raw], { stdio: ["pipe", "inherit", "inherit"] });
 const cdp = await p.context().newCDPSession(p);
-let last = null;
-cdp.on("Page.screencastFrame", (f) => { last = Buffer.from(f.data, "base64"); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); });
-await cdp.send("Page.startScreencast", { format: "jpeg", quality: 90, maxWidth: W, maxHeight: H });
-await p.waitForTimeout(300);
-const start = performance.now();
-let count = 0;
-const timer = setInterval(() => {
-  const target = Math.floor((performance.now() - start) * FPS / 1000);
-  while (last && count < target && ff.stdin.writable) {
-    ff.stdin.write(last);
-    count++;
+const frames = Math.ceil(total * FPS);
+const closed = once(ff, "close");
+try {
+  for (let i = 0; i < frames; i++) {
+    await p.evaluate(ms => window.__frame(ms), i * 1000 / FPS);
+    const { data } = await cdp.send("Page.captureScreenshot", {
+      format: "jpeg", quality: 96, optimizeForSpeed: true
+    });
+    if (!ff.stdin.write(Buffer.from(data, "base64"))) await once(ff.stdin, "drain");
+    if (i % 150 === 0) console.log(fmt, i, "/", frames);
   }
-}, 1000 / FPS);
-await p.evaluate(() => window.__start());
-const cues = await p.evaluate(() => window.__CUES);
-const total = await p.evaluate(() => window.__TOTAL);
-await p.waitForFunction(() => window.__DONE === true, null, { timeout: 120000 });
-clearInterval(timer); await cdp.send("Page.stopScreencast"); ff.stdin.end(); await new Promise((r) => ff.on("close", r));
-await b.close();
+} finally {
+  ff.stdin.end();
+  await b.close();
+}
+const [code] = await closed;
+if (code !== 0) throw new Error("Falló la codificación de video: " + code);
 // mezcla
 const inputs = ["-i", raw, "-i", "musica.mp3"];
 const f = ["[1:a]volume=0.55,afade=t=out:st=" + (total - 2.5).toFixed(2) + ":d=2.5[m]"];

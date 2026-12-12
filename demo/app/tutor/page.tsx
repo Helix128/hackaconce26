@@ -401,7 +401,7 @@ export default function TutorPage() {
         <div className="tt-side-foot">
           {passkeyOk && !hasPasskey ? (
             <button className="tt-nav" onClick={registerPasskey}>
-              <FingerIcon /> Activar huella o rostro
+              <FingerIcon /> Huella o rostro
             </button>
           ) : null}
           {passkeyMsg ? <p className="tt-fine">{passkeyMsg}</p> : null}

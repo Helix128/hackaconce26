@@ -378,7 +378,7 @@ export default function TvPage() {
           )}
 
           <section className="rows" aria-label="Videos aprobados">
-            {rows.map((row) => (
+            {rows.map((row, ri) => (
               <div className="row" key={row.title}>
                 <h2>
                   {row.title} <span>{row.items.length} aprobados</span>
@@ -397,6 +397,7 @@ export default function TvPage() {
                       </button>
                     </li>
                   ))}
+                  {ri === rows.length - 1 ? (
                   <li>
                     <button data-nav className="tile tile-ask" onClick={() => setOverlay("confirm")}>
                       <span className="art ask">
@@ -406,6 +407,7 @@ export default function TvPage() {
                       <span className="sub">Tu familia lo revisa primero</span>
                     </button>
                   </li>
+                  ) : null}
                 </ul>
               </div>
             ))}

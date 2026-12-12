@@ -1,7 +1,7 @@
 /* App del tutor · estilo «Compañero». PC: barra lateral + bandeja + detalle + Dii. Móvil: pestañas abajo. */
 .tt-app, .tt-login { --surface-3: #141d48; --soft: #a9b4dc; --ring: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); background: var(--bg-deep); color: var(--text); min-height: 100dvh; font-size: 16px; }
 :where(.tt-app, .tt-login) button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; letter-spacing: inherit; }
-:where(.tt-app, .tt-login) button:disabled { cursor: not-allowed; opacity: 0.45; }
+:where(.tt-app, .tt-login) button:disabled { cursor: not-allowed; opacity: 0.6; }
 :where(.tt-app, .tt-login) :focus-visible { outline: none; box-shadow: var(--ring); }
 .tt-app h1, .tt-app h2, .tt-app h3, .tt-app p, .tt-login h1, .tt-login p { margin: 0; }
 .tt-app ul { list-style: none; margin: 0; padding: 0; }
@@ -22,7 +22,7 @@
 .tt-btn--no { background: var(--danger); color: var(--on-danger); }
 .tt-btn--ghost { background: #ffffff14; }
 .tt-btn--block { width: 100%; min-height: 56px; font-size: 1.05em; }
-.tt-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 650; font-size: 0.9em; box-shadow: inset 0 0 0 1px #8891bc44; text-align: left; }
+.tt-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 650; font-size: 0.9em; box-shadow: inset 0 0 0 1px #8891bc44; text-align: left; }
 .tt-chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); box-shadow: none; }
 
 /* Login */
@@ -36,9 +36,10 @@
 .tt-pin input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* Layout PC */
-.tt-app { display: grid; grid-template-columns: 200px minmax(280px, 330px) minmax(0, 1fr) minmax(300px, 360px); height: 100dvh; overflow: hidden; }
-.tt-side { display: flex; flex-direction: column; gap: 6px; padding: 22px 14px; background: var(--surface); border-right: 1px solid #8891bc22; }
+.tt-app { display: grid; grid-template-columns: 190px minmax(320px, 380px) minmax(0, 1fr) minmax(300px, 360px); height: 100dvh; overflow: hidden; }
+.tt-side { display: flex; flex-direction: column; gap: 6px; padding: 22px 14px 64px; background: var(--surface); border-right: 1px solid #8891bc22; }
 .tt-side .tt-brand { padding: 0 10px 18px; }
+.tt-side-foot .tt-nav { white-space: nowrap; font-size: 0.92em; }
 .tt-nav { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; font-weight: 700; color: var(--muted); text-align: left; width: 100%; }
 .tt-nav:hover { background: #ffffff0a; }
 .tt-nav.is-on { background: var(--surface-3); color: var(--text); }
@@ -64,7 +65,8 @@
 .tt-thumb { width: 64px; aspect-ratio: 16 / 9; border-radius: 10px; background: center / cover; flex: none; }
 .tt-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tt-row-main b { font-weight: 750; font-size: 0.95em; }
-.tt-row-main small { color: var(--soft); font-size: 0.8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-row-main b { text-wrap: balance; }
+.tt-row-main small { color: var(--soft); font-size: 0.8em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tt-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78em; font-weight: 750; white-space: nowrap; }
 .tt-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .tt-status--verde { color: var(--success); }
@@ -75,13 +77,14 @@
 .tt-cand b { font-weight: 650; }
 .tt-cand small { color: var(--soft); grid-column: 1; }
 .tt-cand .tt-status { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
-.tt-cand a { color: var(--info); }
+.tt-cand a { color: var(--info); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 
 /* Detalle */
 .tt-detail { overflow-y: auto; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px; }
 .tt-back { display: none; }
 .tt-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.tt-detail-head h1 { font-size: clamp(1.6em, 2.4vw, 2.1em); font-weight: 880; letter-spacing: -0.045em; }
+.tt-detail-head { flex-wrap: wrap; }
+.tt-detail-head h1 { text-wrap: balance; font-size: clamp(1.5em, 2vw, 2.1em); font-weight: 880; letter-spacing: -0.045em; }
 .tt-detail-head p { color: var(--soft); font-size: 0.88em; margin-top: 4px; }
 .tt-scene { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
 .tt-player { background: var(--surface); border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px #8891bc22; }
@@ -108,7 +111,8 @@
 .tt-op em { font-style: normal; color: var(--info); font-weight: 700; }
 .tt-decide { padding: 20px; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px #8891bc22; display: flex; flex-direction: column; gap: 10px; }
 .tt-decide h3 { font-size: 1.15em; font-weight: 800; }
-.tt-decide-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tt-decide-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tt-decide-row .tt-btn { width: 100%; min-height: 52px; }
 .tt-prompt { background: #ffce351a; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 10px; }
 
 /* Dii + avisos */
@@ -118,7 +122,7 @@
 .tt-chat h2 { font-size: 1.15em; font-weight: 800; }
 .tt-dii { width: 48px; height: 48px; border-radius: 16px; background: url(/art/dino.jpg) 60% 28% / 300% no-repeat, var(--primary); flex: none; box-shadow: 0 0 0 2px var(--primary); }
 .tt-thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-.tt-thread > :first-child { margin-top: auto; }
+.tt-thread > :first-child { margin-top: 0; }
 .tt-suggest { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .tt-msg { max-width: 92%; padding: 10px 14px; border-radius: 16px; line-height: 1.4; font-size: 0.95em; animation: tt-in 0.3s ease-out; }
 .tt-msg.me { align-self: flex-end; background: var(--surface-3); border-bottom-right-radius: 4px; }
@@ -145,7 +149,9 @@
 @keyframes tt-dot { 50% { transform: translateY(-4px); opacity: 0.5; } }
 
 /* Laptop: el chat pasa bajo el detalle. */
-@media (min-width: 1700px) { .tt-scene { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+/* Escena en una columna: reproductor acotado, sin espacio muerto. */
+.tt-player { max-width: min(100%, 1100px); }
+@media (min-width: 1700px) { .tt-scene { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } .tt-scene:not(:has(.tt-facts > *)) { grid-template-columns: 1fr; } }
 @media (max-width: 1180px) {
   .tt-app { grid-template-columns: 200px minmax(280px, 330px) minmax(0, 1fr); }
   .tt-aside { display: none; }
@@ -155,6 +161,10 @@
   .tab-avisos .tt-chat { display: none; }
   .tab-avisos .tt-avisos { max-height: none; border-top: 0; }
   .tt-scene { grid-template-columns: 1fr; }
+  .tt-detail { padding: 20px 24px; gap: 16px; }
+  .tt-player video, .tt-poster { max-height: 40vh; object-fit: cover; }
+  .tt-decide { position: sticky; bottom: 0; z-index: 5; }
+  .tt-row-main small { -webkit-line-clamp: 2; }
 }
 
 /* Celular: una columna, pestañas abajo. */
@@ -167,16 +177,25 @@
   .tt-detail { display: none !important; }
   .tab-decisiones.show-detail .tt-list { display: none; }
   .tab-decisiones.show-detail .tt-detail { display: flex !important; }
-  .tt-back { display: inline-flex; align-self: flex-start; color: var(--primary); font-weight: 750; padding: 4px 0; }
+  .tt-back { display: inline-flex; align-items: center; align-self: flex-start; color: var(--primary); font-weight: 750; min-height: 44px; padding: 10px 12px 10px 0; }
+  .tt-list, .tt-detail { max-width: 680px; margin-inline: auto; width: 100%; }
+  .tt-list { padding-top: 28px; }
+  .tt-app { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .tt-decide { position: static; }
   .tt-detail-head h1 { font-size: 1.6em; }
   .tt-aside { display: none; background: none; }
   .tab-chat .tt-aside, .tab-avisos .tt-aside { display: flex; min-height: calc(100dvh - 84px); }
   .tab-chat .tt-chat { padding: 0; }
   .tt-decide-row .tt-btn { flex: 1 1 calc(50% - 10px); }
   .tt-tabs { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #070d29f2; backdrop-filter: blur(12px); border-top: 1px solid #8891bc33; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
-  .tt-tabs button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; font-size: 0.75em; font-weight: 700; color: var(--soft); min-height: 52px; }
+  .tt-tabs button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px 6px; font-size: 0.8em; font-weight: 700; color: var(--soft); min-height: 52px; }
   .tt-tabs button.is-on { color: var(--accent); }
-  .tt-tabs i { position: absolute; top: 0; left: calc(50% + 6px); margin: 0; }
+  .tt-tabs i { position: absolute; top: 4px; left: calc(50% + 8px); margin: 0; }
+}
+@media (max-width: 400px) {
+  .tt-row { flex-wrap: wrap; }
+  .tt-row .tt-status { flex-basis: 100%; justify-content: flex-end; order: 3; }
+  .tt-thumb { width: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-app *, .tt-login * { animation: none !important; transition: none !important; }

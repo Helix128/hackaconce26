@@ -32,8 +32,8 @@ Un ensayo aleatorizado en Estados Unidos analizó a **565 niños de 3 a 5 años*
 | Contenido con violencia | 22,4 min | 29,7 min | 7,3 min menos |
 | Contenido prosocial | 43,4 min | 30,8 min | 12,6 min más |
 
-[Christakis et al., Pediatrics, 2013, tabla 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3581844/#T2). Las diferencias comparan los grupos al sexto mes. No miden el cambio de cada niño desde el inicio.
+[Christakis et al., Pediatrics, 2013, tabla 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3581844/#t2). Las diferencias comparan los grupos al sexto mes. No miden el cambio de cada niño desde el inicio.
 
-En la escala de competencia social y conducta, la diferencia ajustada a los seis meses fue de **2,11 puntos a favor del grupo de intervención**. El efecto fue pequeño, de 0,19 desviaciones estándar, con un intervalo de confianza del 95 % de 0,78 a 3,44 puntos para la diferencia ajustada. [Tabla 3, 557 niños evaluados a los seis meses](https://pmc.ncbi.nlm.nih.gov/articles/PMC3581844/#T3).
+En la escala de competencia social y conducta, la diferencia ajustada a los seis meses fue de **2,11 puntos a favor del grupo de intervención**. El efecto fue pequeño, de 0,19 desviaciones estándar, con un intervalo de confianza del 95 % de 0,78 a 3,44 puntos para la diferencia ajustada. [Tabla 3, 557 niños evaluados a los seis meses](https://pmc.ncbi.nlm.nih.gov/articles/PMC3581844/#t3).
 
 **Alcance.** El ensayo evaluó orientación familiar en preescolares. No evaluó nuestra propuesta ni a niños de 6 a 12 años. Todavía no hemos medido si la herramienta ahorra tiempo o mejora la selección frente a una lista manual.
